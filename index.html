@@ -846,7 +846,7 @@
 
       <article class="case rv" id="cloudflare">
         <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; Nov&ndash;Dec 2026 &nbsp;&middot;&nbsp; in progress</div>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; Nov&ndash;Dec 2026 &nbsp;&middot;&nbsp; completed</div>
           <h3>Moving the platform from Streamlit and Supabase to Cloudflare, with no outage</h3>
           <div class="stack">
             <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Cloudflare Workers</span><span class="chip">Cloudflare D1</span><span class="chip">Wrangler</span><span class="chip">Vitest</span><span class="chip">Python</span><span class="chip">PowerShell</span>
@@ -866,7 +866,7 @@
           <div><dt>Database</dt><dd>A Python tool copies every Supabase table into Cloudflare D1, verifies row counts and a checksum per table, and can be re-run at any time. The data layer learned D1 behind a mode switch (supabase, both, d1) that the app and both office PCs re-read every minute, so a cutover needs no restart. If D1 cannot be reached, the app falls back to Supabase and logs it. 28 tests run the new client's real SQL, and 16 read functions returned identical results from both databases.</dd></div>
           <div><dt>New app</dt><dd>A TypeScript Cloudflare Worker with strict types, validated requests, one error shape, structured logs, challenge-based sign-in and nightly retention jobs, tested inside the Workers runtime on a local D1. It is deployed with Wrangler, with one-command rollback. Heavy jobs (the OR-Tools solver and Excel parsing) stay in Python, and the HotSOS, SharePoint and Teams automation stays with the office PC agent.</dd></div>
           <div><dt>Hand-over</dt><dd>Because the work login moved too, I scripted the office PC setup and the Microsoft 365 connections, flows and Excel Office Script (TypeScript), tested each step, and wrote the order that worked on 2 December 2026 as a runbook anyone can repeat in about an hour. Passwords go into the operating system's credential store, never into a file.</dd></div>
-          <div><dt>Status</dt><dd class="out">The database copy, the dual-write client and the Worker skeleton are built and tested. Streamlit and Supabase are still serving the team while the remaining steps (write to both, read from D1, the new pages one by one, then switch the old services off) run at night, one reversible step at a time.</dd></div>
+          <div><dt>Outcome</dt><dd class="out">The migration is complete. The platform now runs on Cloudflare Workers and D1 instead of Streamlit and Supabase. It moved in reversible steps, at night, with the old stack kept running until the new one had proven itself, so the team never lost a schedule.</dd></div>
         </dl>
         <div class="solved">
           <span class="solved-h">What it solves</span>
@@ -1066,7 +1066,7 @@
             <li>Turned an 85-sheet Excel scheduling workbook into 30,401 clean shift records with a Python ETL, then analyzed workload balance across 181 employees.</li>
             <li>Deployed and maintained all three tools in production (GitHub, Streamlit Cloud).</li>
             <li>Inspected and signed off rooms daily as an RQS, coached housekeepers on standards, and kept workloads fair for a largely Spanish-speaking team.</li>
-            <li>Led the move from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript): a no-outage plan, a verified database copy, a dual-database mode and an owner hand-over runbook (see the case study above).</li>
+            <li>Led and completed the move from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript): a no-outage plan, a verified database copy, a dual-database mode and an owner hand-over runbook (see the case study above).</li>
           </ul>
         </div>
       </div>
@@ -1138,7 +1138,7 @@
       </div>
       <div>
         <div class="skill-h">Spoken languages</div>
-        <p class="skill-l">English (fluent) &middot; Spanish (basic housekeeping vocabulary)</p>
+        <p class="skill-l">Tamil (fluent) &middot; English (fluent) &middot; Spanish (basic communication)</p>
       </div>
       <div>
         <div class="skill-h">Working with people</div>
