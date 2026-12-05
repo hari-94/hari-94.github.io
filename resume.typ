@@ -116,5 +116,6 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 
 == Certifications
 
+- Claude Academy completion badge (#link("https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d")[verify])
 - ThoughtSpot Business Analyst Certification (Mar 2025)
 - Databricks Academy: Lakehouse Fundamentals (Dec 2024), Generative AI Fundamentals (Feb 2025)
