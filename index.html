@@ -450,6 +450,16 @@
     display:flex;flex-direction:column;padding-top:86px;padding-bottom:34px;
   }
   .hx-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .hx-badges{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:400px;align-self:center;}
+  .hx-badges a{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--hx-soft);text-decoration:none;padding:4px 8px;border:1px solid rgba(255,255,255,.18);
+    border-radius:3px;background:rgba(255,255,255,.04);white-space:nowrap;transition:color .2s ease,border-color .2s ease;
+  }
+  .hx-badges a::before{content:"✓";color:var(--hx-accent);margin-right:6px;}
+  .hx-badges a:hover,.hx-badges a:focus-visible{color:#fff;border-color:rgba(52,211,153,.6);}
+  @media (min-width:821px){.hx-top{flex-wrap:nowrap;}}
+  @media (max-width:820px){.hx-badges{display:none;}}
   .hx .portrait{
     width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;
     border:1px solid rgba(52,211,153,.5);box-shadow:0 0 0 4px rgba(52,211,153,.08);
@@ -714,6 +724,12 @@
           <div class="status-line">
             <span class="status-pill">Work authorization: EAD (I-485)</span>
           </div>
+        </div>
+        <div class="hx-badges" aria-label="Verified credentials">
+          <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener" title="Verify this credential">Claude Academy</a>
+          <a href="https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile" target="_blank" rel="noopener" title="Verify this credential">ThoughtSpot BA</a>
+          <a href="https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17" target="_blank" rel="noopener" title="Verify this credential">Databricks GenAI</a>
+          <a href="https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4" target="_blank" rel="noopener" title="Verify this credential">Databricks Lakehouse</a>
         </div>
       </div>
 
