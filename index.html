@@ -839,14 +839,47 @@
 
   <section class="sec" id="work">
     <span class="eyebrow">Case studies</span>
-    <h2 class="sec-h">Five problems, and what changed</h2>
+    <h2 class="sec-h">Six problems, and what changed</h2>
     <p class="sec-lede">Most recent first. Each follows the same shape: the problem someone actually had, what I built, and what was different afterwards.</p>
 
     <div class="cases">
 
+      <article class="case rv" id="handover">
+        <div>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; December 2026</div>
+          <h3>Moving the platform to a new owner without a gap</h3>
+          <div class="stack">
+            <span class="chip">PowerShell</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span><span class="chip">Supabase</span><span class="chip">Runbook</span>
+          </div>
+          <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
+          <div class="metrics">
+            <div class="metric"><b data-count="1">1</b><span>hour for a full move</span></div>
+            <div class="metric"><b data-count="7">7</b><span>automated flows rebuilt</span></div>
+            <div class="metric"><b data-count="0">0</b><span>secrets saved in files</span></div>
+          </div>
+        </div>
+        <dl class="qa">
+          <div><dt>Problem</dt><dd>The scheduling platform ran on one person's work sign-in: the office PC, the Microsoft 365 connections, the Power Automate flows and the OneDrive sync were all tied to it. When a sign-in changes, everything attached to the old one stops quietly, and the first anyone hears of it is a wrong schedule.</dd></div>
+          <div><dt>Mapped</dt><dd>I listed everything that belonged to a login and everything that did not (the database, the hosted app and the code repository need nothing), then wrote down who or what moves each piece.</dd></div>
+          <div><dt>Scripted</dt><dd>One setup script rebuilds the office PC: repository, environment, stored credentials and the start-up task. Three step scripts then re-create the Microsoft 365 connections, the Excel Online script and the Power Automate flows through their own interfaces, each safe to run again. The spreadsheet step installs a 200-line TypeScript Office Script, and the browser-driven steps use JavaScript to call the Power Automate and Excel Online interfaces directly. Passwords are typed once into the operating system's credential store and never written to a file.</dd></div>
+          <div><dt>Verified</dt><dd>Each step ends with a check: a test message to the team chat, a test file through the spreadsheet flow, a test alert e-mail, and a look at the agent's heartbeat and sync times in the database. A step that cannot be tested safely says so and names what will confirm it.</dd></div>
+          <div><dt>Documented</dt><dd>The order that worked on 2 December 2026 is now a written runbook in the repository, so the next person can repeat it in about an hour, most of it waiting for OneDrive and one restart.</dd></div>
+          <div><dt>Outcome</dt><dd class="out">The platform kept running through the change of owner, the daily schedule and team notices continued, and the knowledge now lives in a runbook and scripts instead of in my head.</dd></div>
+        </dl>
+        <div class="solved">
+          <span class="solved-h">What it solved</span>
+          <ul>
+            <li><strong>No quiet failures.</strong> Every login-bound piece is listed, moved and checked.</li>
+            <li><strong>Repeatable.</strong> A script for every part that can be scripted, and a runbook for the rest.</li>
+            <li><strong>Safe to retry.</strong> Each step can be run again without creating duplicates.</li>
+            <li><strong>Handover ready.</strong> Someone new can take over the system without me.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="case rv" id="scheduling">
         <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–now</div>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
           <h3>Housekeeping scheduling, automated end to end</h3>
           <div class="stack">
             <span class="chip">Python</span><span class="chip">OR-Tools</span><span class="chip">Streamlit</span><span class="chip">Supabase</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span><span class="chip">Teams</span>
@@ -912,7 +945,7 @@
 
       <article class="case rv">
         <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–now</div>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
           <h3>Budget management system</h3>
           <div class="stack">
             <span class="chip">Streamlit</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">ReportLab</span>
@@ -946,7 +979,7 @@
 
       <article class="case rv">
         <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–now</div>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
           <h3>Labor schedule data recovery</h3>
           <div class="stack">
             <span class="chip">Python</span><span class="chip">openpyxl</span><span class="chip">ETL</span><span class="chip">clustering</span>
@@ -1020,16 +1053,18 @@
     <div class="roles rv" style="margin-top:28px;">
 
       <div class="role">
-        <div class="role-when">Nov 2025 – present</div>
+        <div class="role-when">Nov 2025 – Dec 2026</div>
         <div>
-          <h3>Internal Tools Developer</h3>
+          <h3>Room Quality Supervisor (RQS) &amp; Internal Tools Developer</h3>
           <div class="org">Grand Colorado on Peak 8 &nbsp;·&nbsp; Housekeeping Operations</div>
           <ul>
             <li>Built a Python scheduling engine (bin-packing plus a Google OR-Tools solver) and automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 41 colleagues; saves 2+ hours and about $50 a day.</li>
             <li>Added a three-week staffing forecast from live bookings, plus per-person performance and room-timing reports.</li>
             <li>Built a budget application (Python, Streamlit, Supabase) with a live dashboard and over-budget alerts that helped cut spending by at least $1,500 a month.</li>
             <li>Turned an 85-sheet Excel scheduling workbook into 30,401 clean shift records with a Python ETL, then analyzed workload balance across 181 employees.</li>
-            <li>Deployed and maintain all three tools in production (GitHub, Streamlit Cloud).</li>
+            <li>Deployed and maintained all three tools in production (GitHub, Streamlit Cloud).</li>
+            <li>Inspected and signed off rooms daily as an RQS, coached housekeepers on standards, and kept workloads fair for a largely Spanish-speaking team.</li>
+            <li>Moved the platform to a new owner in December 2026 with a scripted, tested, written runbook (see the case study above).</li>
           </ul>
         </div>
       </div>
@@ -1098,6 +1133,10 @@
       <div>
         <div class="skill-h">Automation &amp; AI</div>
         <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Power Automate · REST APIs · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
+      </div>
+      <div>
+        <div class="skill-h">Spoken languages</div>
+        <p class="skill-l">English (fluent) &middot; Spanish (basic housekeeping vocabulary)</p>
       </div>
       <div>
         <div class="skill-h">Working with people</div>
