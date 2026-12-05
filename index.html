@@ -851,10 +851,40 @@
 
   <section class="sec" id="work">
     <span class="eyebrow">Case studies</span>
-    <h2 class="sec-h">Six problems, and what changed</h2>
+    <h2 class="sec-h">Seven problems, and what changed</h2>
     <p class="sec-lede">Most recent first. Each follows the same shape: the problem someone actually had, what I built, and what was different afterwards.</p>
 
     <div class="cases">
+
+      <article class="case rv" id="ask">
+        <div>
+          <div class="case-id">Personal project on the scheduling app &nbsp;&middot;&nbsp; Dec 2026</div>
+          <h3>Ask the inspection sheet: plain-English questions, answered from the real count</h3>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">Claude API</span><span class="chip">Structured outputs</span><span class="chip">Streamlit</span><span class="chip">Evaluation</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b data-count="100" data-suffix="%">100%</b><span>of 8,383 typed names matched</span></div>
+            <div class="metric"><b>54/54</b><span>tuned test questions right</span></div>
+            <div class="metric"><b data-count="80" data-suffix="%">80%</b><span>new wordings right, rules alone</span></div>
+            <div class="metric"><b data-count="0">0</b><span>sheet rows sent to the model</span></div>
+          </div>
+          <figure class="case-gif">
+            <a href="ask-the-log.png" target="_blank" rel="noopener" title="Open the full-size screenshot">
+            <img src="ask-the-log.png" width="1000" height="1528" loading="lazy" decoding="async"
+              alt="The Ask page answering four questions on a made-up resort's sheet: who cleaned and inspected a room on a day, with the cells as typed; a question back when two people named Luis fit; one person's rooms for October; and the top five inspectors for a week, in a table."></a>
+            <figcaption>The Ask page on a made-up resort's sheet &middot; no real names or rooms</figcaption>
+          </figure>
+        </div>
+        <dl class="qa">
+          <div><dt>Problem</dt><dd>Managers answered "who cleaned 2307B on the 14th?" or "how many rooms did she inspect this month?" by scrolling a workbook with one tab a day, where the same person is typed six different ways.</dd></div>
+          <div><dt>Built</dt><dd>An Ask page for the scheduling app's managers: type a question, get a sentence, the rows behind it and the sheet tab each one came from. When two people fit a name it asks which one, and questions about guests, pay or the future are turned away.</dd></div>
+          <div><dt>How</dt><dd>Each question becomes a structured query plan, by rules or by Claude with structured outputs. Code then counts with the same functions as the manager report, so the two pages can never disagree and the model never does arithmetic.</dd></div>
+          <div><dt>Privacy</dt><dd>Claude is sent the question and the dates. It never sees the sheet or any name from it, and a test checks the request exactly as it would go out. Without a key, or if a call fails, the rules answer.</dd></div>
+          <div><dt>Tested</dt><dd>An evaluation harness builds a made-up resort's workbook with the real sheet's quirks and runs it through the app's own reader, name matcher and counter. Every typed name matched and all 54 tuned questions were right; on 25 differently worded questions the rules alone got 20 on the first run, which is the gap the Claude planner is for.</dd></div>
+          <div><dt>Outcome</dt><dd class="out">Built and tested, not yet switched on in the live app. The harness also found that names typed initial-first ("A. Bustos") were being read as nobody by the existing report.</dd></div>
+        </dl>
+      </article>
 
       <article class="case rv" id="cloudflare">
         <div>
@@ -1146,7 +1176,7 @@
       </div>
       <div>
         <div class="skill-h">Automation &amp; AI</div>
-        <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Cloudflare Workers &amp; D1 · TypeScript · JavaScript · Power Automate · REST APIs · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
+        <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Cloudflare Workers &amp; D1 · TypeScript · JavaScript · Power Automate · REST APIs · Claude API (structured outputs) · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
       </div>
       <div>
         <div class="skill-h">Spoken languages</div>

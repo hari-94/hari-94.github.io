@@ -91,6 +91,10 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 // A project line: bold name, italic stack, and the repo pushed to the right margin.
 #let project(name, stack, repo) = block(above: 0.95em, below: 0.5em)[*#name* #h(0.3em) #emph(stack) #h(1fr) #link("https://github.com/hari-94/" + repo.text)[github.com/hari-94/#repo]]
 
+#block(above: 1em, below: 0.5em)[*Ask the Inspection Sheet* #h(0.3em) _Python · Claude API (structured outputs) · Streamlit · evaluation_]
+- Built plain-English questions over a daily inspection workbook (who cleaned a room on a day, rooms inspected per person, rankings), answered with the sheet tab cited by the same counting code as the managers' report; Claude turns each question into a structured plan and never sees the records.
+- Wrote an evaluation harness on a synthetic workbook with the real sheet's quirks: all 8,383 typed names matched, 54/54 tuned questions right, 80% of unseen wordings right on rules alone; it asks back when two people fit a name.
+
 #block(above: 1em, below: 0.5em)[*AI Job-Search Agent* #h(0.3em) _LLM agent · MCP · Python · REST API · Task Scheduler_]
 - Designed an LLM agent that runs 10+ nationwide searches each morning through Indeed and ZipRecruiter MCP connectors, screens each posting against written rules (experience, pay, recency, clearance), skips repeats and sends ranked matches with a fit-and-gap note to WhatsApp: 40 vetted matches in its first six days.
 - Moved 186 scheduled reminders from GitHub Actions, whose cron ran hours late, to Windows Task Scheduler, and traced intermittent 403 errors to the message gateway’s command-injection filter, fixing them and verifying the fix with a dry run over every message.
@@ -103,9 +107,6 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 
 #project[Stock Data Pipeline and Strategy Backtest][Python · Pandas · Snowflake][ETL]
 - Python ETL from the Yahoo Finance API into Snowflake (7-day moving average, auto-created tables, credentials in environment variables), then a moving-average crossover backtest on six stocks (#link("https://github.com/hari-94/Golden-Crossover-Analysis")[notebook]): buy-and-hold won on five of six.
-
-#project[BI Dashboards][Power BI · Tableau · Snowflake · DirectQuery][PowerBI-Dashboard]
-- Power BI star-schema mart on Snowflake’s TPC-H data over DirectQuery, comparing spending and savings by country with Sankey and waterfall views, and a #link("https://public.tableau.com/views/Sales_17411241874230/Dashboard1")[Tableau Public] sales dashboard with year-over-year KPIs.
 
 == Education
 
