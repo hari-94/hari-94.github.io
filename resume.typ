@@ -95,20 +95,19 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 - Designed an LLM agent that runs 10+ nationwide searches each morning through Indeed and ZipRecruiter MCP connectors, screens each posting against written rules (experience, pay, recency, clearance), skips repeats and sends ranked matches with a fit-and-gap note to WhatsApp: 40 vetted matches in its first six days.
 - Moved 186 scheduled reminders from GitHub Actions, whose cron ran hours late, to Windows Task Scheduler, and traced intermittent 403 errors to the message gateway’s command-injection filter, fixing them and verifying the fix with a dry run over every message.
 
-#project[Financial Risk Classification and Model Tuning][Python · scikit-learn · XGBoost][DS-Projects]
-- Compared seven classifiers (logistic regression to XGBoost) on a financial-risk dataset after VIF and feature-selection checks; tuned with 5-fold GridSearchCV, set the threshold from the ROC curve, balanced class weights, and tested stacked ensembles, judged by ROC-AUC, Cohen's kappa and the confusion matrix.
+#project[Loan Default Risk Model and Data Science Portfolio][Python · scikit-learn · XGBoost · Statsmodels][DS-Projects]
+- Predicted default on 252,000 loan applicants (12% defaulters): a baseline with 88% accuracy caught none, so I scored models on defaulter recall, precision, ROC-AUC and Cohen's kappa. After VIF checks, the best model, a class-weighted stack with a gradient-boosting meta-learner, caught 67% of defaulters at 59% precision (kappa 0.57).
+- Tuned with 5-fold GridSearchCV, ROC thresholds and class weights; found that tuning a tree on accuracy cut recall from 82% to 4%, and a tuned forest overfit (kappa 0.72 train, 0.51 test).
+- Also: SARIMA forecasts (RMSE 4.75 vs 9.73 for ARIMA), OLS (adj. R² 0.83), NLP tagging, clustering.
 
 #block(above: 0.95em, below: 0.5em)[*Self-Service BI, CMA-CGM* #h(0.3em) _Looker · Snowflake · SQL_]
 - Built LookML Explores and metric definitions on curated Snowflake tables so PMO and infrastructure teams could pull ticketing and resource KPIs themselves, and profiled source data to fix upstream quality issues.
 
 #project[Stock Data Pipeline and Strategy Backtest][Python · Pandas · Snowflake][ETL]
-- Python ETL from the Yahoo Finance API into Snowflake: 7-day moving average in Pandas, table created on first run, a suspended warehouse resumed automatically, credentials kept in environment variables.
-- Backtested a moving-average crossover against buy-and-hold on six stocks (#link("https://github.com/hari-94/Golden-Crossover-Analysis")[notebook]): buy-and-hold won on five of six.
+- Python ETL from the Yahoo Finance API into Snowflake (7-day moving average, auto-created tables, credentials in environment variables), then a moving-average crossover backtest on six stocks (#link("https://github.com/hari-94/Golden-Crossover-Analysis")[notebook]): buy-and-hold won on five of six.
 
 #project[BI Dashboards][Power BI · Tableau · Snowflake · DirectQuery][PowerBI-Dashboard]
 - Power BI star-schema mart on Snowflake’s TPC-H data over DirectQuery, comparing spending and savings by country with Sankey and waterfall views, and a #link("https://public.tableau.com/views/Sales_17411241874230/Dashboard1")[Tableau Public] sales dashboard with year-over-year KPIs.
-
-#block(above: 1em, below: 0.5em)[*Case studies:* scheduling engine, budget tracker and dbt warehouse, with animated walkthroughs, at #link("https://hari-94.github.io")[hari-94.github.io]]
 
 == Education
 

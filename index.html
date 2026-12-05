@@ -851,7 +851,7 @@
 
   <section class="sec" id="work">
     <span class="eyebrow">Case studies</span>
-    <h2 class="sec-h">Six problems, and what changed</h2>
+    <h2 class="sec-h">Seven problems, and what changed</h2>
     <p class="sec-lede">Most recent first. Each follows the same shape: the problem someone actually had, what I built, and what was different afterwards.</p>
 
     <div class="cases">
@@ -1041,6 +1041,40 @@
           <div><dt>Built</dt><dd>Pulled four operational sources into Snowflake with Python on Databricks, then modeled them into layered dbt models (staging, intermediate and mart) with validation and data-quality checks embedded in the transformations. Automated the recurring KPI and performance reports in Python against the curated marts.</dd></div>
           <div><dt>Outcome</dt><dd class="out">Transformations became version-controlled, documented and testable, and manual report assembly came out of the analytics workflow entirely.</dd></div>
         </dl>
+      </article>
+
+      <article class="case rv" id="ml-risk">
+        <div>
+          <div class="case-id">Great Lakes Data Science program &nbsp;&middot;&nbsp; 2021&ndash;2022</div>
+          <h3>Predicting loan default risk, and why accuracy was the wrong score</h3>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Statsmodels</span><span class="chip">GridSearchCV</span><span class="chip">Stacking</span>
+          </div>
+          <a class="repo-link" href="https://github.com/hari-94/DS-Projects" target="_blank" rel="noopener">github.com/hari-94/DS-Projects &rarr;</a>
+          <div class="metrics">
+            <div class="metric"><b data-count="252000">252,000</b><span>loan applicants</span></div>
+            <div class="metric"><b data-count="12" data-suffix="%">12%</b><span>defaulted</span></div>
+            <div class="metric"><b data-count="0" data-suffix="%">0%</b><span>defaulters caught by the 88%-accurate baseline</span></div>
+            <div class="metric"><b data-count="67" data-suffix="%">67%</b><span>caught by the best model, at 59% precision</span></div>
+          </div>
+        </div>
+        <dl class="qa">
+          <div><dt>Problem</dt><dd>Predict which of 252,000 applicants will default on a loan. About one in eight does, so a model that approves everyone scores 88% accuracy and is useless.</dd></div>
+          <div><dt>Prepared</dt><dd>Cleaned inconsistent labels, dropped the ID and a near-constant column, treated outliers, encoded and scaled the features, and removed a feature with a variance inflation factor of 13.4 so none left was above 6.6. Split 70/30: 176,395 rows to train, 75,599 to test.</dd></div>
+          <div><dt>Compared</dt><dd>Logistic regression, decision tree, random forest, AdaBoost, gradient boosting, XGBoost and stacked ensembles, all judged on the defaulter class by recall, precision, ROC-AUC and Cohen's kappa, not accuracy.</dd></div>
+          <div><dt>Tuned</dt><dd>Five-fold GridSearchCV on the tree and forest, a decision threshold chosen from the ROC curve with Youden's index, class weights to counter the imbalance, and stacked models with boosting meta-learners.</dd></div>
+          <div><dt>Found</dt><dd>The baseline caught none of the defaulters. Moving the threshold lifted recall to 62%. Tuning the decision tree on accuracy made it worse (recall fell from 82% to 4%), so tuning has to target the metric that matches the cost. The tuned forest fit training far better than test (kappa 0.72 against 0.51), a sign of overfitting.</dd></div>
+          <div><dt>Outcome</dt><dd class="out">The class-weighted stack caught 67% of defaulters at 59% precision, with kappa 0.57 and 90% accuracy. A single decision tree came close (kappa 0.56), so the extra complexity was not clearly worth it, and that comparison is in the write-up.</dd></div>
+        </dl>
+        <div class="solved">
+          <span class="solved-h">Also in the repo</span>
+          <ul>
+            <li><strong>Forecasting.</strong> Seasonal SARIMA on monthly CO2 roughly halved the error of plain ARIMA (RMSE 4.75 against 9.73), and smoothing models were compared on hourly traffic counts.</li>
+            <li><strong>Regression.</strong> Life expectancy for 124 countries with iterative OLS, reaching an adjusted R-squared of 0.83.</li>
+            <li><strong>NLP.</strong> Multi-label tagging of blog posts with one-vs-rest logistic regression (sample-averaged F1 0.82).</li>
+            <li><strong>Clustering.</strong> Hierarchical clustering of regions by emissions, energy, GDP and population (cophenetic correlation 0.80).</li>
+          </ul>
+        </div>
       </article>
 
       <article class="case rv">
