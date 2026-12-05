@@ -844,35 +844,37 @@
 
     <div class="cases">
 
-      <article class="case rv" id="handover">
+      <article class="case rv" id="cloudflare">
         <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; December 2026</div>
-          <h3>Moving the platform to a new owner without a gap</h3>
+          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; Nov&ndash;Dec 2026 &nbsp;&middot;&nbsp; in progress</div>
+          <h3>Moving the platform from Streamlit and Supabase to Cloudflare, with no outage</h3>
           <div class="stack">
-            <span class="chip">PowerShell</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span><span class="chip">Supabase</span><span class="chip">Runbook</span>
+            <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Cloudflare Workers</span><span class="chip">Cloudflare D1</span><span class="chip">Wrangler</span><span class="chip">Vitest</span><span class="chip">Python</span><span class="chip">PowerShell</span>
           </div>
           <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
           <div class="metrics">
-            <div class="metric"><b data-count="1">1</b><span>hour for a full move</span></div>
-            <div class="metric"><b data-count="7">7</b><span>automated flows rebuilt</span></div>
-            <div class="metric"><b data-count="0">0</b><span>secrets saved in files</span></div>
+            <div class="metric"><b data-count="6471">6,471</b><span>rows copied, every checksum matched</span></div>
+            <div class="metric"><b data-count="5" data-suffix="%">5%</b><span>of the free daily read limit</span></div>
+            <div class="metric"><b data-count="121">121</b><span>automated tests passing</span></div>
+            <div class="metric"><b data-count="0">0</b><span>planned outages</span></div>
           </div>
         </div>
         <dl class="qa">
-          <div><dt>Problem</dt><dd>The scheduling platform ran on one person's work sign-in: the office PC, the Microsoft 365 connections, the Power Automate flows and the OneDrive sync were all tied to it. When a sign-in changes, everything attached to the old one stops quietly, and the first anyone hears of it is a wrong schedule.</dd></div>
-          <div><dt>Mapped</dt><dd>I listed everything that belonged to a login and everything that did not (the database, the hosted app and the code repository need nothing), then wrote down who or what moves each piece.</dd></div>
-          <div><dt>Scripted</dt><dd>One setup script rebuilds the office PC: repository, environment, stored credentials and the start-up task. Three step scripts then re-create the Microsoft 365 connections, the Excel Online script and the Power Automate flows through their own interfaces, each safe to run again. The spreadsheet step installs a 200-line TypeScript Office Script, and the browser-driven steps use JavaScript to call the Power Automate and Excel Online interfaces directly. Passwords are typed once into the operating system's credential store and never written to a file.</dd></div>
-          <div><dt>Verified</dt><dd>Each step ends with a check: a test message to the team chat, a test file through the spreadsheet flow, a test alert e-mail, and a look at the agent's heartbeat and sync times in the database. A step that cannot be tested safely says so and names what will confirm it.</dd></div>
-          <div><dt>Documented</dt><dd>The order that worked on 2 December 2026 is now a written runbook in the repository, so the next person can repeat it in about an hour, most of it waiting for OneDrive and one restart.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">The platform kept running through the change of owner, the daily schedule and team notices continued, and the knowledge now lives in a runbook and scripts instead of in my head.</dd></div>
+          <div><dt>Problem</dt><dd>The whole suite ran on a free Streamlit host and a free Supabase database, with a phone app wrapped around the Streamlit page. It worked, but it depended on services I did not control, the hosting address could not move without breaking every bookmark, and the work login that the office PC runs under was about to change hands. The team uses it from 5 AM, so a bad switch means a wrong schedule.</dd></div>
+          <div><dt>Plan</dt><dd>I wrote a step-by-step plan around four rules: the current app keeps running untouched until nobody needs it; every switch is one setting that can be flipped back; live changes happen at night; nothing is deleted until its replacement has run cleanly for two weeks. Each step states what proves it is done and how it is undone.</dd></div>
+          <div><dt>Measured</dt><dd>Before moving anything I checked the free plan's limits against the real workload: a 19.8 MB database, about 6,500 rows, and roughly 270,000 rows read a day on the copy, about 5% of the free limit. That found one trap: a prefix lookup written as a LIKE scans every settings row, so lookups became ranges.</dd></div>
+          <div><dt>Database</dt><dd>A Python tool copies every Supabase table into Cloudflare D1, verifies row counts and a checksum per table, and can be re-run at any time. The data layer learned D1 behind a mode switch (supabase, both, d1) that the app and both office PCs re-read every minute, so a cutover needs no restart. If D1 cannot be reached, the app falls back to Supabase and logs it. 28 tests run the new client's real SQL, and 16 read functions returned identical results from both databases.</dd></div>
+          <div><dt>New app</dt><dd>A TypeScript Cloudflare Worker with strict types, validated requests, one error shape, structured logs, challenge-based sign-in and nightly retention jobs, tested inside the Workers runtime on a local D1. It is deployed with Wrangler, with one-command rollback. Heavy jobs (the OR-Tools solver and Excel parsing) stay in Python, and the HotSOS, SharePoint and Teams automation stays with the office PC agent.</dd></div>
+          <div><dt>Hand-over</dt><dd>Because the work login moved too, I scripted the office PC setup and the Microsoft 365 connections, flows and Excel Office Script (TypeScript), tested each step, and wrote the order that worked on 2 December 2026 as a runbook anyone can repeat in about an hour. Passwords go into the operating system's credential store, never into a file.</dd></div>
+          <div><dt>Status</dt><dd class="out">The database copy, the dual-write client and the Worker skeleton are built and tested. Streamlit and Supabase are still serving the team while the remaining steps (write to both, read from D1, the new pages one by one, then switch the old services off) run at night, one reversible step at a time.</dd></div>
         </dl>
         <div class="solved">
-          <span class="solved-h">What it solved</span>
+          <span class="solved-h">What it solves</span>
           <ul>
-            <li><strong>No quiet failures.</strong> Every login-bound piece is listed, moved and checked.</li>
-            <li><strong>Repeatable.</strong> A script for every part that can be scripted, and a runbook for the rest.</li>
-            <li><strong>Safe to retry.</strong> Each step can be run again without creating duplicates.</li>
-            <li><strong>Handover ready.</strong> Someone new can take over the system without me.</li>
+            <li><strong>No big-bang cutover.</strong> People move at their own pace, and every step has an undo.</li>
+            <li><strong>No quiet failures.</strong> Both databases are compared every night, and a D1 problem falls back instead of taking the app down.</li>
+            <li><strong>Fits the free plan, with evidence.</strong> Limits were measured on real queries before anything moved.</li>
+            <li><strong>Someone else can run it.</strong> A runbook, scripts and tests carry the knowledge.</li>
           </ul>
         </div>
       </article>
@@ -1064,7 +1066,7 @@
             <li>Turned an 85-sheet Excel scheduling workbook into 30,401 clean shift records with a Python ETL, then analyzed workload balance across 181 employees.</li>
             <li>Deployed and maintained all three tools in production (GitHub, Streamlit Cloud).</li>
             <li>Inspected and signed off rooms daily as an RQS, coached housekeepers on standards, and kept workloads fair for a largely Spanish-speaking team.</li>
-            <li>Moved the platform to a new owner in December 2026 with a scripted, tested, written runbook (see the case study above).</li>
+            <li>Led the move from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript): a no-outage plan, a verified database copy, a dual-database mode and an owner hand-over runbook (see the case study above).</li>
           </ul>
         </div>
       </div>
@@ -1132,7 +1134,7 @@
       </div>
       <div>
         <div class="skill-h">Automation &amp; AI</div>
-        <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Power Automate · REST APIs · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
+        <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Cloudflare Workers &amp; D1 · TypeScript · JavaScript · Power Automate · REST APIs · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
       </div>
       <div>
         <div class="skill-h">Spoken languages</div>
