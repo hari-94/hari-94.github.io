@@ -48,18 +48,22 @@ Data analyst with 4+ years of turning messy operational data into tools people u
 
 *Python & Statistics:* Pandas, NumPy, SciPy, scikit-learn, Statsmodels, Matplotlib, Seaborn, regression, time series forecasting, clustering, NLP
 
-*Automation & AI:* Google OR-Tools, Streamlit, Supabase, Power Automate, REST APIs, LLM agents, MCP, Git/GitHub, ReportLab, openpyxl, SharePoint
+*Automation & AI:* Google OR-Tools, Streamlit, Supabase, Cloudflare Workers and D1, TypeScript, JavaScript, Power Automate, REST APIs, LLM agents, MCP, Git/GitHub, ReportLab, openpyxl, SharePoint
+
+*Spoken Languages:* Tamil (fluent), English (fluent), Spanish (basic communication)
 
 == Experience
 
-#entry[Internal Tools Developer (Housekeeping Operations)][, Grand Colorado on Peak 8][Nov 2025 – present]
+#entry[Room Quality Supervisor (RQS) and Internal Tools Developer][, Grand Colorado on Peak 8][Nov 2025 – Dec 2026]
 - Built a Python scheduling engine (custom bin-packing plus a Google OR-Tools solver) that assigns every Full Clean and Daily Service room, then automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 41 colleagues; saves 2+ hours and about \$50 a day (\~\$18,000 a year).
 - Added a three-week staffing forecast built from live bookings, plus per-person performance and room-timing reports, giving managers headcount and productivity figures they never had.
 - Re-sequenced inspector assignments floor by floor after analyzing travel patterns, cutting unnecessary walking between floors during quality inspections.
 - Built a budget application (Python, Streamlit, Supabase/PostgreSQL) that replaced an hour a day of spreadsheet entry and blocks duplicate expenses at the database level.
 - Added a live budget dashboard with month-over-month trends, variance tracking, over-budget alerts and automated PDF reports (ReportLab), which helped cut spending by at least \$1,500 a month (\~\$18,000 a year).
 - Turned an 85-sheet, multi-year Excel scheduling workbook into 30,401 clean shift records for 181 employees with a Python ETL (openpyxl), then used trend, clustering and workload-balance analysis to inform scheduling policy.
-- Deployed and maintain all three tools in production (GitHub, Streamlit Cloud).
+- Led and completed the move of the platform from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript) with no outage: a measured free-plan fit, a verified copy of 6,471 rows, a supabase/both/d1 mode switch, tests, and a written hand-over runbook.
+- Deployed and maintained all three tools in production (GitHub, Streamlit Cloud, then Cloudflare).
+- As RQS, inspected and signed off rooms daily and coached a largely Spanish-speaking housekeeping team on quality standards.
 
 #entry[Solutions Analyst][, ThoughtSpot][Aug 2022 – Jun 2023]
 - Turned client requirements into KPI definitions, report specs and on-schedule dashboards that client teams used for self-service analysis.
