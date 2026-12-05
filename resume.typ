@@ -116,6 +116,6 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 
 == Certifications
 
-- Claude Academy completion badge (#link("https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d")[verify])
+- Claude Academy: Claude Code 101 course completion badge (Dec 2026) (#link("https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d")[verify])
 - ThoughtSpot Business Analyst Certification (Mar 2025) (#link("https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile")[verify])
 - Databricks Academy: Lakehouse Fundamentals (Dec 2024) (#link("https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4")[verify]), Generative AI Fundamentals (Feb 2025) (#link("https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17")[verify])
