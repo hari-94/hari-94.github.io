@@ -35,7 +35,7 @@
 
 == Summary
 
-Data analyst with 4+ years of turning messy operational data into tools people use every day. Most recently replaced manual housekeeping scheduling and budget tracking at Grand Colorado on Peak 8 with Python applications, including a scheduling engine 89 colleagues use daily, saving about 990 hours and \$36,250 a year. Previously built a tested dbt and Snowflake pipeline behind a project-delivery dashboard at ThoughtSpot, and ran KPI reporting for the IT infrastructure team at CMA-CGM. Equally at home designing the data model and sitting with the supervisors who use the output. Seeking data analyst, BI or analytics engineering roles; open to relocation. Case studies at #link("https://hari-94.github.io")[hari-94.github.io].
+Data analyst with 4+ years of turning messy operational data into tools people use every day. Most recently replaced manual housekeeping scheduling and budget tracking at Grand Colorado on Peak 8 with Python applications, including a scheduling engine 90+ colleagues use daily, saving about 990 hours and \$36,250 a year. Previously built a tested dbt and Snowflake pipeline behind a project-delivery dashboard at ThoughtSpot, and ran KPI reporting for the IT infrastructure team at CMA-CGM. Equally at home designing the data model and sitting with the supervisors who use the output. Seeking data analyst, BI or analytics engineering roles; open to relocation. Case studies at #link("https://hari-94.github.io")[hari-94.github.io].
 
 == Skills
 
@@ -54,7 +54,7 @@ Data analyst with 4+ years of turning messy operational data into tools people u
 == Experience
 
 #entry[Room Quality Supervisor (RQS) and Internal Tools Developer][, Grand Colorado on Peak 8][Nov 2025 – Dec 2026]
-- Built a Python scheduling engine (custom bin-packing plus a Google OR-Tools solver) that assigns every Full Clean and Daily Service room, then automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 89 colleagues; saves 2+ hours and about \$50 a day (\~\$18,000 a year).
+- Built a Python scheduling engine (custom bin-packing plus a Google OR-Tools solver) that assigns every Full Clean and Daily Service room, then automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 90+ colleagues; saves 2+ hours and about \$50 a day (\~\$18,000 a year).
 - Added a three-week staffing forecast built from live bookings, plus per-person performance and room-timing reports, giving managers headcount and productivity figures they never had.
 - Re-sequenced inspector assignments floor by floor after analyzing travel patterns, cutting unnecessary walking between floors during quality inspections.
 - Built a budget application (Python, Streamlit, Supabase/PostgreSQL) that replaced an hour a day of spreadsheet entry and blocks duplicate expenses at the database level.
