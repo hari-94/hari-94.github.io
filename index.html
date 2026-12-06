@@ -717,9 +717,6 @@
         <img class="portrait" src="hari.jpg" alt="Hari Prasath Ulaganathan">
         <div>
           <div class="hero-meta"><span>Data Analyst</span><span>Silverthorne, Colorado</span><span>Open to relocation</span></div>
-          <div class="status-line">
-            <span class="status-pill">Work authorization: EAD (I-485)</span>
-          </div>
         </div>
         <div class="hx-badges" aria-label="Verified credentials">
           <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener" title="Claude Code 101 course completion badge: click to verify"><img src="badges/claude-code-101.png" alt="Claude Code 101 course completion badge, Claude Academy" width="80" height="80" loading="lazy" decoding="async"></a>
@@ -859,31 +856,38 @@
       <article class="case rv" id="ask">
         <div>
           <div class="case-id">Personal project on the scheduling app &nbsp;&middot;&nbsp; Dec 2026</div>
-          <h3>Ask the inspection sheet: plain-English questions, answered from the real count</h3>
+          <h3>RAG over a housekeeping inspection log: plain-English questions, cited answers</h3>
           <div class="stack">
-            <span class="chip">Python</span><span class="chip">Claude API</span><span class="chip">Structured outputs</span><span class="chip">Streamlit</span><span class="chip">Evaluation</span>
+            <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Claude API</span><span class="chip">BM25 retrieval</span><span class="chip">Citations</span><span class="chip">Evaluation</span>
           </div>
+          <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling/blob/main/ask_rag.py" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
           <div class="metrics">
+            <div class="metric"><b data-count="7004">7,004</b><span>records indexed in 0.1 s</span></div>
+            <div class="metric"><b>79/79</b><span>questions: the answer's records retrieved in the top 8</span></div>
             <div class="metric"><b data-count="100" data-suffix="%">100%</b><span>of 8,383 typed names matched</span></div>
-            <div class="metric"><b>54/54</b><span>tuned test questions right</span></div>
-            <div class="metric"><b data-count="80" data-suffix="%">80%</b><span>new wordings right, rules alone</span></div>
-            <div class="metric"><b data-count="0">0</b><span>sheet rows sent to the model</span></div>
           </div>
-          <figure class="case-gif">
-            <a href="ask-the-log.png" target="_blank" rel="noopener" title="Open the full-size screenshot">
-            <img src="ask-the-log.png" width="1000" height="1528" loading="lazy" decoding="async"
-              alt="The Ask page answering four questions on a made-up resort's sheet: who cleaned and inspected a room on a day, with the cells as typed; a question back when two people named Luis fit; one person's rooms for October; and the top five inspectors for a week, in a table."></a>
-            <figcaption>The Ask page on a made-up resort's sheet &middot; no real names or rooms</figcaption>
-          </figure>
         </div>
         <dl class="qa">
           <div><dt>Problem</dt><dd>Managers answered "who cleaned 2307B on the 14th?" or "how many rooms did she inspect this month?" by scrolling a workbook with one tab a day, where the same person is typed six different ways.</dd></div>
-          <div><dt>Built</dt><dd>An Ask page for the scheduling app's managers: type a question, get a sentence, the rows behind it and the sheet tab each one came from. When two people fit a name it asks which one, and questions about guests, pay or the future are turned away.</dd></div>
-          <div><dt>How</dt><dd>Each question becomes a structured query plan, by rules or by Claude with structured outputs. Code then counts with the same functions as the manager report, so the two pages can never disagree and the model never does arithmetic.</dd></div>
-          <div><dt>Privacy</dt><dd>Claude is sent the question and the dates. It never sees the sheet or any name from it, and a test checks the request exactly as it would go out. Without a key, or if a call fails, the rules answer.</dd></div>
-          <div><dt>Tested</dt><dd>An evaluation harness builds a made-up resort's workbook with the real sheet's quirks and runs it through the app's own reader, name matcher and counter. Every typed name matched and all 54 tuned questions were right; on 25 differently worded questions the rules alone got 20 on the first run, which is the gap the Claude planner is for.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Built and tested, not yet switched on in the live app. The harness also found that names typed initial-first ("A. Bustos") were being read as nobody by the existing report.</dd></div>
+          <div><dt>Index</dt><dd>Every tab becomes records a person could read: each room (who cleaned it and who inspected it, as typed and as matched), each person's day, and weekly and monthly summaries and rankings whose counts come from the same function as the manager report.</dd></div>
+          <div><dt>Retrieve</dt><dd>The question is read into filters (room, person, dates, job), by rules or by Claude with structured outputs. Matching records are ranked with BM25 and the best eight are kept. Keyword retrieval, not embeddings: an embedding puts room 2307B next to 2307C.</dd></div>
+          <div><dt>Generate</dt><dd>Claude answers from those eight records only, passed as search results with citations on, so every sentence points to the record it came from and the page lists the sources, numbered.</dd></div>
+          <div><dt>Guardrails</dt><dd>Totals are retrieved, never added up by the model. Every number and name in an answer is checked against its sources. When two people fit a name it asks which one, and no guest data is ever indexed.</dd></div>
+          <div><dt>Tested</dt><dd>An evaluation harness builds a made-up resort's sheet with the real one's quirks and runs it through the app's own reader, name matcher and counter. Every typed name matched, and for all 79 test questions the records holding the answer were among the eight retrieved.</dd></div>
+          <div><dt>Outcome</dt><dd class="out">Shipped to the scheduling app's manager pages; Claude writes the answers once an API key is added, and until then answers are made from the retrieved records. The harness also found that names typed initial-first ("A. Bustos") were being read as nobody by the existing report.</dd></div>
         </dl>
+        <div class="pipe" style="grid-column:1 / -1;margin-top:0;">
+          <span class="pipe-node">sheet tabs</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node">index: 7,004 records</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node">filters + BM25, top 8</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node">Claude, cited search results</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node is-end">check numbers &amp; names</span>
+          <p class="pipe-cap">Each answer shows its sources, numbered. Figures are from the made-up evaluation sheet; no real names or rooms appear here.</p>
+        </div>
       </article>
 
       <article class="case rv" id="cloudflare">
@@ -1246,7 +1250,7 @@
 
   <div class="foot">
     <span>Hari Prasath Ulaganathan · Silverthorne, Colorado</span>
-    <span>EAD (I-485) · Open to relocation</span>
+    <span>Open to relocation</span>
     <span>Visits are counted with GoatCounter: approximate location and device, no cookies or personal details.</span>
   </div>
 

@@ -26,8 +26,7 @@
   #v(0.25em)
   Silverthorne, CO #h(0.5em)|#h(0.5em)
   #link("tel:+18574688793")[(857) 468-8793] #h(0.5em)|#h(0.5em)
-  #link("mailto:hari8059@gmail.com")[hari8059\@gmail.com] #h(0.5em)|#h(0.5em)
-  US work authorization: EAD (I-485)
+  #link("mailto:hari8059@gmail.com")[hari8059\@gmail.com]
   #v(0.15em)
   #link("https://www.linkedin.com/in/hari-prasath-u--/")[#"linkedin.com/in/hari-prasath-u--"] #h(0.5em)|#h(0.5em)
   #link("https://hari-94.github.io")[hari-94.github.io] #h(0.5em)|#h(0.5em)
@@ -91,9 +90,9 @@ Replaced untested ad-hoc SQL with a layered, tested pipeline feeding the project
 // A project line: bold name, italic stack, and the repo pushed to the right margin.
 #let project(name, stack, repo) = block(above: 0.95em, below: 0.5em)[*#name* #h(0.3em) #emph(stack) #h(1fr) #link("https://github.com/hari-94/" + repo.text)[github.com/hari-94/#repo]]
 
-#block(above: 1em, below: 0.5em)[*Ask the Inspection Sheet* #h(0.3em) _Python · Claude API (structured outputs) · Streamlit · evaluation_]
-- Built plain-English questions over a daily inspection workbook (who cleaned a room on a day, rooms inspected per person, rankings), answered with the sheet tab cited by the same counting code as the managers' report; Claude turns each question into a structured plan and never sees the records.
-- Wrote an evaluation harness on a synthetic workbook with the real sheet's quirks: all 8,383 typed names matched, 54/54 tuned questions right, 80% of unseen wordings right on rules alone; it asks back when two people fit a name.
+#block(above: 1em, below: 0.5em)[*RAG over an Inspection Log* #h(0.3em) _Python · Claude API · BM25 retrieval · citations · evaluation_]
+- Retrieval-augmented Q&A over a daily inspection workbook: 7,004 indexed records whose totals are the report's own counts; questions become filters, BM25 ranks the records, and Claude answers from them as cited search results, each number and name checked against the sources.
+- Evaluation on a synthetic workbook with the real sheet's quirks: all 8,383 typed names matched; the answer's records were in the top 8 retrieved for 79/79 test questions.
 
 #block(above: 1em, below: 0.5em)[*AI Job-Search Agent* #h(0.3em) _LLM agent · MCP · Python · REST API · Task Scheduler_]
 - Designed an LLM agent that runs 10+ nationwide searches each morning through Indeed and ZipRecruiter MCP connectors, screens each posting against written rules (experience, pay, recency, clearance), skips repeats and sends ranked matches with a fit-and-gap note to WhatsApp: 40 vetted matches in its first six days.
