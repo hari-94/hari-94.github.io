@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Hari Prasath Ulaganathan: data analyst who builds scheduling, budgeting and analytics tools, from raw data to the decision.">
-<meta name="theme-color" content="#060b10">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Prasath Ulaganathan · Data Analyst</title>
+<meta name="description" content="Hari Prasath Ulaganathan: data analyst who builds the tools teams run on. Scheduling automation used by 41 colleagues, a budget system, and RAG over inspection records with cited answers. SQL, Python, dbt/Snowflake, Power BI, Tableau.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hari-94.github.io/">
 <meta property="og:title" content="Hari Prasath Ulaganathan · Data Analyst">
-<meta property="og:description" content="Case study: how I automated a 245-room resort's housekeeping schedule end to end with Python, OR-Tools and Power Automate. Plus budgeting and analytics projects.">
+<meta property="og:description" content="Data analyst who builds the tools teams run on: a scheduling engine used by 41 colleagues, a budget system, and RAG over inspection records with cited answers.">
 <meta property="og:image" content="https://hari-94.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<title>Hari Ulaganathan</title>
 <link rel="canonical" href="https://hari-94.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060b10'/%3E%3Crect x='7' y='7' width='5' height='5' fill='%230e7c57'/%3E%3Crect x='13.5' y='7' width='5' height='5' fill='%23159c63'/%3E%3Crect x='20' y='7' width='5' height='5' fill='%2324b86d'/%3E%3Crect x='7' y='13.5' width='5' height='5' fill='%23118c5e'/%3E%3Crect x='13.5' y='13.5' width='5' height='5' fill='%23f0a44c'/%3E%3Crect x='20' y='13.5' width='5' height='5' fill='%2335c477'/%3E%3Crect x='7' y='20' width='5' height='5' fill='%23159c63'/%3E%3Crect x='13.5' y='20' width='5' height='5' fill='%2324b86d'/%3E%3Crect x='20' y='20' width='5' height='5' fill='%234fcf85'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5f73'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' text-anchor='middle' fill='white'%3EHU%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hari Prasath Ulaganathan","jobTitle":"Data Analyst","url":"https://hari-94.github.io/","image":"https://hari-94.github.io/hari.jpg","address":{"@type":"PostalAddress","addressLocality":"Silverthorne","addressRegion":"CO","addressCountry":"US"},"sameAs":["https://github.com/hari-94","https://www.linkedin.com/in/hari-prasath-u--/"],"knowsAbout":["SQL","Python","dbt","Snowflake","Tableau","Power BI","Looker","Streamlit","Supabase","Google OR-Tools","Power Automate"]}
+{"@context":"https://schema.org","@type":"Person","name":"Hari Prasath Ulaganathan","jobTitle":"Data Analyst","url":"https://hari-94.github.io/","image":"https://hari-94.github.io/hari.jpg","address":{"@type":"PostalAddress","addressLocality":"Silverthorne","addressRegion":"CO","addressCountry":"US"},"sameAs":["https://github.com/hari-94","https://www.linkedin.com/in/hari-prasath-u--/"],"knowsAbout":["SQL","Python","dbt","Snowflake","Power BI","Tableau","Looker","Streamlit","Google OR-Tools","Power Automate","Retrieval-augmented generation","Claude API","Cloudflare Workers","TypeScript"]}
 </script>
 <!-- Visit stats: GoatCounter (no cookies). Records country and region, device size,
      browser and system, and the referring site; never IP addresses or names.
@@ -24,2250 +25,436 @@
 <script data-goatcounter="https://hari-94.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --ground:#f5f7f8;
-    --surface:#ffffff;
-    --surface-sunk:#eef2f4;
-    --ink:#14202a;
-    --ink-soft:#3d4f5d;
-    --muted:#526878;
-    --rule:#d8e1e6;
-    --rule-strong:#b9c8d1;
-    --accent:#125f73;
-    --accent-soft:#e2eef1;
-    --figure:#a4610d;
-    --on-accent:#ffffff;
-    --shadow:0 1px 2px rgba(20,32,42,.06);
-    --maxw:1080px;
+    --bg:#ffffff; --soft:#f4f6f8; --ink:#15202b; --muted:#566373; --rule:#e2e7ed;
+    --accent:#0b5f73; --good:#0d6b3a;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ground:#0d141a;
-      --surface:#141e26;
-      --surface-sunk:#101922;
-      --ink:#e7eef3;
-      --ink-soft:#bccbd6;
-      --muted:#8b9daa;
-      --rule:#23323e;
-      --rule-strong:#334756;
-      --accent:#5cb6d0;
-      --accent-soft:#16303b;
-      --figure:#e2a457;
-      --on-accent:#0d141a;
-      --shadow:0 1px 2px rgba(0,0,0,.4);
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#0d141a;
-    --surface:#141e26;
-    --surface-sunk:#101922;
-    --ink:#e7eef3;
-    --ink-soft:#bccbd6;
-    --muted:#8b9daa;
-    --rule:#23323e;
-    --rule-strong:#334756;
-    --accent:#5cb6d0;
-    --accent-soft:#16303b;
-    --figure:#e2a457;
-    --on-accent:#0d141a;
-    --shadow:0 1px 2px rgba(0,0,0,.4);
-  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  a{color:var(--accent)}
+  a:hover{color:#08475a}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  h1,h2,h3{line-height:1.25;margin:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:6px 10px;z-index:20}
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:76px;}
-  body{
-    margin:0;
-    background:var(--ground);
-    color:var(--ink);
-    font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent);text-underline-offset:3px;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
-  h1,h2,h3{font-family:Archivo,"Archivo",system-ui,sans-serif;text-wrap:balance;margin:0;line-height:1.15;}
-  p{margin:0;}
-  ul{margin:0;padding:0;list-style:none;}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--rule)}
+  .bar .wrap{display:flex;align-items:center;gap:22px;height:56px}
+  .bar .name{font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+  .bar nav{display:flex;gap:20px}
+  .bar nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  .bar nav a:hover{color:var(--ink)}
+  @media (max-width:760px){ .bar nav{display:none} }
 
-  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:20px;}
+  /* buttons and chips */
+  .btn{display:inline-block;padding:9px 16px;border:1px solid var(--rule);border-radius:6px;background:#fff;
+       color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#08475a;color:#fff}
+  .btn.small{padding:6px 12px;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+  .chips li{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--soft);color:#33404e}
 
-  /* ---------- nav ---------- */
-  .nav{
-    position:sticky;top:0;z-index:20;
-    background:color-mix(in srgb, var(--ground) 88%, transparent);
-    backdrop-filter:saturate(1.4) blur(10px);
-    border-bottom:1px solid var(--rule);
-  }
-  .nav-in{display:flex;align-items:center;gap:22px;height:54px;}
-  .nav-name{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;margin-right:auto;color:var(--ink);text-decoration:none;}
-  .nav-links{display:flex;gap:20px;}
-  .nav-links a{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--muted);text-decoration:none;
-  }
-  .nav-links a:hover{color:var(--accent);}
-  /* phones: the links fold into a Menu button that drops a panel under the bar */
-  .nav-toggle{
-    display:none;align-items:center;min-height:36px;padding:0 14px;border-radius:3px;cursor:pointer;
-    font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
-    border:1px solid var(--rule-strong);background:transparent;color:var(--ink);
-  }
-  @media (max-width:720px){
-    .nav-toggle{display:inline-flex;}
-    .nav-links{
-      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
-      padding:4px 20px 10px;background:var(--ground);border-bottom:1px solid var(--rule);
-      box-shadow:0 14px 28px rgba(0,0,0,.14);
-    }
-    .nav.open .nav-links{display:flex;}
-    .nav-links a{padding:14px 0;font-size:13px;border-top:1px solid var(--rule);}
-    .nav-links a:first-child{border-top:0;}
-    .nav-links a::after{display:none;}
-  }
-
-  /* ---------- shared section furniture ---------- */
-  .sec{border-top:1px solid var(--rule);padding-block:56px;}
-  .sec:first-of-type{border-top:0;}
-  .eyebrow{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:24px;display:block;
-  }
-  .sec-h{font-size:clamp(21px,3.2vw,26px);font-weight:600;letter-spacing:-.015em;margin-bottom:10px;}
-  .sec-lede{color:var(--ink-soft);max-width:62ch;margin-bottom:32px;}
-
-  /* ---------- hero ---------- */
-  .hero-meta{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--muted);margin-bottom:14px;
-  }
-  .status-line{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
-  .status-pill{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.07em;
-    text-transform:uppercase;padding:4px 10px;border-radius:2px;
-    background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
-  }
-  .thesis{font-size:clamp(17px,2.4vw,20px);line-height:1.5;color:var(--ink-soft);max-width:58ch;}
-  .thesis strong{color:var(--ink);font-weight:600;}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em;
-    padding:9px 15px;border:1px solid var(--rule-strong);border-radius:3px;
-    text-decoration:none;color:var(--ink);background:var(--surface);
-  }
-  .btn:hover{border-color:var(--accent);color:var(--accent);}
-  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-  .btn-primary:hover{opacity:.88;border-color:var(--accent);color:var(--on-accent);}
-
-  /* ---------- value pillars ---------- */
-  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
-  .pillar{background:var(--surface);padding:24px 22px;}
-  .pillar h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
-  .pillar p{color:var(--ink-soft);font-size:14.5px;line-height:1.62;}
-  .pillar .tag{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--accent);display:block;margin-bottom:11px;
-  }
-  @media (max-width:700px){ .pillars{grid-template-columns:1fr;} }
-
-  /* ---------- figures band ---------- */
-  .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
-  .fig dt{
-    font-family:Archivo,sans-serif;font-size:clamp(26px,4.4vw,34px);font-weight:700;
-    color:var(--figure);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05;
-  }
-  .fig dd{margin:7px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5;max-width:30ch;}
-  .fig dd strong{color:var(--ink-soft);font-weight:600;}
-  @media (max-width:760px){ .figures{grid-template-columns:repeat(2,1fr);gap:22px;} }
-
-  /* ---------- pipeline diagram ---------- */
-  .pipe{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    margin-top:30px;padding:18px;border:1px solid var(--rule);border-radius:4px;
-    background:var(--surface-sunk);
-  }
-  .pipe-node{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.04em;
-    padding:6px 11px;border:1px solid var(--rule-strong);border-radius:3px;
-    background:var(--surface);color:var(--ink-soft);white-space:nowrap;
-  }
-  .pipe-node.is-end{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
-  .pipe-arrow{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;}
-  .pipe-cap{
-    width:100%;margin-top:4px;font-size:12.5px;color:var(--muted);
-  }
-  /* phones: the pipeline runs top to bottom, arrows turned downward */
-  @media (max-width:560px){
-    .pipe{flex-direction:column;align-items:stretch;gap:0;}
-    .pipe-node{text-align:center;}
-    .pipe-arrow{align-self:center;transform:rotate(90deg);margin-block:9px;}
-    .pipe-cap{margin-top:14px;}
-  }
-
-  /* ---------- case studies ---------- */
-  .cases{display:flex;flex-direction:column;gap:0;}
-  .case{
-    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);gap:30px;
-    padding-block:28px;border-top:1px solid var(--rule);
-  }
-  .case:first-child{border-top:0;padding-top:4px;}
-  .case-id{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.11em;
-    text-transform:uppercase;color:var(--muted);margin-bottom:9px;
-  }
-  .case h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:12px;}
-  .stack{display:flex;flex-wrap:wrap;gap:5px;}
-  .chip{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.05em;
-    padding:3px 8px;border-radius:2px;background:var(--surface-sunk);
-    color:var(--ink-soft);border:1px solid var(--rule);
-  }
-  .repo-link{
-    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.03em;
-    color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:2px;
-  }
-  .repo-link:hover{border-color:var(--accent);}
-  .qa{display:flex;flex-direction:column;gap:13px;}
-  .qa div{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:baseline;}
-  .qa dt{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--muted);padding-top:3px;
-  }
-  .qa dd{margin:0;font-size:14.5px;line-height:1.62;color:var(--ink-soft);}
-  .qa .out{color:var(--ink);}
-  @media (max-width:800px){
-    .case{grid-template-columns:1fr;gap:16px;}
-    .qa div{grid-template-columns:1fr;gap:3px;}
-  }
-
-  .solved{margin-top:18px;padding:14px 16px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);}
-  .solved-h{
-    display:block;margin-bottom:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
-  }
-  .solved li{font-size:14px;line-height:1.55;color:var(--ink-soft);padding-left:14px;position:relative;margin-bottom:7px;}
-  .solved li:last-child{margin-bottom:0;}
-  .solved li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--figure);}
-  .solved strong{color:var(--ink);font-weight:600;}
-  @media (min-width:801px){ .case .solved{grid-column:2;margin-top:-8px;} }
-
-  /* the animated walkthrough beside the scheduling metrics */
-  .case-gif{margin:18px 0 0;}
-  .case-gif img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#f2f5f7;}
-  .case-gif figcaption{
-    margin-top:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;
-    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-  }
-  @media (max-width:800px){ .case-gif{max-width:420px;} }
-
-  /* keyboard users can jump past the hero */
-  .skip{
-    position:absolute;left:-999px;top:10px;z-index:40;padding:8px 14px;border-radius:3px;
-    font:500 12.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;
-    background:var(--accent);color:var(--on-accent);text-decoration:none;
-  }
-  .skip:focus{left:12px;}
-
-  /* flow diagrams: hidden until the script draws them, so no empty panel without JS */
-  .flow{display:none;grid-column:1 / -1;margin:4px 0 0;border-radius:6px;overflow:hidden;
-    background:#070c12;border:1px solid #17222c;}
-  .flow.on{display:block;}
-  .flow-stage{position:relative;height:300px;
-    background-image:linear-gradient(rgba(90,200,150,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(90,200,150,.045) 1px,transparent 1px);
-    background-size:40px 40px;}
-  .flow canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-  .flow-labels{position:absolute;inset:0;pointer-events:none;opacity:0;}
-  .flow-label{
-    position:absolute;transform:translate(-50%,-50%);text-align:center;
-    font:500 12.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;color:#e3e9f5;
-  }
-  .flow-label.hi{color:#f6c38a;}
-  .flow-head{
-    position:absolute;top:18px;transform:translate(-50%,-50%);white-space:nowrap;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
-    text-transform:uppercase;color:#7c8aa6;
-  }
-  .flow figcaption{
-    padding:11px 16px;border-bottom:1px solid #17222c;font-size:13.5px;line-height:1.5;color:#aab6c8;
-  }
-  .flow figcaption b{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:10.5px;
-    letter-spacing:.12em;text-transform:uppercase;color:#f0a44c;margin-right:8px;
-  }
-  @media (max-width:640px){
-    .flow-stage{height:470px;}
-    .flow-label{font-size:11px;}
-  }
-
-  /* ---------- experience ---------- */
-  .roles{display:flex;flex-direction:column;}
-  .role{display:grid;grid-template-columns:150px 1fr;gap:26px;padding-block:20px;border-top:1px solid var(--rule);}
-  .role:first-child{border-top:0;padding-top:0;}
-  .role-when{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.05em;
-    color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px;
-  }
-  .role h3{font-size:16.5px;font-weight:600;margin-bottom:3px;letter-spacing:-.01em;}
-  .role .org{font-size:13.5px;color:var(--accent);font-weight:500;margin-bottom:10px;}
-  .role li{
-    font-size:14.5px;color:var(--ink-soft);line-height:1.6;padding-left:16px;position:relative;margin-bottom:5px;
-  }
-  .role li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:1px;background:var(--rule-strong);}
-  @media (max-width:700px){ .role{grid-template-columns:1fr;gap:8px;} }
-
-  /* ---------- skills ---------- */
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 34px;}
-  .skill-h{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:9px;
-    padding-bottom:7px;border-bottom:1px solid var(--rule);
-  }
-  .skill-l{font-size:14.5px;color:var(--ink-soft);line-height:1.68;}
-  @media (max-width:700px){ .skills{grid-template-columns:1fr;} }
-
-  /* ---------- credentials ---------- */
-  .creds{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;}
-  .cred-row{display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-top:1px solid var(--rule);}
-  .cred-row:first-of-type{border-top:0;}
-  .cred-row strong{font-weight:600;font-size:14.5px;display:block;}
-  .cred-row span{font-size:13.5px;color:var(--muted);}
-  .cred-when{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted);
-    white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px;
-  }
-  @media (max-width:760px){ .creds{grid-template-columns:1fr;gap:26px;} }
-
-  /* ---------- contact ---------- */
-  .contact{padding-block:56px 30px;border-top:1px solid var(--rule);}
-  .contact h2{font-size:clamp(22px,3.6vw,30px);font-weight:700;letter-spacing:-.025em;margin-bottom:12px;}
-  .contact p{color:var(--ink-soft);max-width:54ch;margin-bottom:24px;}
-  .foot{
-    border-top:1px solid var(--rule);padding-block:20px 34px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted);
-    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
-  }
-  /* ---------- reveal on scroll ----------
-     Default state is fully visible, so the page reads correctly with no JS.
-     The pre-animation state is only applied once JS confirms motion is wanted,
-     and it fades from partly visible - never from nothing. */
-  .rv{opacity:1;transform:none;
-      transition:opacity .55s ease, transform .55s cubic-bezier(.2,.7,.3,1);}
-  .anim .rv{opacity:.78;transform:translateY(10px);}
-  .anim .rv.in{opacity:1;transform:none;}
-  .anim .rv-d1{transition-delay:.06s;}
-  .anim .rv-d2{transition-delay:.12s;}
-  .anim .rv-d3{transition-delay:.18s;}
-
-  /* section heading rule draws in when the section is reached */
-  .sec-h{position:relative;}
-  .anim .sec-h::after{
-    content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;
-    background:var(--accent);transition:width .6s cubic-bezier(.2,.7,.3,1) .1s;
-  }
-  .anim .rv.in .sec-h::after,
-  .anim .sec-h.in::after{width:38px;}
-
-  /* nav link for the section currently in view */
-  .nav-links a{position:relative;transition:color .25s ease;}
-  .nav-links a::after{
-    content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;
-    background:var(--accent);transform:scaleX(0);transform-origin:left;
-    transition:transform .3s cubic-bezier(.2,.7,.3,1);
-  }
-  .nav-links a.active{color:var(--accent);}
-  .nav-links a.active::after{transform:scaleX(1);}
-
-  /* ---------- per-case metric row ---------- */
-  .metrics{
-    display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
-    padding-top:14px;border-top:1px dashed var(--rule);
-  }
-  .metric{
-    display:flex;flex-direction:column;gap:1px;
-    padding:7px 12px;border:1px solid var(--rule);border-radius:3px;
-    background:var(--surface);min-width:0;
-  }
-  .metric b{
-    font-family:Archivo,sans-serif;font-size:17px;font-weight:700;color:var(--figure);
-    letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.15;
-  }
-  .metric span{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;
-    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-  }
-  .fig-basis{
-    margin-top:18px;font-size:12.5px;color:var(--muted);
-    padding-top:12px;border-top:1px solid var(--rule);
-  }
-
-  /* ---------- scroll progress ---------- */
-  .nav::after{
-    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
-    background:linear-gradient(90deg,var(--accent),var(--figure));
-    transform:scaleX(var(--sp,0));transform-origin:left;
-  }
-
-  /* ---------- particle hero ----------
-     Always dark, whatever the page theme. With JS and motion on, the section
-     becomes a tall scroll track: the inner panel pins to the viewport while
-     the particles morph from the name into the real property, the packed
-     charts, the dbt lineage and the annual result, and the panel scrolls
-     away still holding the last figure.
-     Without either, it is a static dark hero with the name as real text. */
-  .hx{
-    --hx-bg:#060b10;--hx-ink:#e9f1f5;--hx-soft:#a9bcc8;--hx-muted:#6f8594;
-    --hx-accent:#34d399;--hx-amber:#f0a44c;--hx-line:rgba(255,255,255,.1);
-    position:relative;background:var(--hx-bg);color:var(--hx-ink);
-    margin-top:-55px; /* slide under the sticky nav */
-  }
-  .anim .hx{height:600vh;}
-  .hx-pin{position:relative;min-height:100svh;overflow:hidden;}
-  .anim .hx-pin{position:sticky;top:0;height:100svh;min-height:0;}
-  .hx-pin::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(52,211,153,.055) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(52,211,153,.055) 1px,transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 30%,transparent 80%);
-            mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 30%,transparent 80%);
-  }
-  .hx-pin::after{ /* soft glow behind the name */
-    content:"";position:absolute;left:50%;top:44%;width:80vw;height:60vh;transform:translate(-50%,-50%);
-    background:radial-gradient(closest-side,rgba(16,185,129,.12),transparent);pointer-events:none;
-  }
-  .hx-cv{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1;}
-  .anim .hx-cv{display:block;}
-
-  .hx-ui{
-    position:relative;z-index:2;min-height:100svh;height:100%;
-    display:flex;flex-direction:column;padding-top:86px;padding-bottom:34px;
-  }
-  .hx-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-  .hx-badges{margin-left:auto;display:flex;gap:10px;align-items:center;align-self:center;}
-  .hx-badges a{display:block;line-height:0;border-radius:10px;transition:transform .2s ease,filter .2s ease;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));}
-  .hx-badges img{width:80px;height:80px;object-fit:contain;display:block;}
-  .hx-badges a:hover,.hx-badges a:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 4px 12px rgba(52,211,153,.35));outline:none;}
-  @media (min-width:821px){.hx-top{flex-wrap:nowrap;}}
-  @media (max-width:820px){.hx-badges{display:none;}}
-  .hx .portrait{
-    width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;
-    border:1px solid rgba(52,211,153,.5);box-shadow:0 0 0 4px rgba(52,211,153,.08);
-  }
-  .hx .hero-meta{color:var(--hx-soft);margin:0 0 7px;}
-  .hero-meta span+span::before{content:"·";margin:0 .8em;}
-  @media (max-width:640px){
-    .hx-top{flex-wrap:nowrap;align-items:flex-start;gap:14px;}
-    .hx-top>div{min-width:0;}
-    .hx .hero-meta{display:flex;flex-direction:column;gap:3px;letter-spacing:.08em;}
-    .hx .hero-meta span+span::before{content:none;}
-    .hx .status-pill{letter-spacing:.04em;}
-    .sec{padding-block:40px;}
-    .contact{padding-block:40px 24px;}
-  }
-  .hx .status-line{margin:0;}
-  .hx .status-pill{background:rgba(52,211,153,.08);color:var(--hx-accent);border-color:rgba(52,211,153,.45);}
-
-  .hx-stage{flex:1;display:flex;align-items:center;min-height:190px;padding-block:18px;}
-  .hx-name{
-    font-size:clamp(44px,9.5vw,132px);font-weight:700;letter-spacing:-.035em;line-height:.92;
-    text-transform:uppercase;color:var(--hx-ink);
-  }
-  .anim .hx-name{ /* the particles draw it; the text stays for assistive tech */
-    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
-  }
-
-  .hx-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;}
-  .hx .thesis{color:var(--hx-soft);font-size:clamp(16px,1.9vw,19px);}
-  .hx .thesis strong{color:var(--hx-ink);}
-  .hx .cta-row{margin:0;}
-  .hx .btn{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.18);color:var(--hx-ink);}
-  .hx .btn:hover{border-color:var(--hx-accent);color:var(--hx-accent);}
-  .hx .btn-primary{background:var(--hx-accent);border-color:var(--hx-accent);color:#04141b;}
-  .hx .btn-primary:hover{color:#04141b;opacity:.9;}
-  .hx a:focus-visible{outline-color:var(--hx-accent);}
-  @media (max-width:760px){ .hx-bottom{grid-template-columns:1fr;} }
-
-  .hx-cue{
-    display:none;position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:2;
-    writing-mode:vertical-rl;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.24em;
-    color:var(--hx-muted);text-align:center;pointer-events:none;
-  }
-  .anim .hx-cue{display:block;}
-  .hx-cue::after{
-    content:"";display:inline-block;width:1px;height:34px;margin-top:12px;
-    background:linear-gradient(var(--hx-accent),transparent);transform-origin:top;
-    animation:cue 1.8s ease-in-out infinite;
-  }
-  @keyframes cue{0%{transform:scaleY(0);}50%{transform:scaleY(1);}100%{transform:scaleY(1);opacity:0;}}
-  @media (max-width:760px){ .hx-cue{display:none!important;} }
-  .hx-fade{height:110px;background:linear-gradient(#060b10,var(--ground));}
-
-  /* captions for each scroll stage */
-  .hx-caps{display:none;}
-  .anim .hx-caps{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;}
-  .cap{ /* headline sits at the top; the visual plays out underneath it */
-    position:absolute;left:50%;top:78px;width:min(720px,calc(100vw - 32px));
-    transform:translate(-50%,0);text-align:center;opacity:0;
-  }
-  @media (max-width:700px){ .cap{top:68px;} }
-  .cap b{
-    display:block;margin-bottom:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;
-    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--hx-amber);
-  }
-  .cap span{font-size:clamp(16px,2vw,21px);line-height:1.45;color:var(--hx-soft);}
-  .cap span em{font-style:normal;color:var(--hx-ink);}
-  .cap small{
-    display:block;margin-top:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:11px;letter-spacing:.04em;color:var(--hx-muted);
-  }
-  .cap small a{color:var(--hx-accent);pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(52,211,153,.35);}
-  .cap small a:hover{border-bottom-color:var(--hx-accent);}
-  .cap small a{white-space:nowrap;}
-
-  /* the "recent projects" card between the name and the story */
-  .cap.cap-intro{top:50%;}
-  .cap-card{
-    transform:translateY(-50%);text-align:left;margin:0 auto;width:min(540px,100%);
-    padding:24px 26px 20px;border:1px solid rgba(52,211,153,.22);border-radius:8px;
-    background:rgba(6,11,16,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  }
-  .cap-card strong{
-    display:block;margin-bottom:16px;font-family:Archivo,sans-serif;font-weight:700;
-    font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.15;color:var(--hx-ink);
-  }
-  .pj{display:grid;grid-template-columns:34px 1fr;gap:1px 8px;padding:10px 0;border-top:1px solid var(--hx-line);}
-  .pj i{grid-row:span 2;padding-top:3px;font-style:normal;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--hx-accent);}
-  .pj p{margin:0;font-size:16px;font-weight:600;color:var(--hx-ink);}
-  .pj em{font-style:normal;font-size:13px;color:var(--hx-muted);}
-  .cap-card small{margin-top:12px;}
-
-  /* labels the engine pins onto the canvas: buildings, levels, model names */
-  .hx-labels{display:none;}
-  .anim .hx-labels{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;}
-  .hx-label{
-    position:absolute;opacity:0;white-space:nowrap;transform:translateY(-50%);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;color:var(--hx-muted);
-  }
-  .hx-label-c{transform:translate(-50%,-50%);}
-  .hx-label-r{transform:translate(-100%,-50%);}
-  .hx-label-hi{color:var(--hx-amber);}
-  .hx-label-node{font-size:11.5px;letter-spacing:.02em;color:var(--hx-ink);}
-  .hx-label-alert{padding:3px 7px;border:1px solid rgba(240,164,76,.55);border-radius:3px;background:rgba(6,11,16,.8);}
-  @media (max-width:700px){
-    .hx-label{font-size:9px;letter-spacing:.06em;}
-    .hx-label-node{font-size:8.5px;letter-spacing:0;}
-    .hx-label-hi:not(.hx-label-node):not(.hx-label-alert){white-space:normal;width:calc(100vw - 32px);text-align:center;line-height:1.5;}
-  }
-
-  /* nav reads light-on-dark while it sits over the hero */
-  .nav{transition:background .3s ease,border-color .3s ease;}
-  .nav.on-dark{background:rgba(6,11,16,.55);border-bottom-color:rgba(255,255,255,.08);}
-  .nav.on-dark .nav-name{color:#e9f1f5;}
-  .nav.on-dark .nav-links a{color:#8aa0ae;}
-  .nav.on-dark .nav-links a:hover{color:#34d399;}
-  .nav.on-dark .nav-toggle{color:#e9f1f5;border-color:rgba(255,255,255,.22);}
-  @media (max-width:720px){
-    .nav.on-dark .nav-links{background:#060b10;border-bottom-color:rgba(255,255,255,.08);}
-    .nav.on-dark .nav-links a{border-top-color:rgba(255,255,255,.08);}
-  }
-
-  /* ---------- staggered children ---------- */
-  .anim .pillars .pillar,
-  .anim .case .metric{opacity:.75;transform:translateY(8px);
-      transition:opacity .5s ease, transform .55s cubic-bezier(.2,.7,.3,1);}
-  .anim .pillars.in .pillar,
-  .anim .case.in .metric{opacity:1;transform:none;}
-  .anim .pillars.in .pillar:nth-child(2){transition-delay:.08s;}
-  .anim .pillars.in .pillar:nth-child(3){transition-delay:.16s;}
-  .anim .pillars.in .pillar:nth-child(4){transition-delay:.24s;}
-  .anim .case.in .metric:nth-child(1){transition-delay:.2s;}
-  .anim .case.in .metric:nth-child(2){transition-delay:.3s;}
-  .anim .case.in .metric:nth-child(3){transition-delay:.4s;}
-
-  /* ---------- pipeline: scrubbed by scroll, then data keeps flowing ----------
-     Without JS the arrows stay as plain text arrows. With motion on, each
-     arrow becomes a track that fills as the diagram scrolls through view. */
-  .anim .pipe-node{transition:border-color .3s ease, color .3s ease, background .3s ease, box-shadow .3s ease;}
-  .anim .pipe-node.is-end:not(.lit){border-color:var(--rule-strong);color:var(--ink-soft);background:var(--surface);}
-  .anim .pipe-node.lit{border-color:var(--accent);color:var(--accent);}
-  .anim .pipe-node.is-end.lit{box-shadow:0 0 0 3px var(--accent-soft);}
-  .anim .pipe.flowing .pipe-node.is-end{animation:glow 2.8s ease-in-out infinite;}
-  .anim .pipe-arrow{
-    position:relative;width:28px;height:10px;font-size:0;color:transparent;
-    background:linear-gradient(var(--rule-strong),var(--rule-strong)) 0 50%/100% 2px no-repeat;
-  }
-  .anim .pipe-arrow::after{
-    content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--accent);
-    transform:scaleX(var(--f,0));transform-origin:left;
-  }
-  .anim .pipe-arrow::before{
-    content:"";position:absolute;left:-3px;top:2px;width:6px;height:6px;border-radius:50%;
-    background:var(--figure);opacity:0;z-index:1;
-  }
-  .anim .pipe.flowing .pipe-arrow::before{animation:packet 1.6s linear infinite;animation-delay:calc(var(--i,0) * .4s);}
-  @keyframes packet{
-    0%{transform:translateX(0);opacity:0;}
-    15%,85%{opacity:1;}
-    100%{transform:translateX(28px);opacity:0;}
-  }
-  @keyframes glow{0%,100%{box-shadow:0 0 0 3px var(--accent-soft);}50%{box-shadow:0 0 0 7px var(--accent-soft);}}
-
-  /* ---------- experience timeline ---------- */
-  .roles{position:relative;padding-left:26px;}
-  .roles::before,.roles::after{
-    content:"";position:absolute;left:4px;top:8px;bottom:22px;width:2px;background:var(--rule);
-  }
-  .roles::after{background:var(--accent);transform:scaleY(var(--tl,1));transform-origin:top;}
-  .role{position:relative;}
-  .role::before{
-    content:"";position:absolute;left:-26px;top:26px;width:10px;height:10px;border-radius:50%;
-    background:var(--accent-soft);border:2px solid var(--accent);z-index:1;
-  }
-  .role:first-child::before{top:6px;}
-  .anim .role::before{background:var(--ground);border-color:var(--rule-strong);
-      transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;}
-  .anim .role.on::before{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
-    .rv,.anim .rv{opacity:1!important;transform:none!important;}
-  }
-
-  /* ---------- hero stage rail and skip link ----------
-     The story settles on whole stages (see snapping in the hero script); the
-     rail shows where you are and jumps to any stage, "Skip" goes past it all. */
-  .hx-rail,.hx-skip{display:none;}
-  .anim .hx-rail{
-    display:flex;flex-direction:column;align-items:flex-end;gap:13px;
-    position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:4;
-  }
-  .hx-rail button{
-    all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--hx-muted);
-  }
-  .hx-rail button span{opacity:0;transform:translateX(6px);transition:opacity .2s ease,transform .2s ease;white-space:nowrap;}
-  .hx-rail button::after{
-    content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--hx-muted);
-    transition:background .2s ease,border-color .2s ease,transform .2s ease;
-  }
-  .hx-rail button:hover span,.hx-rail button:focus-visible span{opacity:1;transform:none;}
-  .hx-rail button.on{color:var(--hx-ink);}
-  .hx-rail button.on::after{background:var(--hx-accent);border-color:var(--hx-accent);transform:scale(1.25);}
-  .hx-rail button:focus-visible{outline:1px solid var(--hx-accent);outline-offset:4px;}
-  .anim .hx-cue{display:none;}
-  .anim .hx-skip{
-    display:inline-block;position:absolute;z-index:4;right:22px;bottom:22px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--hx-soft);text-decoration:none;padding:7px 11px;border:1px solid var(--hx-line);border-radius:3px;
-    background:rgba(6,11,16,.6);opacity:0;pointer-events:none;transition:opacity .3s ease,color .2s ease,border-color .2s ease;
-  }
-  .anim .hx.past-intro .hx-skip{opacity:1;pointer-events:auto;}
-  .anim .hx-skip:hover{color:var(--hx-accent);border-color:var(--hx-accent);}
+  /* hero */
+  .hero{padding:44px 0 30px;border-bottom:1px solid var(--rule)}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+  .id{display:flex;gap:18px;align-items:center}
+  .photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+  .hero h1{font-size:34px;letter-spacing:-.01em}
+  .role{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--accent)}
+  .where{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .pitch{font-size:18px;max-width:700px;margin:20px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .verified{text-align:right}
+  .verified p{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .badges{display:flex;gap:8px;justify-content:flex-end}
+  .badges img{width:64px;height:64px;object-fit:contain;display:block}
   @media (max-width:760px){
-    .anim .hx-rail{display:none;}
-    .anim .hx-skip{right:50%;transform:translateX(50%);bottom:calc(14px + env(safe-area-inset-bottom));}
+    .hero{padding-top:28px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero h1{font-size:27px}
+    .photo{width:72px;height:72px}
+    .pitch{font-size:17px}
+    .verified{text-align:left}
+    .badges{justify-content:flex-start}
+  }
+  @media (max-width:480px){
+    .id{flex-direction:column;align-items:flex-start;gap:12px}
+    .role{font-size:16px}
   }
 
-  /* ---------- readability ---------- */
-  .sec-lede{font-size:17px;}
-  .pillar p{font-size:15.5px;line-height:1.64;}
-  .fig dd{font-size:14.5px;}
-  .case h3{font-size:21px;}
-  .case-id,.qa dt,.chip,.metric span{font-size:11.5px;}
-  .metric span{font-size:10.5px;}
-  .metric b{font-size:18px;}
-  .qa dd{font-size:15.5px;line-height:1.66;}
-  .solved li{font-size:15px;}
-  .role h3{font-size:17.5px;}
-  .role .org{font-size:14.5px;}
-  .role li{font-size:15.5px;line-height:1.62;}
+  /* impact */
+  .impact{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .impact div{background:var(--soft);border-radius:8px;padding:14px 16px}
+  .impact b{display:block;font-size:26px;line-height:1.15}
+  .impact span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
+  .impact-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+  @media (max-width:760px){ .impact{grid-template-columns:repeat(2,1fr)} }
+
+  /* sections */
+  section{padding:40px 0;border-bottom:1px solid var(--rule)}
+  section h2{font-size:24px;margin-bottom:18px}
+  .lede{color:var(--muted);margin:-8px 0 20px}
+
+  /* experience */
+  .job{padding:16px 0;border-top:1px solid var(--rule)}
+  .job:first-of-type{border-top:0;padding-top:0}
+  .job-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .job h3{font-size:18px}
+  .when{color:var(--muted);font-size:15px;white-space:nowrap}
+  .org{margin:2px 0 6px;color:var(--muted);font-size:15px}
+  .job ul{margin:6px 0 0;padding-left:20px}
+  .job li{margin:4px 0}
+
+  /* projects */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+  .card.wide{grid-column:1 / -1}
+  .kicker{font-size:13px;color:var(--muted);margin:0 0 4px}
+  .card h3{font-size:19px}
+  .card p{margin:8px 0 0}
+  .results{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px}
+  .results li{font-size:15px;padding-left:16px;position:relative}
+  .results li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--good)}
+  .links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px;font-size:15px}
+  details{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:15px}
+  details dl{margin:10px 0 0}
+  details dt{font-weight:600;font-size:14px;margin-top:10px}
+  details dd{margin:2px 0 0;font-size:15px;color:#2b3744}
+  .shot{margin:14px 0 0}
+  .shot img{width:100%;max-width:360px;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+  .shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  .more{margin-top:16px;font-size:15px;color:var(--muted)}
+  @media (max-width:760px){ .cards{grid-template-columns:1fr} }
+
+  /* skills, education */
+  .skills{display:grid;grid-template-columns:220px 1fr;gap:10px 20px;margin:0}
+  .skills dt{font-weight:600}
+  .skills dd{margin:0;color:#2b3744}
+  @media (max-width:760px){ .skills{grid-template-columns:1fr;gap:2px} .skills dd{margin-bottom:10px} }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .two h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
+  .row:first-of-type{border-top:0}
+  .row strong{display:block;font-weight:600}
+  .row span{color:var(--muted);font-size:15px}
+  .row .when{font-size:14px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
+
+  /* contact and footer */
+  .contact{text-align:center;border-bottom:0}
+  .contact p{max-width:620px;margin:0 auto}
+  .contact .cta{justify-content:center}
+  footer{padding:22px 0 34px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media print{
+    .bar,.cta,.verified,summary,.links,.skip{display:none!important}
+    section,.hero{padding:16px 0}
+    .card{break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
 </style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
 
-<a class="skip" href="#value">Skip to content</a>
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="nav-name" href="#top">Hari Ulaganathan</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <div class="nav-links" id="nav-links">
-      <a href="#value">Value</a>
-      <a href="#work">Case studies</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Hari Ulaganathan</a>
+    <nav aria-label="Sections">
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
-    </div>
+    </nav>
+    <a class="btn small" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
-</nav>
+</header>
 
-<section class="hx" id="top">
-  <div class="hx-pin">
-    <canvas class="hx-cv" aria-hidden="true"></canvas>
-
-    <div class="wrap hx-ui">
-      <div class="hx-top">
-        <img class="portrait" src="hari.jpg" alt="Hari Prasath Ulaganathan">
-        <div>
-          <div class="hero-meta"><span>Data Analyst</span><span>Silverthorne, Colorado</span><span>Open to relocation</span></div>
+<main>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="id">
+          <img class="photo" src="hari.jpg" width="92" height="92" alt="Hari Prasath Ulaganathan">
+          <div>
+            <h1>Hari Prasath Ulaganathan</h1>
+            <p class="role">Data Analyst · Analytics Engineering, BI &amp; AI Automation</p>
+            <p class="where">Silverthorne, Colorado · Open to relocation</p>
+          </div>
         </div>
-        <div class="hx-badges" aria-label="Verified credentials">
-          <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener" title="Claude Code 101 course completion badge: click to verify"><img src="badges/claude-code-101.png" alt="Claude Code 101 course completion badge, Claude Academy" width="80" height="80" loading="lazy" decoding="async"></a>
-          <a href="https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile" target="_blank" rel="noopener" title="ThoughtSpot Business Analyst badge: click to verify"><img src="badges/thoughtspot.png" alt="ThoughtSpot Business Analyst badge" width="80" height="80" loading="lazy" decoding="async"></a>
-          <a href="https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17" target="_blank" rel="noopener" title="Databricks Generative AI Fundamentals accreditation: click to verify"><img src="badges/databricks-genai.png" alt="Databricks Generative AI Fundamentals accreditation" width="80" height="80" loading="lazy" decoding="async"></a>
-          <a href="https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4" target="_blank" rel="noopener" title="Databricks Lakehouse Fundamentals accreditation: click to verify"><img src="badges/databricks-lakehouse.png" alt="Databricks Lakehouse Fundamentals accreditation" width="80" height="80" loading="lazy" decoding="async"></a>
-        </div>
-      </div>
-
-      <div class="hx-stage">
-        <h1 class="hx-name">Hari Prasath Ulaganathan</h1>
-      </div>
-
-      <div class="hx-bottom">
-        <p class="thesis">I build the layer between raw data and the decision: <strong>modeling source data into tested, documented pipelines</strong>, then the dashboards and reports teams actually act on. Four-plus years across analytics, BI and reporting, in SQL, Python, dbt/Snowflake and Looker.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:hari8059@gmail.com">Email me</a>
+        <p class="pitch">I turn messy operational data into tools teams use every day. Four-plus years across analytics, BI and reporting, most recently a scheduling engine used by 41 colleagues, a budget system that helped cut spending by at least $1,500 a month, and a RAG assistant that answers questions about inspection records with cited sources.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:hari8059@gmail.com">Email me</a>
           <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           <a class="btn" href="https://www.linkedin.com/in/hari-prasath-u--/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/hari-94" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
+      <div class="verified">
+        <p>Verified credentials</p>
+        <div class="badges">
+          <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener" title="Claude Code 101, Claude Academy: verify"><img src="badges/claude-code-101.png" width="64" height="64" alt="Claude Code 101 course completion badge, Claude Academy"></a>
+          <a href="https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile" target="_blank" rel="noopener" title="ThoughtSpot Business Analyst: verify"><img src="badges/thoughtspot.png" width="64" height="64" alt="ThoughtSpot Business Analyst badge"></a>
+          <a href="https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17" target="_blank" rel="noopener" title="Databricks Generative AI Fundamentals: verify"><img src="badges/databricks-genai.png" width="64" height="64" alt="Databricks Generative AI Fundamentals accreditation"></a>
+          <a href="https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4" target="_blank" rel="noopener" title="Databricks Lakehouse Fundamentals: verify"><img src="badges/databricks-lakehouse.png" width="64" height="64" alt="Databricks Lakehouse Fundamentals accreditation"></a>
+        </div>
+      </div>
+    </div>
+    <div class="impact" aria-label="Impact at a glance">
+      <div><b>4+ years</b><span>in analytics, BI and reporting</span></div>
+      <div><b>990 hrs</b><span>of manual work removed a year</span></div>
+      <div><b>$36,250</b><span>in cost avoided a year</span></div>
+      <div><b>41</b><span>colleagues using my scheduling app</span></div>
+    </div>
+    <p class="impact-note">Yearly figures from the scheduling and budget tools: scheduling over 365 days, budget entry over a 260-day working year.</p>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head"><h3>Room Quality Supervisor (RQS) &amp; Internal Tools Developer</h3><span class="when">Nov 2025 – Dec 2026</span></div>
+      <p class="org">Grand Colorado on Peak 8 · Housekeeping Operations</p>
+      <ul>
+        <li>Built a Python scheduling engine (bin-packing plus a Google OR-Tools solver) and automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 41 colleagues; saves 2+ hours and about $50 a day.</li>
+        <li>Built a budget application (Python, Streamlit, Supabase) with a live dashboard and over-budget alerts that helped cut spending by at least $1,500 a month.</li>
+        <li>Led the no-outage move from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript), with a verified database copy and an owner hand-over runbook.</li>
+        <li>Turned an 85-sheet Excel scheduling workbook into 30,401 clean shift records with a Python ETL, then analyzed workload balance across 181 employees.</li>
+        <li>Inspected and signed off rooms daily, coached housekeepers on standards and kept workloads fair for a largely Spanish-speaking team.</li>
+      </ul>
     </div>
 
-    <div class="hx-cue" aria-hidden="true">SCROLL</div>
+    <div class="job">
+      <div class="job-head"><h3>Solutions Analyst</h3><span class="when">Aug 2022 – Jun 2023</span></div>
+      <p class="org">ThoughtSpot</p>
+      <ul>
+        <li>Turned client requirements into KPI definitions, report specs and on-schedule dashboards that client teams used for self-service analysis.</li>
+        <li>Built a layered ETL pipeline: Python ingestion on Databricks, then dbt staging, intermediate and mart models on Snowflake, guarded by 51 data tests.</li>
+        <li>Wrote the data analysis behind proposals that won new client engagements, and coached teammates on SQL and data-quality investigation.</li>
+      </ul>
+    </div>
 
-    <nav class="hx-rail" aria-label="Jump to a part of the story">
-      <button type="button"><span>Intro</span></button>
-      <button type="button"><span>Projects</span></button>
-      <button type="button"><span>Scheduling: problem</span></button>
-      <button type="button"><span>Scheduling: engine</span></button>
-      <button type="button"><span>Budget tracking</span></button>
-      <button type="button"><span>Analytics warehouse</span></button>
-      <button type="button"><span>The payoff</span></button>
-    </nav>
-    <a class="hx-skip" href="#value">Skip intro ↓</a>
+    <div class="job">
+      <div class="job-head"><h3>PMO Senior Executive</h3><span class="when">Jun 2020 – Nov 2021</span></div>
+      <p class="org">CMA-CGM</p>
+      <ul>
+        <li>Built the IT infrastructure team's KPI dashboards and published weekly and monthly status reports on resource allocation and delivery.</li>
+        <li>Built Looker Explores on Snowflake so PMO and infrastructure teams could pull their own ticketing and resource KPIs.</li>
+        <li>Spotted delivery risks in project and resource trends and escalated them early, so blockers were resolved faster.</li>
+      </ul>
+    </div>
 
-    <div class="hx-labels" aria-hidden="true"></div>
-
-    <div class="hx-caps">
-      <div class="cap cap-intro"><div class="cap-card">
-        <b>Recent projects</b>
-        <strong>A few things I've built lately.</strong>
-        <div class="pj"><i>01</i><p>Housekeeping scheduling, automated</p><em>Grand Colorado on Peak 8 · Python, OR-Tools, Power Automate</em></div>
-        <div class="pj"><i>02</i><p>Budget tracking system</p><em>Grand Colorado on Peak 8 · Streamlit, Supabase</em></div>
-        <div class="pj"><i>03</i><p>Analytics warehouse</p><em>dbt · 15 models · 51 tests</em></div>
-        <div class="pj"><i>04</i><p>What they're worth</p><em>Hours and dollars saved each year</em></div>
-        <small>Keep scrolling to watch them run ↓</small>
-      </div></div>
-      <div class="cap"><b>01 · Scheduling engine · The problem</b><span>245 rooms across three buildings, <em>assigned by hand</em> every morning.</span><small>Real floor plans · illustrative day · <a href="#work">how it works ↓</a></small></div>
-      <div class="cap"><b>01 · Scheduling engine · The algorithm</b><span>Now it builds itself at 5 AM: <em>fair workloads, less walking</em>, no rule broken.</span><small><a href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">BGV-Scheduling</a> · <a href="#scheduling">details ↓</a></small></div>
-      <div class="cap"><b>02 · Budget tracking</b><span>Every expense recorded once and <em>compared with the budget as it happens</em>, with a warning before it runs over.</span><small><a href="https://github.com/hari-94/gc8-budget-tracker" target="_blank" rel="noopener">gc8-budget-tracker</a> · illustrative months · <a href="#work">details ↓</a></small></div>
-      <div class="cap"><b>03 · Analytics warehouse</b><span>Raw data modeled into <em>tested layers</em>, so the dashboard number can be trusted.</span><small><a href="https://github.com/hari-94/dbt_TS" target="_blank" rel="noopener">dbt_TS</a> · <a href="#work">details ↓</a></small></div>
-      <div class="cap"><b>04 · The payoff</b><span>What the tools <em>give back every year</em>.</span><small><a href="#work">See the case studies ↓</a></small></div>
+    <div class="job">
+      <div class="job-head"><h3>Management Trainee, Risk Management</h3><span class="when">Jul 2019 – Jun 2020</span></div>
+      <p class="org">CMA-CGM</p>
+      <ul>
+        <li>Handled ad-hoc analysis, project reporting and asset tracking for leadership in the risk management team.</li>
+      </ul>
     </div>
   </div>
 </section>
-<div class="hx-fade" aria-hidden="true"></div>
 
-<main class="wrap">
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">What each one solved and what changed. Open "How it works" for the detail.</p>
+    <div class="cards">
 
-  <section class="sec" id="value">
-    <span class="eyebrow">What I bring to a team</span>
-    <h2 class="sec-h">Analysts who only build charts create a queue. I try to remove one.</h2>
-    <p class="sec-lede">Every point below is something I have already shipped in production; the evidence sits in the case studies further down.</p>
+      <article class="card wide" id="scheduling">
+        <p class="kicker">Grand Colorado on Peak 8 · 2025–2026</p>
+        <h3>Housekeeping scheduling, automated end to end</h3>
+        <p>Every morning two people split 100+ rooms among 15–30 housekeepers by hand, then typed each assignment into HotSOS. A Python and OR-Tools engine now builds fair, walk-efficient room lists at 5 AM and sends them to HotSOS, SharePoint and Teams with no manual steps.</p>
+        <ul class="results">
+          <li>2+ staff hours and about $50 saved a day, at $0 a month to run</li>
+          <li>41 colleagues using it: 28 housekeepers, 10 inspectors, 3 managers</li>
+          <li>95% of room lists paced to finish by 3:30 PM; inspector rounds crossing buildings down from 245 to 192</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>OR-Tools</li><li>Streamlit</li><li>Supabase</li><li>Power Automate</li><li>SharePoint</li><li>Teams</li></ul>
+        <div class="links"><a href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">Code on GitHub</a><a href="bgv-scheduling-flow.gif" target="_blank" rel="noopener">48-second walkthrough</a></div>
+        <details>
+          <summary>How it works</summary>
+          <dl>
+            <dt>Engine</dt><dd>Packs each day's rooms into balanced workloads under the department's hard rules: a time cap per person, one apartment to one housekeeper, never two buildings that don't connect. Rooms are ordered by walking route from the real floor plans, and an OR-Tools (CP-SAT) solver checks each building for the fewest people and the tightest fit.</dd>
+            <dt>App</dt><dd>Streamlit and Supabase, with roles for managers, inspectors, housekeepers and housepersons. Each person sees their own rooms on their phone, in English or Spanish, with a done-by time for each room. Managers reassign rooms by drag and drop.</dd>
+            <dt>Automation</dt><dd>Power Automate saves the front desk's Arrival Report from email. At 5 AM an agent on the office PC pulls the room report and staff schedule, builds the schedule, writes the sheet back to SharePoint and sends every assignment to HotSOS. A second PC takes over if the first is down.</dd>
+            <dt>Forecast and reports</dt><dd>Bookings for the next 21 days become housekeeper and inspector headcounts; reports count rooms cleaned and inspected per person and flag late starts.</dd>
+          </dl>
+          <figure class="shot"><img src="bgv-scheduling-still.png" width="864" height="1080" loading="lazy" alt="Summary of the scheduling system: the problem, the engine, the team app, the 5 AM automation and the results."><figcaption>The system on one page.</figcaption></figure>
+        </details>
+      </article>
 
-    <div class="pillars rv">
-      <div class="pillar">
-        <span class="tag">End to end</span>
-        <h3>I own the whole path, not just the last chart</h3>
-        <p>I model raw source data into layered, version-controlled dbt marts on Snowflake, then build reporting on top of that curated layer, so the number on the dashboard has a traceable lineage instead of a one-off script behind it.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Self-service</span>
-        <h3>I build self-service so the queue shrinks</h3>
-        <p>At CMA-CGM I defined Looker Explores and metric definitions so PMO and infrastructure teams could pull their own ticketing and resource numbers. Requests that used to need an analyst stopped needing one.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Data quality</span>
-        <h3>I check the number before someone else has to</h3>
-        <p>I trace upstream discrepancies back to source tables and embed validation and tests into transformations, so dashboard metrics reconcile with the source of truth and people keep trusting the report.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Translation</span>
-        <h3>I turn a business question into a spec</h3>
-        <p>An MBA and two years in a PMO taught me to sit with stakeholders, gather requirements and convert them into KPI and metric definitions and report specifications before any SQL gets written.</p>
-      </div>
+      <article class="card" id="rag">
+        <p class="kicker">Personal project on the scheduling app · Dec 2026</p>
+        <h3>RAG over a housekeeping inspection log</h3>
+        <p>Managers ask the daily inspection sheet questions in plain English. It is indexed as readable records, the best eight are retrieved with filters and BM25, and Claude answers from them with numbered citations.</p>
+        <ul class="results">
+          <li>For 79/79 test questions, the records holding the answer were in the top 8</li>
+          <li>All 8,383 typed names matched to the right person</li>
+          <li>7,004 records indexed in 0.1 s</li>
+        </ul>
+        <ul class="chips"><li>RAG</li><li>Claude API</li><li>BM25</li><li>Python</li><li>Evaluation</li></ul>
+        <div class="links"><a href="https://github.com/hari-94/BGV-Scheduling/blob/main/ask_rag.py" target="_blank" rel="noopener">Code on GitHub</a></div>
+        <details>
+          <summary>How it works</summary>
+          <dl>
+            <dt>Index</dt><dd>Each room on each tab (who cleaned and inspected it, as typed and as matched), each person's day, and weekly and monthly summaries and rankings whose counts come from the same function as the manager report.</dd>
+            <dt>Retrieve</dt><dd>The question becomes filters (room, person, dates, job), by rules or by Claude with structured outputs. Keyword retrieval, not embeddings: an embedding puts room 2307B next to 2307C.</dd>
+            <dt>Generate and check</dt><dd>Claude answers from the eight records only, passed as search results with citations on. Totals are retrieved, never added up by the model, and every number and name in an answer is checked against its sources. Two people fitting a name triggers a question back.</dd>
+            <dt>Tested</dt><dd>An evaluation harness builds a made-up resort's sheet with the real one's quirks and runs it through the app's own reader, name matcher and counter. No real names appear in the figures above.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="card" id="cloudflare">
+        <p class="kicker">Grand Colorado on Peak 8 · Nov–Dec 2026</p>
+        <h3>Platform move to Cloudflare, with no outage</h3>
+        <p>Moved the scheduling platform from Streamlit and Supabase to Cloudflare Workers and D1 in reversible night-time steps, with the old stack running until the new one had proven itself.</p>
+        <ul class="results">
+          <li>6,471 rows copied, every checksum matched</li>
+          <li>121 automated tests passing</li>
+          <li>0 planned outages; a runbook anyone can repeat in about an hour</li>
+        </ul>
+        <ul class="chips"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Python</li><li>Vitest</li></ul>
+        <div class="links"><a href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">Code on GitHub</a></div>
+        <details>
+          <summary>How it works</summary>
+          <dl>
+            <dt>Plan</dt><dd>Four rules: the current app keeps running until nobody needs it; every switch is one setting that can be flipped back; live changes happen at night; nothing is deleted until its replacement has run cleanly for two weeks.</dd>
+            <dt>Measured first</dt><dd>The free plan's limits were checked against the real workload: about 270,000 rows read a day, 5% of the free limit.</dd>
+            <dt>Database</dt><dd>A Python tool copies every table into D1 and verifies row counts and a checksum per table. The data layer gained a mode switch (Supabase, both, D1) re-read every minute, so a cutover needs no restart.</dd>
+            <dt>New app</dt><dd>A strict TypeScript Worker with validated requests, structured logs and nightly jobs, tested inside the Workers runtime and deployed with Wrangler, with one-command rollback.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="card" id="budget">
+        <p class="kicker">Grand Colorado on Peak 8 · 2025–2026</p>
+        <h3>Budget management system</h3>
+        <p>Budget tracking lived in spreadsheets, an hour of entry a day, where the same expense could be entered twice. A full-stack app now keeps one record per expense, with a live dashboard and alerts before spending runs over.</p>
+        <ul class="results">
+          <li>1 hour of manual entry removed a day</li>
+          <li>At least $1,500 a month in curtailed expenses</li>
+          <li>Duplicate expenses blocked by the database itself</li>
+        </ul>
+        <ul class="chips"><li>Streamlit</li><li>Supabase</li><li>PostgreSQL</li><li>ReportLab</li></ul>
+        <div class="links"><a href="https://github.com/hari-94/gc8-budget-tracker" target="_blank" rel="noopener">Code on GitHub</a></div>
+        <details>
+          <summary>How it works</summary>
+          <dl>
+            <dt>Built</dt><dd>Vendor management and database-enforced duplicate prevention, a dashboard with month-over-month variance and over-budget alerts, and automated PDF reports for stakeholders. Deployed through GitHub and Streamlit Cloud.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="card" id="labor">
+        <p class="kicker">Grand Colorado on Peak 8 · 2025–2026</p>
+        <h3>Labor schedule data recovery</h3>
+        <p>Years of scheduling history sat in one 85-sheet Excel workbook nobody could query. A Python ETL turned it into one clean table, so scheduling policy could be argued from measured history.</p>
+        <ul class="results">
+          <li>30,401 shift records recovered</li>
+          <li>85 sheets consolidated</li>
+          <li>181 employees covered by trend, clustering and workload-balance analysis</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>openpyxl</li><li>ETL</li><li>Clustering</li></ul>
+      </article>
+
+      <article class="card" id="dbt">
+        <p class="kicker">ThoughtSpot · 2022–2023</p>
+        <h3>Analytics pipeline modernization</h3>
+        <p>Reporting ran on ad-hoc SQL with no version control or tests, and recurring reports were assembled by hand. Four sources now flow through layered dbt models on Snowflake, and the reports generate themselves.</p>
+        <ul class="results">
+          <li>3 dbt model layers: staging, intermediate, mart</li>
+          <li>51+ data tests stop bad data at build time</li>
+          <li>Manual report assembly removed entirely</li>
+        </ul>
+        <ul class="chips"><li>dbt</li><li>Snowflake</li><li>Databricks</li><li>Python</li><li>SQL</li></ul>
+        <div class="links"><a href="https://github.com/hari-94/dbt_TS" target="_blank" rel="noopener">Code on GitHub</a></div>
+      </article>
+
+      <article class="card" id="looker">
+        <p class="kicker">CMA-CGM · 2020–2021</p>
+        <h3>Self-service BI enablement</h3>
+        <p>PMO and IT infrastructure teams routed every request for ticketing and resource numbers through an analyst. LookML Explores and metric definitions over curated Snowflake tables let them pull their own.</p>
+        <ul class="results">
+          <li>Teams self-served their KPI reporting</li>
+          <li>Dashboard metrics reconciled to source-of-truth records</li>
+        </ul>
+        <ul class="chips"><li>Looker</li><li>LookML</li><li>Snowflake</li><li>SQL</li></ul>
+      </article>
+
     </div>
-  </section>
+    <p class="more">More on GitHub: machine learning and statistics notebooks (<a href="https://github.com/hari-94/DS-Projects" target="_blank" rel="noopener">DS-Projects</a>) and a PySpark lakehouse over 41M NYC taxi trips (<a href="https://github.com/hari-94/nyc-taxi-lakehouse" target="_blank" rel="noopener">nyc-taxi-lakehouse</a>).</p>
+  </div>
+</section>
 
-  <section class="sec">
-    <span class="eyebrow">Measured impact</span>
-    <h2 class="sec-h">What the tools I built are worth in a year</h2>
-    <p class="sec-lede">Time and cost taken out of one department's operation by two tools now running in production.</p>
-
-    <dl class="figures rv">
-      <div class="fig">
-        <dt data-count="990" data-suffix=" hrs">990 hrs</dt>
-        <dd>of manual work removed a year: <strong>about 3 hours a day</strong> across scheduling and budget entry</dd>
-      </div>
-      <div class="fig">
-        <dt data-count="36250" data-prefix="$">$36,250</dt>
-        <dd>cost avoided a year: <strong>$50/day</strong> in scheduling plus <strong>$1,500/month</strong> in curtailed expenses</dd>
-      </div>
-      <div class="fig">
-        <dt data-count="30401">30,401</dt>
-        <dd>shift records recovered from <strong>85</strong> spreadsheet tabs</dd>
-      </div>
-      <div class="fig">
-        <dt data-count="181">181</dt>
-        <dd>employees covered by the resulting schedule analysis</dd>
-      </div>
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages &amp; databases</dt><dd>SQL, Python, R, TypeScript, PL/SQL, PostgreSQL, MySQL, Microsoft SQL Server</dd>
+      <dt>BI &amp; reporting</dt><dd>Power BI, Tableau, Looker (LookML), ThoughtSpot, Qlik Sense, Excel (Power Query, pivot tables), KPI design</dd>
+      <dt>Analytics engineering</dt><dd>dbt, Snowflake, Databricks, Airflow, Azure Data Factory, Azure Data Lake, AWS, ETL, dimensional modeling, data quality testing</dd>
+      <dt>AI &amp; automation</dt><dd>RAG, Claude API (structured outputs, citations), LLM agents, MCP, Google OR-Tools, Power Automate, Streamlit, Supabase, Cloudflare Workers &amp; D1, REST APIs, Git/GitHub</dd>
+      <dt>Data science</dt><dd>Pandas, NumPy, scikit-learn, XGBoost, Statsmodels, regression, classification, model tuning, time series forecasting, clustering, NLP</dd>
+      <dt>Working with people</dt><dd>Requirements gathering, stakeholder communication, documentation, project management, proposal writing</dd>
+      <dt>Spoken languages</dt><dd>Tamil (fluent), English (fluent), Spanish (basic communication)</dd>
     </dl>
-    <p class="fig-basis">Scheduling runs every day, so it is annualized over 365 days; budget entry over a 260-day working year. Daily and monthly figures are conservative baselines; the yearly numbers follow from them.</p>
+  </div>
+</section>
 
-    <div class="pipe">
-      <span class="pipe-node">raw source</span>
-      <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-      <span class="pipe-node">staging</span>
-      <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-      <span class="pipe-node">intermediate</span>
-      <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-      <span class="pipe-node">mart</span>
-      <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-      <span class="pipe-node is-end">dashboard / report</span>
-      <p class="pipe-cap">The dbt layering I use on Snowflake: each stage version-controlled, documented and testable, so a metric can be traced back to the row it came from.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="work">
-    <span class="eyebrow">Case studies</span>
-    <h2 class="sec-h">Seven problems, and what changed</h2>
-    <p class="sec-lede">Most recent first. Each follows the same shape: the problem someone actually had, what I built, and what was different afterwards.</p>
-
-    <div class="cases">
-
-      <article class="case rv" id="ask">
-        <div>
-          <div class="case-id">Personal project on the scheduling app &nbsp;&middot;&nbsp; Dec 2026</div>
-          <h3>RAG over a housekeeping inspection log: plain-English questions, cited answers</h3>
-          <div class="stack">
-            <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Claude API</span><span class="chip">BM25 retrieval</span><span class="chip">Citations</span><span class="chip">Evaluation</span>
-          </div>
-          <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling/blob/main/ask_rag.py" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
-          <div class="metrics">
-            <div class="metric"><b data-count="7004">7,004</b><span>records indexed in 0.1 s</span></div>
-            <div class="metric"><b>79/79</b><span>questions: the answer's records retrieved in the top 8</span></div>
-            <div class="metric"><b data-count="100" data-suffix="%">100%</b><span>of 8,383 typed names matched</span></div>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>Managers answered "who cleaned 2307B on the 14th?" or "how many rooms did she inspect this month?" by scrolling a workbook with one tab a day, where the same person is typed six different ways.</dd></div>
-          <div><dt>Index</dt><dd>Every tab becomes records a person could read: each room (who cleaned it and who inspected it, as typed and as matched), each person's day, and weekly and monthly summaries and rankings whose counts come from the same function as the manager report.</dd></div>
-          <div><dt>Retrieve</dt><dd>The question is read into filters (room, person, dates, job), by rules or by Claude with structured outputs. Matching records are ranked with BM25 and the best eight are kept. Keyword retrieval, not embeddings: an embedding puts room 2307B next to 2307C.</dd></div>
-          <div><dt>Generate</dt><dd>Claude answers from those eight records only, passed as search results with citations on, so every sentence points to the record it came from and the page lists the sources, numbered.</dd></div>
-          <div><dt>Guardrails</dt><dd>Totals are retrieved, never added up by the model. Every number and name in an answer is checked against its sources. When two people fit a name it asks which one, and no guest data is ever indexed.</dd></div>
-          <div><dt>Tested</dt><dd>An evaluation harness builds a made-up resort's sheet with the real one's quirks and runs it through the app's own reader, name matcher and counter. Every typed name matched, and for all 79 test questions the records holding the answer were among the eight retrieved.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Shipped to the scheduling app's manager pages; Claude writes the answers once an API key is added, and until then answers are made from the retrieved records. The harness also found that names typed initial-first ("A. Bustos") were being read as nobody by the existing report.</dd></div>
-        </dl>
-        <div class="pipe" style="grid-column:1 / -1;margin-top:0;">
-          <span class="pipe-node">sheet tabs</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node">index: 7,004 records</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node">filters + BM25, top 8</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node">Claude, cited search results</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node is-end">check numbers &amp; names</span>
-          <p class="pipe-cap">Each answer shows its sources, numbered. Figures are from the made-up evaluation sheet; no real names or rooms appear here.</p>
-        </div>
-      </article>
-
-      <article class="case rv" id="cloudflare">
-        <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;&middot;&nbsp; Nov&ndash;Dec 2026 &nbsp;&middot;&nbsp; completed</div>
-          <h3>Moving the platform from Streamlit and Supabase to Cloudflare, with no outage</h3>
-          <div class="stack">
-            <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Cloudflare Workers</span><span class="chip">Cloudflare D1</span><span class="chip">Wrangler</span><span class="chip">Vitest</span><span class="chip">Python</span><span class="chip">PowerShell</span>
-          </div>
-          <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
-          <div class="metrics">
-            <div class="metric"><b data-count="6471">6,471</b><span>rows copied, every checksum matched</span></div>
-            <div class="metric"><b data-count="5" data-suffix="%">5%</b><span>of the free daily read limit</span></div>
-            <div class="metric"><b data-count="121">121</b><span>automated tests passing</span></div>
-            <div class="metric"><b data-count="0">0</b><span>planned outages</span></div>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>The whole suite ran on a free Streamlit host and a free Supabase database, with a phone app wrapped around the Streamlit page. It worked, but it depended on services I did not control, the hosting address could not move without breaking every bookmark, and the work login that the office PC runs under was about to change hands. The team uses it from 5 AM, so a bad switch means a wrong schedule.</dd></div>
-          <div><dt>Plan</dt><dd>I wrote a step-by-step plan around four rules: the current app keeps running untouched until nobody needs it; every switch is one setting that can be flipped back; live changes happen at night; nothing is deleted until its replacement has run cleanly for two weeks. Each step states what proves it is done and how it is undone.</dd></div>
-          <div><dt>Measured</dt><dd>Before moving anything I checked the free plan's limits against the real workload: a 19.8 MB database, about 6,500 rows, and roughly 270,000 rows read a day on the copy, about 5% of the free limit. That found one trap: a prefix lookup written as a LIKE scans every settings row, so lookups became ranges.</dd></div>
-          <div><dt>Database</dt><dd>A Python tool copies every Supabase table into Cloudflare D1, verifies row counts and a checksum per table, and can be re-run at any time. The data layer learned D1 behind a mode switch (supabase, both, d1) that the app and both office PCs re-read every minute, so a cutover needs no restart. If D1 cannot be reached, the app falls back to Supabase and logs it. 28 tests run the new client's real SQL, and 16 read functions returned identical results from both databases.</dd></div>
-          <div><dt>New app</dt><dd>A TypeScript Cloudflare Worker with strict types, validated requests, one error shape, structured logs, challenge-based sign-in and nightly retention jobs, tested inside the Workers runtime on a local D1. It is deployed with Wrangler, with one-command rollback. Heavy jobs (the OR-Tools solver and Excel parsing) stay in Python, and the HotSOS, SharePoint and Teams automation stays with the office PC agent.</dd></div>
-          <div><dt>Hand-over</dt><dd>Because the work login moved too, I scripted the office PC setup and the Microsoft 365 connections, flows and Excel Office Script (TypeScript), tested each step, and wrote the order that worked on 2 December 2026 as a runbook anyone can repeat in about an hour. Passwords go into the operating system's credential store, never into a file.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">The migration is complete. The platform now runs on Cloudflare Workers and D1 instead of Streamlit and Supabase. It moved in reversible steps, at night, with the old stack kept running until the new one had proven itself, so the team never lost a schedule.</dd></div>
-        </dl>
-        <div class="solved">
-          <span class="solved-h">What it solves</span>
-          <ul>
-            <li><strong>No big-bang cutover.</strong> People move at their own pace, and every step has an undo.</li>
-            <li><strong>No quiet failures.</strong> Both databases are compared every night, and a D1 problem falls back instead of taking the app down.</li>
-            <li><strong>Fits the free plan, with evidence.</strong> Limits were measured on real queries before anything moved.</li>
-            <li><strong>Someone else can run it.</strong> A runbook, scripts and tests carry the knowledge.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="case rv" id="scheduling">
-        <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
-          <h3>Housekeeping scheduling, automated end to end</h3>
-          <div class="stack">
-            <span class="chip">Python</span><span class="chip">OR-Tools</span><span class="chip">Streamlit</span><span class="chip">Supabase</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span><span class="chip">Teams</span>
-          </div>
-          <a class="repo-link" href="https://github.com/hari-94/BGV-Scheduling" target="_blank" rel="noopener">github.com/hari-94/BGV-Scheduling &rarr;</a>
-          <div class="metrics">
-            <div class="metric"><b data-count="2" data-suffix="+ hrs">2+ hrs</b><span>saved daily</span></div>
-            <div class="metric"><b data-count="50" data-prefix="$">$50</b><span>saved a day</span></div>
-            <div class="metric"><b data-count="18000" data-prefix="$" data-suffix="+">$18,000+</b><span>a year</span></div>
-            <div class="metric"><b data-count="0">0</b><span>manual steps</span></div>
-            <div class="metric"><b data-count="41">41</b><span>colleagues using it</span></div>
-            <div class="metric"><b data-count="0" data-prefix="$">$0</b><span>a month to run</span></div>
-          </div>
-          <figure class="case-gif">
-            <picture>
-              <source srcset="bgv-scheduling-still.png" media="(prefers-reduced-motion: reduce)">
-              <img src="bgv-scheduling-flow.gif" width="864" height="1080" loading="lazy" decoding="async"
-                alt="Animated walkthrough in five steps: the schedule built by hand; a Python engine packing rooms into balanced workloads; the team app on phones; the automated 5 AM flow from email through Power Automate to HotSOS, SharePoint and Teams; and the results: 2+ hours and $50 saved a day, $0 a month to run.">
-            </picture>
-            <figcaption>The whole story in 48 seconds · loops</figcaption>
-          </figure>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>Every morning, two people divided the day's rooms (100+ on a busy day, across three buildings that don't all connect) among 15–30 housekeepers by hand, then typed each assignment into HotSOS, the hotel's housekeeping system, one room at a time. It was slow, one wrong entry meant a missed or double-booked room, and workloads were hard to keep fair.</dd></div>
-          <div><dt>Engine</dt><dd>A Python engine packs each day's rooms into balanced workloads under the department's hard rules: a time cap per person, one apartment to one housekeeper, never two buildings that don't connect. Rooms are ordered by walking route from the real floor plans, and a Google OR-Tools (CP-SAT) solver checks each building for the fewest people and the tightest fit.</dd></div>
-          <div><dt>App</dt><dd>A Streamlit and Supabase app with roles for managers, inspectors, housekeepers and housepersons. Each person sees their own rooms on their phone, in English or Spanish, with a done-by time for each room paced to finish by 3:30 PM and early arrivals first. Managers reassign rooms by drag and drop and follow the floor live.</dd></div>
-          <div><dt>Automated</dt><dd>Power Automate saves the front desk's Arrival Report from email. At 5 AM an agent on the office PC pulls the day's room report and the staff schedule from SharePoint, builds the schedule, writes the day's sheet back to SharePoint and sends every assignment to HotSOS. At 7:30 the notes go to the team's Teams chats. A second PC takes over if the office PC is down.</dd></div>
-          <div><dt>Forecast</dt><dd>Every two hours the agent reads bookings for today and the next 21 days and turns them into how many housekeepers and inspectors each day needs, split by Full Clean and Daily Service, so a week can be staffed before it arrives.</dd></div>
-          <div><dt>Reports</dt><dd>A performance report counts rooms cleaned and inspected per person. A timing view shows when each room was started, finished and inspected, and flags late starts and rooms left open.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">The schedule is ready before anyone arrives, with no manual steps from email to HotSOS. At least 2 staff hours a day come back (about $50 a day), and it runs on free tiers plus tools the department already had. In the last 30 days, 41 colleagues used it: 28 housekeepers, 10 inspectors and 3 managers.</dd></div>
-        </dl>
-        <div class="solved">
-          <span class="solved-h">What it solved</span>
-          <ul>
-            <li><strong>Ready at 5 AM.</strong> The schedule builds itself before anyone arrives, and nobody types it into HotSOS.</li>
-            <li><strong>Fair workloads.</strong> The same rules for every person, every day.</li>
-            <li><strong>Less walking.</strong> Over the stored days, Daily Service lists kept inside one building went from 112 to 153, and inspector rounds crossing buildings fell from 245 to 192.</li>
-            <li><strong>Finishes on time.</strong> 95% of room lists are paced to finish by 3:30 PM.</li>
-            <li><strong>Staffed ahead.</strong> A three-week staffing forecast from live bookings.</li>
-            <li><strong>Measured at last.</strong> Start, finish and inspection times for every room, per person.</li>
-            <li><strong>Easy to use.</strong> Rooms on each person's phone, in English or Spanish.</li>
-          </ul>
-        </div>
-        <div class="pipe" style="grid-column:1 / -1;margin-top:0;">
-          <span class="pipe-node">rules engine</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node">team app &amp; logins</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node">5 AM automation</span>
-          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-          <span class="pipe-node is-end">forecast &amp; reports</span>
-          <p class="pipe-cap">How it grew, one manual task at a time: 300+ updates and about 30,000 lines of code in the current version.</p>
-        </div>
-        <figure class="flow" data-flow="auto">
-          <figcaption><b>Every morning</b> Three sources in, one 5 AM build, and the schedule lands everywhere it is needed. Nobody copies anything by hand.</figcaption>
-          <div class="flow-stage"><canvas aria-hidden="true"></canvas><div class="flow-labels" aria-hidden="true"></div></div>
-        </figure>
-        <figure class="flow" data-flow="sched">
-          <figcaption><b>The engine</b> The morning room list, the staff sheet and the floor plans go in. A plan in walking order comes out on every housekeeper's phone.</figcaption>
-          <div class="flow-stage"><canvas aria-hidden="true"></canvas><div class="flow-labels" aria-hidden="true"></div></div>
-        </figure>
-      </article>
-
-      <article class="case rv">
-        <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
-          <h3>Budget management system</h3>
-          <div class="stack">
-            <span class="chip">Streamlit</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">ReportLab</span>
-          </div>
-          <a class="repo-link" href="https://github.com/hari-94/gc8-budget-tracker" target="_blank" rel="noopener">github.com/hari-94/gc8-budget-tracker &rarr;</a>
-          <div class="metrics">
-            <div class="metric"><b data-count="1" data-suffix=" hr">1 hr</b><span>saved daily</span></div>
-            <div class="metric"><b data-count="1500" data-prefix="$">$1,500</b><span>expenses cut / mo</span></div>
-            <div class="metric"><b data-count="18000" data-prefix="$">$18,000</b><span>a year</span></div>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>Departmental budget tracking lived in manual spreadsheets, an hour of data entry a day, where the same expense could be entered twice and nobody noticed until reconciliation.</dd></div>
-          <div><dt>Built</dt><dd>A full-stack budget application on a relational database with vendor management and database-enforced duplicate-expense prevention, a live dashboard showing month-over-month variance and over-budget alerts, and automated PDF reporting for stakeholders. I owned deployment through GitHub and Streamlit Cloud.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Removed an hour of manual Excel entry a day and gave the department visibility that curtailed expenses by at least $1,500 a month. The data now validates itself and the monthly report generates itself.</dd></div>
-        </dl>
-        <div class="solved">
-          <span class="solved-h">What it solved</span>
-          <ul>
-            <li><strong>One source of truth.</strong> The whole budget lives in one app instead of scattered spreadsheets.</li>
-            <li><strong>No double counting.</strong> The same expense can't be entered twice.</li>
-            <li><strong>Clear accountability.</strong> It shows who changed what, and when.</li>
-            <li><strong>No surprises.</strong> Spending against budget is visible at a glance, with a warning before it runs over.</li>
-          </ul>
-        </div>
-        <figure class="flow" data-flow="budget">
-          <figcaption><b>How it works</b> Every expense, old or new, is checked and stored once. That one copy feeds the dashboard, the alerts and the monthly report.</figcaption>
-          <div class="flow-stage"><canvas aria-hidden="true"></canvas><div class="flow-labels" aria-hidden="true"></div></div>
-        </figure>
-      </article>
-
-      <article class="case rv">
-        <div>
-          <div class="case-id">Grand Colorado on Peak 8 &nbsp;·&nbsp; 2025–2026</div>
-          <h3>Labor schedule data recovery</h3>
-          <div class="stack">
-            <span class="chip">Python</span><span class="chip">openpyxl</span><span class="chip">ETL</span><span class="chip">clustering</span>
-          </div>
-          <div class="metrics">
-            <div class="metric"><b data-count="30401">30,401</b><span>records recovered</span></div>
-            <div class="metric"><b data-count="85">85</b><span>sheets consolidated</span></div>
-            <div class="metric"><b data-count="181">181</b><span>employees covered</span></div>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>Years of housekeeping scheduling history sat trapped in a single multi-year Excel workbook of roughly 85 sheets: unqueryable, and therefore unused.</dd></div>
-          <div><dt>Built</dt><dd>A Python/openpyxl ETL pipeline that cleaned and transformed the workbook into 30,401 structured shift records across 181 employees, then ran quantitative trend, clustering, travel and workload-balance comparisons across them.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Scheduling policy could be argued from measured history rather than recollection.</dd></div>
-        </dl>
-        <div class="solved">
-          <span class="solved-h">What it solved</span>
-          <ul>
-            <li><strong>Years of data made usable.</strong> Scattered scheduling sheets turned into one clean dataset.</li>
-            <li><strong>Patterns made visible.</strong> Who works when, and how evenly the work is shared.</li>
-            <li><strong>Better planning.</strong> Staffing decisions are now based on facts, not memory.</li>
-          </ul>
-        </div>
-        <figure class="flow" data-flow="etl">
-          <figcaption><b>How it works</b> Years of hand-kept sheets are read, cleaned and loaded into one table, which can answer questions the workbook never could.</figcaption>
-          <div class="flow-stage"><canvas aria-hidden="true"></canvas><div class="flow-labels" aria-hidden="true"></div></div>
-        </figure>
-      </article>
-
-      <article class="case rv">
-        <div>
-          <div class="case-id">ThoughtSpot &nbsp;·&nbsp; 2022–2023</div>
-          <h3>Analytics pipeline modernization</h3>
-          <div class="stack">
-            <span class="chip">dbt</span><span class="chip">Snowflake</span><span class="chip">Python</span><span class="chip">SQL</span>
-          </div>
-          <a class="repo-link" href="https://github.com/hari-94/dbt_TS" target="_blank" rel="noopener">github.com/hari-94/dbt_TS &rarr;</a>
-          <div class="metrics">
-            <div class="metric"><b data-count="3">3</b><span>model layers</span></div>
-            <div class="metric"><b data-count="51" data-suffix="+">51+</b><span>data tests</span></div>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>Reporting ran on ad-hoc SQL scripts with no version control and no tests, and recurring performance reports were assembled by hand every cycle.</dd></div>
-          <div><dt>Built</dt><dd>Pulled four operational sources into Snowflake with Python on Databricks, then modeled them into layered dbt models (staging, intermediate and mart) with validation and data-quality checks embedded in the transformations. Automated the recurring KPI and performance reports in Python against the curated marts.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Transformations became version-controlled, documented and testable, and manual report assembly came out of the analytics workflow entirely.</dd></div>
-        </dl>
-      </article>
-
-      <article class="case rv">
-        <div>
-          <div class="case-id">CMA-CGM &nbsp;·&nbsp; 2020–2021</div>
-          <h3>Self-service BI enablement</h3>
-          <div class="stack">
-            <span class="chip">Looker</span><span class="chip">LookML</span><span class="chip">Snowflake</span><span class="chip">SQL</span>
-          </div>
-        </div>
-        <dl class="qa">
-          <div><dt>Problem</dt><dd>PMO and IT infrastructure teams needed ticketing and resource-allocation numbers on demand, and every request routed through an analyst first.</dd></div>
-          <div><dt>Built</dt><dd>LookML-defined Explores and metric definitions over curated Snowflake tables, plus a trace of upstream data-quality discrepancies in the source tables feeding them.</dd></div>
-          <div><dt>Outcome</dt><dd class="out">Teams self-served their own KPI reporting without analyst involvement, and dashboard metrics stayed consistent with source-of-truth records.</dd></div>
-        </dl>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="sec" id="experience">
-    <span class="eyebrow">Experience</span>
-    <h2 class="sec-h">Where I have done this</h2>
-    <div class="roles rv" style="margin-top:28px;">
-
-      <div class="role">
-        <div class="role-when">Nov 2025 – Dec 2026</div>
-        <div>
-          <h3>Room Quality Supervisor (RQS) &amp; Internal Tools Developer</h3>
-          <div class="org">Grand Colorado on Peak 8 &nbsp;·&nbsp; Housekeeping Operations</div>
-          <ul>
-            <li>Built a Python scheduling engine (bin-packing plus a Google OR-Tools solver) and automated it with Power Automate: it builds at 5 AM and lands in HotSOS and Teams with no manual steps. Used by 41 colleagues; saves 2+ hours and about $50 a day.</li>
-            <li>Added a three-week staffing forecast from live bookings, plus per-person performance and room-timing reports.</li>
-            <li>Built a budget application (Python, Streamlit, Supabase) with a live dashboard and over-budget alerts that helped cut spending by at least $1,500 a month.</li>
-            <li>Turned an 85-sheet Excel scheduling workbook into 30,401 clean shift records with a Python ETL, then analyzed workload balance across 181 employees.</li>
-            <li>Deployed and maintained all three tools in production (GitHub, Streamlit Cloud).</li>
-            <li>Inspected and signed off rooms daily as an RQS, coached housekeepers on standards, and kept workloads fair for a largely Spanish-speaking team.</li>
-            <li>Led and completed the move from Streamlit and Supabase to Cloudflare Workers and D1 (TypeScript): a no-outage plan, a verified database copy, a dual-database mode and an owner hand-over runbook (see the case study above).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="role-when">Aug 2022 – Jun 2023</div>
-        <div>
-          <h3>Solutions Analyst</h3>
-          <div class="org">ThoughtSpot</div>
-          <ul>
-            <li>Turned client requirements into KPI definitions, report specs and on-schedule dashboards that client teams used for self-service analysis.</li>
-            <li>Built a layered ETL pipeline: Python ingestion on Databricks, then dbt staging, intermediate and mart models on Snowflake, guarded by 51 data tests.</li>
-            <li>Wrote SQL against Snowflake for ad-hoc analysis and dashboard metrics.</li>
-            <li>Wrote the data analysis behind proposals that won new client engagements, and coached teammates on SQL and data-quality investigation.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="role-when">Jun 2020 – Nov 2021</div>
-        <div>
-          <h3>PMO Senior Executive</h3>
-          <div class="org">CMA-CGM</div>
-          <ul>
-            <li>Built the IT infrastructure team's KPI dashboards and published weekly and monthly status reports on resource allocation and delivery.</li>
-            <li>Spotted delivery risks in project and resource trends and escalated them early, so blockers were resolved faster.</li>
-            <li>Built Looker Explores on Snowflake so PMO and infrastructure teams could pull their own ticketing and resource KPIs.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="role-when">Jul 2019 – Jun 2020</div>
-        <div>
-          <h3>Management Trainee, Risk Management</h3>
-          <div class="org">CMA-CGM</div>
-          <ul>
-            <li>Handled ad-hoc analysis, project reporting and asset tracking for leadership in the risk management team.</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="sec" id="skills">
-    <span class="eyebrow">Toolkit</span>
-    <h2 class="sec-h">What I work in</h2>
-    <div class="skills rv" style="margin-top:28px;">
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; certifications</h2>
+    <div class="two">
       <div>
-        <div class="skill-h">Languages &amp; databases</div>
-        <p class="skill-l">SQL · Python · R · PL/SQL · PostgreSQL · MySQL · Microsoft SQL Server</p>
+        <h3>Education</h3>
+        <div class="row"><div><strong>MS, Management &amp; Computer Information Systems</strong><span>Colorado State University</span></div><span class="when">2023 – 2024</span></div>
+        <div class="row"><div><strong>PG, Data Science &amp; Engineering</strong><span>Great Lakes Executive Learning · <a href="https://github.com/hari-94/DS-Projects" target="_blank" rel="noopener">projects</a></span></div><span class="when">2021 – 2022</span></div>
+        <div class="row"><div><strong>MBA, Systems &amp; Marketing</strong><span>SRM Institute of Science &amp; Technology, Chennai</span></div><span class="when">2017 – 2019</span></div>
+        <div class="row"><div><strong>BE, Computer Science</strong><span>Rajiv Gandhi College of Engineering &amp; Technology</span></div><span class="when">2012 – 2016</span></div>
       </div>
       <div>
-        <div class="skill-h">BI &amp; reporting</div>
-        <p class="skill-l">Power BI · Tableau · Looker (LookML) · ThoughtSpot · Qlik Sense · QlikView · Excel (Power Query, pivot tables) · KPI design</p>
-      </div>
-      <div>
-        <div class="skill-h">Analytics engineering</div>
-        <p class="skill-l">dbt · Snowflake · Databricks · Airflow · Azure Data Factory · Azure Data Lake · AWS · ETL · dimensional modeling · data quality testing</p>
-      </div>
-      <div>
-        <div class="skill-h">Data science &amp; machine learning</div>
-        <p class="skill-l">Pandas · NumPy · SciPy · scikit-learn · XGBoost · Statsmodels · Matplotlib · Seaborn · regression · classification · model tuning (GridSearchCV) · ensembles (boosting, stacking) · time series forecasting · clustering · NLP</p>
-      </div>
-      <div>
-        <div class="skill-h">Automation &amp; AI</div>
-        <p class="skill-l">Google OR-Tools · Streamlit · Supabase · Cloudflare Workers &amp; D1 · TypeScript · JavaScript · Power Automate · REST APIs · Claude API (structured outputs) · LLM agents · MCP · Git/GitHub · ReportLab · openpyxl · SharePoint</p>
-      </div>
-      <div>
-        <div class="skill-h">Spoken languages</div>
-        <p class="skill-l">Tamil (fluent) &middot; English (fluent) &middot; Spanish (basic communication)</p>
-      </div>
-      <div>
-        <div class="skill-h">Working with people</div>
-        <p class="skill-l">Requirements gathering · stakeholder communication · documentation · project management · proposal writing</p>
+        <h3>Certifications</h3>
+        <div class="row"><div><strong>Claude Code 101</strong><span>Claude Academy · <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener">verify</a></span></div><span class="when">Dec 2026</span></div>
+        <div class="row"><div><strong>Business Analyst Certification</strong><span>ThoughtSpot · <a href="https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile" target="_blank" rel="noopener">verify</a></span></div><span class="when">Mar 2025</span></div>
+        <div class="row"><div><strong>Generative AI Fundamentals</strong><span>Databricks Academy · <a href="https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17" target="_blank" rel="noopener">verify</a></span></div><span class="when">Feb 2025</span></div>
+        <div class="row"><div><strong>Lakehouse Fundamentals</strong><span>Databricks Academy · <a href="https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4" target="_blank" rel="noopener">verify</a></span></div><span class="when">Dec 2024</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec">
-    <span class="eyebrow">Credentials</span>
-    <div class="creds rv" style="margin-top:22px;">
-      <div>
-        <div class="skill-h">Education</div>
-        <div class="cred-row">
-          <div><strong>MS, Management &amp; Computer Information Systems</strong><span>Colorado State University</span></div>
-          <div class="cred-when">2023 – 2024</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>PG, Data Science &amp; Engineering</strong><span>Great Lakes Executive Learning &middot; <a href="https://github.com/hari-94/DS-Projects" target="_blank" rel="noopener">Projects</a></span></div>
-          <div class="cred-when">2021 – 2022</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>MBA, Systems &amp; Marketing</strong><span>SRM Institute of Science &amp; Technology, Chennai</span></div>
-          <div class="cred-when">2017 – 2019</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>BE, Computer Science</strong><span>Rajiv Gandhi College of Engineering &amp; Technology</span></div>
-          <div class="cred-when">2012 – 2016</div>
-        </div>
-      </div>
-      <div>
-        <div class="skill-h">Certifications</div>
-        <div class="cred-row">
-          <div><strong>Business Analyst Certification</strong><span>ThoughtSpot &middot; <a href="https://www.credly.com/badges/a31ffc1a-b648-4161-9a2f-426c6435ca65/linked_in_profile" target="_blank" rel="noopener">Verify</a></span></div>
-          <div class="cred-when">Mar 2025</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>Generative AI Fundamentals</strong><span>Databricks Academy &middot; <a href="https://credentials.databricks.com/30820618-6dfb-45bd-b318-d4c98c722e17" target="_blank" rel="noopener">Verify</a></span></div>
-          <div class="cred-when">Feb 2025</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>Lakehouse Fundamentals</strong><span>Databricks Academy &middot; <a href="https://credentials.databricks.com/f39db06c-d0e3-4e46-af63-5615ef6732b4" target="_blank" rel="noopener">Verify</a></span></div>
-          <div class="cred-when">Dec 2024</div>
-        </div>
-        <div class="cred-row">
-          <div><strong>Claude Code 101</strong><span>Claude Academy course completion &middot; <a href="https://academy.claude.com/verify/574bc7979537b67ec6879c356d7b507d" target="_blank" rel="noopener">Verify</a></span></div>
-          <div class="cred-when">Dec 2026</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2>Looking for a builder who closes the loop</h2>
-    <p>If your team needs someone who can take a business question, find the data behind it, check it holds up, and put it in front of people in a form they can act on, I would like to talk.</p>
-    <div class="cta-row" style="margin-top:0;">
-      <a class="btn btn-primary" href="mailto:hari8059@gmail.com">hari8059@gmail.com</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to data analyst, analytics engineering and AI automation roles. If your team needs someone who can take a business question, find the data behind it, check it holds up and put it in front of people in a form they can act on, I would like to hear from you.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:hari8059@gmail.com">hari8059@gmail.com</a>
       <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/hari-prasath-u--/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/hari-94" target="_blank" rel="noopener">github.com/hari-94</a>
     </div>
-  </section>
-
-  <div class="foot">
-    <span>Hari Prasath Ulaganathan · Silverthorne, Colorado</span>
-    <span>Open to relocation</span>
-    <span>Visits are counted with GoatCounter: approximate location and device, no cookies or personal details.</span>
   </div>
-
+</section>
 </main>
 
-<script>
-(function () {
-  "use strict";
-
-  // Phone menu: the toggle opens the link panel; a link, Escape or a tap outside closes it.
-  var navEl = document.querySelector(".nav"), navBtn = document.querySelector(".nav-toggle");
-  if (navEl && navBtn) {
-    var setMenu = function (open) {
-      navEl.classList.toggle("open", open);
-      navBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      navBtn.textContent = open ? "Close" : "Menu";
-    };
-    navBtn.addEventListener("click", function () { setMenu(!navEl.classList.contains("open")); });
-    navEl.querySelectorAll(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-    document.addEventListener("click", function (e) { if (!navEl.contains(e.target)) setMenu(false); });
-  }
-
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window)) return;
-
-  // Reveal. The pre-animation state is only applied once we know motion is
-  // wanted, so a reader with JS off or motion reduced gets the page as written.
-  if (!reduce) {
-    document.documentElement.classList.add("anim");
-    var revealObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        revealObs.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px 6% 0px", threshold: 0 });
-
-    document.querySelectorAll(".rv, .sec-h").forEach(function (el) {
-      revealObs.observe(el);
-    });
-  }
-
-  // Count up to the figure already written in the HTML, so the number is
-  // correct before and after the animation runs.
-  var counters = document.querySelectorAll("[data-count]");
-  if (counters.length && !reduce) {
-    var fmt = function (v, dec) {
-      return v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    };
-
-    var run = function (el) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      if (isNaN(target)) return;
-      var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
-      var pre = el.getAttribute("data-prefix") || "";
-      var suf = el.getAttribute("data-suffix") || "";
-      var duration = 950;
-      var started = null;
-
-      var step = function (ts) {
-        if (started === null) started = ts;
-        var p = Math.min(1, (ts - started) / duration);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = pre + fmt(target * eased, dec) + suf;
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = pre + fmt(target, dec) + suf;
-      };
-      requestAnimationFrame(step);
-    };
-
-    var countObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        run(e.target);
-        countObs.unobserve(e.target);
-      });
-    }, { threshold: 0.45 });
-
-    counters.forEach(function (el) { countObs.observe(el); });
-  }
-
-  // Highlight the nav link for whichever section is currently in view.
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-  var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-    .filter(Boolean);
-
-  if (sections.length) {
-    var navObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
-        });
-      });
-    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
-
-    sections.forEach(function (s) { navObs.observe(s); });
-  }
-
-  // Section labels decode like a data feed the first time they come into view.
-  if (!reduce) {
-    var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#_";
-    var scramble = function (el) {
-      var text = el.textContent;
-      var duration = 650;
-      var started = null;
-      var step = function (ts) {
-        if (started === null) started = ts;
-        var p = Math.min(1, (ts - started) / duration);
-        var shown = Math.floor(p * text.length);
-        var out = text.slice(0, shown);
-        for (var i = shown; i < text.length; i++) {
-          out += text[i] === " " ? " " : glyphs[(Math.random() * glyphs.length) | 0];
-        }
-        el.textContent = out;
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = text;
-      };
-      requestAnimationFrame(step);
-    };
-    var labelObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        scramble(e.target);
-        labelObs.unobserve(e.target);
-      });
-    }, { threshold: 1 });
-    document.querySelectorAll(".eyebrow").forEach(function (el) { labelObs.observe(el); });
-  }
-
-  // Scroll-linked motion: progress bar, pipeline fill and the
-  // experience timeline. One rAF-throttled pass per frame.
-  var root = document.documentElement;
-  var hx = document.querySelector(".hx");
-  var nav = document.querySelector(".nav");
-  var pipes = Array.prototype.map.call(document.querySelectorAll(".pipe"), function (el) {
-    return { el: el, nodes: el.querySelectorAll(".pipe-node"), arrows: el.querySelectorAll(".pipe-arrow") };
-  });
-  var roles = document.querySelector(".roles");
-  var roleItems = roles ? roles.querySelectorAll(".role") : [];
-  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-
-  pipes.forEach(function (pp) {
-    Array.prototype.forEach.call(pp.arrows, function (a, i) { a.style.setProperty("--i", i); });
-  });
-
-  var update = function () {
-    ticking = false;
-    var y = window.scrollY || window.pageYOffset;
-    var vh = window.innerHeight;
-    var max = root.scrollHeight - vh;
-    root.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
-    if (hx && nav) nav.classList.toggle("on-dark", hx.getBoundingClientRect().bottom > 56);
-    if (reduce) return;
-
-    pipes.forEach(function (pp) {
-      var start = vh * 0.92, end = vh * 0.45;
-      var p = clamp((start - pp.el.getBoundingClientRect().top) / (start - end));
-      var seg = p * pp.arrows.length;
-      Array.prototype.forEach.call(pp.arrows, function (a, i) {
-        a.style.setProperty("--f", clamp(seg - i).toFixed(3));
-      });
-      Array.prototype.forEach.call(pp.nodes, function (n, i) {
-        n.classList.toggle("lit", i === 0 ? p > 0 : seg - (i - 1) >= 1);
-      });
-      pp.el.classList.toggle("flowing", p >= 1);
-    });
-
-    if (roles) {
-      var line = vh * 0.62;
-      var r = roles.getBoundingClientRect();
-      roles.style.setProperty("--tl", clamp((line - r.top) / r.height).toFixed(4));
-      Array.prototype.forEach.call(roleItems, function (el) {
-        el.classList.toggle("on", el.getBoundingClientRect().top + 24 < line);
-      });
-    }
-  };
-
-  var ticking = false;
-  var onScroll = function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
-
-  // ---------------------------------------------------------------------
-  // Particle hero. Every particle has a target position, colour and size in
-  // each shape; scroll progress through the .hx track picks which two shapes
-  // it sits between, and a spring pulls each particle toward the blend.
-  //   0 name
-  //   1 a calm field behind the "recent projects" card
-  //   2 the property: every guest room from BGV-Scheduling/property_map.py
-  //   3 the same rooms packed into charts under fcpack.py's hard rules
-  //   4 budget vs actual by month, as the budget tracker shows it
-  //   5 the dbt_TS lineage: its 15 models and their real ref() edges
-  //   6 the annual result
-  // ---------------------------------------------------------------------
-  if (hx && !reduce) (function () {
-    var pin = hx.querySelector(".hx-pin");
-    var cv = hx.querySelector(".hx-cv");
-    var ctx = cv.getContext("2d");
-    var stage = hx.querySelector(".hx-stage");
-    var ui = hx.querySelector(".hx-ui");
-    var cue = hx.querySelector(".hx-cue");
-    var caps = hx.querySelectorAll(".cap");
-    var labelLayer = hx.querySelector(".hx-labels");
-    if (!ctx) return;
-
-    var POS = [0, 0.12, 0.26, 0.4, 0.55, 0.7, 0.87];   // scroll progress where each shape is fully formed
-    // 0-2 base tones, 3 dim room, 4 structure, 5 dust, 6 bridge, 7+ one per chart
-    var COL = ["#34d399", "#c9f7dc", "#f0a44c", "#2c4a3f", "#1a3a2e", "#0f231b", "#2f9e76",
-      "#5cc8e2", "#f0a44c", "#b18cff", "#6fdc8c", "#ff7aa8", "#ffd84c",
-      "#4c8dff", "#ff8c5c", "#8ef0e0", "#e0a0ff", "#a8e05c", "#ff5c7a"];
-    var NCH = COL.length - 7;
-    // Text and model boxes take their colour from where they sit: cyan at the
-    // left edge through blue and violet to pink at the right. GR marks them.
-    var GRAD = ["#0b6b4f", "#0e7c57", "#118c5e", "#159c63", "#1aab67", "#24b86d", "#35c477", "#4fcf85"];
-    var GR = 250, GBASE = COL.length;
-    COL = COL.concat(GRAD);
-    // Enough particles to keep letters solid on big screens, capped for frame rate.
-    var N = Math.round(Math.min(7500, Math.max(1800, window.innerWidth * window.innerHeight / 210)));
-    var px = new Float32Array(N), py = new Float32Array(N);
-    var vx = new Float32Array(N), vy = new Float32Array(N);
-    var tone = new Uint8Array(N);
-    var lag = new Float32Array(N);
-    var shapes = [], charts = [], labels = [];
-    var W = 0, H = 0, dpr = 1, base = 2, mobile = false;
-    var mx = -1e4, my = -1e4;
-    var born = 0, running = false, built = false;
-
-    var smooth = function (t) { return t * t * (3 - 2 * t); };
-    var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-
-    for (var i = 0; i < N; i++) {
-      var r = Math.random();
-      tone[i] = r < 0.18 ? 2 : r < 0.36 ? 1 : 0;
-      lag[i] = Math.random();
-    }
-
-    // A tiny seeded PRNG so the illustrative day is the same on every visit.
-    var seeded = function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
-
-    var blank = function () {
-      var sh = { x: new Float32Array(N), y: new Float32Array(N), c: new Uint8Array(N), s: new Float32Array(N) };
-      for (var k = 0; k < N; k++) { sh.c[k] = tone[k]; sh.s[k] = base; }
-      return sh;
-    };
-    var dust = function (sh, k) {
-      sh.x[k] = Math.random() * W; sh.y[k] = Math.random() * H; sh.c[k] = 5; sh.s[k] = base * 0.8;
-    };
-
-    // ---- text ----------------------------------------------------------
-    var textShape = function (lines, box) {
-      var off = document.createElement("canvas");
-      off.width = Math.max(1, Math.ceil(box.w));
-      off.height = Math.max(1, Math.ceil(box.h));
-      var c = off.getContext("2d");
-      c.font = "700 100px Archivo, sans-serif";
-      var widest = 0;
-      lines.forEach(function (l) { widest = Math.max(widest, c.measureText(l).width); });
-      var fs = Math.min(box.w * 0.98 / widest * 100, box.h / (lines.length * 0.92));
-      c.font = "700 " + fs + "px Archivo, sans-serif";
-      c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff";
-      var lh = fs * 0.92, top = box.h / 2 - lh * (lines.length - 1) / 2;
-      lines.forEach(function (l, k) { c.fillText(l, box.w / 2, top + k * lh); });
-      var data = c.getImageData(0, 0, off.width, off.height).data;
-      var ow = off.width, oh = off.height;
-      var inked = function (x, y) { return data[((y | 0) * ow + (x | 0)) * 4 + 3] > 140; };
-      // Lay the particles on an even grid sized so there is about one per cell,
-      // like a halftone, rather than scattering them at random (which clumps
-      // in some strokes and leaves holes in others).
-      var area = 0;
-      for (var y0 = 0; y0 < oh; y0 += 2) for (var x0 = 0; x0 < ow; x0 += 2) if (inked(x0, y0)) area += 4;
-      var step = Math.max(1, Math.sqrt(area / N) * 1.03), pts = [];
-      for (var y = step / 2; y < oh; y += step)
-        for (var x = step / 2; x < ow; x += step)
-          if (inked(x, y)) pts.push(box.x + x, box.y + y);
-      var count = pts.length / 2;
-      for (var q = count - 1; q > 0; q--) {      // shuffle, so the morph comes from everywhere at once
-        var j = (Math.random() * (q + 1)) | 0, tx = pts[q * 2], ty = pts[q * 2 + 1];
-        pts[q * 2] = pts[j * 2]; pts[q * 2 + 1] = pts[j * 2 + 1]; pts[j * 2] = tx; pts[j * 2 + 1] = ty;
-      }
-      var dot = Math.min(5, Math.max(base, step * 0.78));
-      var sh = blank();
-      for (var k = 0; k < N; k++) {
-        var p = (k % count) * 2;
-        sh.x[k] = pts[p] + (Math.random() - 0.5) * step * 0.2;
-        sh.y[k] = pts[p + 1] + (Math.random() - 0.5) * step * 0.2;
-        sh.c[k] = tone[k] === 1 ? 1 : GR;
-        sh.s[k] = dot;
-      }
-      return sh;
-    };
-
-    // ---- the property --------------------------------------------------
-    // Floor plates copied from BGV-Scheduling/property_map.py: num+unit:row:x.
-    // Row 0 is the north side of the corridor, 1 the south; x is in door widths.
-    var P = function (s) { return s.split(" ").map(function (t) { var a = t.split(":"); return [a[0], +a[1], +a[2]]; }); };
-    var B1_TOWER = P("26B:0:0.6 26A:0:1.5 24H:0:2.4 24G:0:3.3 24E:0:4.1 24F:0:5 22H:0:9 22G:0:9.9 22E:0:10.9 22F:0:11.8 20E:0:12.8 20G:0:14.1 20H:0.7:14.1 20I:1.2:14.1 23D:1:1.7 23C:1:2.8 23B:1:3.8 23A:1:4.9 21D:1:7.3 21C:1:8.5 21B:1:9.9 21A:1:11.4");
-    var B1_L4_EAST = P("20A:0:14.1 20B:1:14.1");
-    var B1_STRIP = P("10A:1:4.5 10B:1:5.5 10C:1:6.7 10D:1:8 12A:1:9.4 12B:1:10.7");
-    var B2_TOWER = P("36G:0:0.4 36E:0:1.6 34A:0:3.6 34B:0:4.7 32H:0:6.7 32G:0:7.7 32E:0:8.7 32F:0:9.6 36H:1:0.7 36I:1:1.8 35B:1:3 35A:1:4.3 33D:1:6.6 33C:1:8 33B:1:9.4 33A:1:10.8 31B:0.6:12.4 31A:1:12.2");
-    var B2_L4 = P("32A:0:7.7 32B:0:8.6");
-    var B3_PLATE = P("46E:0:0.5 46G:0.5:0.5 51H:0:2.2 51G:0:3 51E:0:3.8 51F:0:4.7 49F:0:5.5 49E:0:6.3 49G:0:7.2 49H:0:8 47A:0:9.6 45A:0:10.4 43A:0:11.2 41B:0:12.7 41A:0:13.6 46H:1:0.5 46I:1:1.4 44A:1:2.2 44B:1:3.1 42B:1:5.1 42A:1:6.3 40D:1:9.8 40C:1:11 40B:1:12.2 40A:1:13.4");
-    var LEVELS = ["Plaza", "Terrace", "1", "2", "3", "4", "5"];
-    var BRIDGES = [[1, 2, ["Plaza", "Terrace", "1", "2"]], [1, 3, ["Plaza", "1"]]];   // no 2<->3 bridge
-    var ORDER = [3, 1, 2];                                                              // west to east
-
-    var rooms = (function () {
-      var out = [];
-      var add = function (bld, level, plate, skip) {
-        plate.forEach(function (d) {
-          if (skip && skip(d[0])) return;
-          out.push({ bld: bld, lv: LEVELS.indexOf(level), key: bld + level + d[0].slice(0, 2), row: d[1], x: d[2] });
-        });
-      };
-      add(1, "Plaza", B1_STRIP); add(1, "Terrace", B1_STRIP);
-      add(1, "2", B1_TOWER); add(1, "3", B1_TOWER);
-      add(1, "4", B1_TOWER, function (u) { return /^20[GHI]$/.test(u); }); add(1, "4", B1_L4_EAST);
-      add(1, "5", B1_TOWER, function (u) { return !/^2[346]/.test(u); });   // level 5 is only the west end
-      add(2, "1", B2_TOWER, function (u) { return /^3[13]/.test(u); });     // theatres and lobby
-      add(2, "2", B2_TOWER); add(2, "3", B2_TOWER);
-      add(2, "4", B2_TOWER, function (u) { return /^32[EFGH]$/.test(u); }); add(2, "4", B2_L4);
-      ["Plaza", "Terrace", "1", "2", "3"].forEach(function (lv) { add(3, lv, B3_PLATE); });
-      return out;
-    })();
-    var R = rooms.length;
-
-    // Today's Full Cleans: whole apartments at a time, since a guest checks out of all of it.
-    (function () {
-      var rnd = seeded(20250801), byKey = {};
-      rooms.forEach(function (rm) { (byKey[rm.key] = byKey[rm.key] || []).push(rm); });
-      Object.keys(byKey).forEach(function (k) {
-        var fc = rnd() < 0.27;
-        byKey[k].forEach(function (rm) { rm.fc = fc; });
-      });
-    })();
-
-    // Pack the Full Cleans into charts, following fcpack.py's rules in miniature:
-    // an apartment is never split, a chart never holds rooms in both buildings 2
-    // and 3, and rooms are taken in walking order so each chart stays compact.
-    var packCharts = function () {
-      var bundles = {}, list = [];
-      rooms.forEach(function (rm, idx) {
-        if (!rm.fc) return;
-        if (!bundles[rm.key]) { bundles[rm.key] = { bld: rm.bld, lv: rm.lv, x: rm.x, rooms: [] }; list.push(bundles[rm.key]); }
-        bundles[rm.key].rooms.push(idx);
-      });
-      list.sort(function (a, b) {
-        return ORDER.indexOf(a.bld) - ORDER.indexOf(b.bld) || a.lv - b.lv || a.x - b.x;
-      });
-      // A bridge costs more than a lift ride, which costs more than a corridor:
-      // change building only on a fresh chart, and change floor only while the
-      // chart is still short.
-      var out = [], cur = null, CAP = 6;
-      list.forEach(function (b) {
-        var fresh = !cur || cur.bld !== b.bld ||
-          (cur.lv !== b.lv && cur.rooms.length >= 3) ||
-          cur.rooms.length + b.rooms.length > CAP;
-        if (fresh) { cur = { rooms: [], bld: b.bld }; out.push(cur); }
-        cur.lv = b.lv;
-        b.rooms.sort(function (p, q) { return rooms[p].x - rooms[q].x; });
-        cur.rooms = cur.rooms.concat(b.rooms);
-      });
-      return out;
-    };
-
-    var propertyGeometry = function (box) {
-      var widths = { 3: 14.2, 1: 14.8, 2: 13 }, gap = 5;
-      var units = widths[3] + widths[1] + widths[2] + gap * 2;
-      var u = box.w / units, left = {}, xAt = box.x;
-      ORDER.forEach(function (b) { left[b] = xAt; xAt += (widths[b] + gap) * u; });
-      var lvH = box.h / LEVELS.length;
-      var rowGap = Math.min(lvH * 0.34, u * 1.1);
-      return {
-        u: u, left: left, widths: widths, lvH: lvH, rowGap: rowGap,
-        ry: function (lv) { return box.y + box.h - (lv + 1) * lvH + lvH * 0.18; },
-        rx: function (bld, x) { return left[bld] + (x + 0.4) * u; }
-      };
-    };
-
-    var propertyShape = function (box, packed) {
-      var g = propertyGeometry(box), sh = blank();
-      var roomSize = Math.max(3, Math.min(7, g.u * 0.7));
-      var chartOf = new Int16Array(R).fill(-1);
-      if (packed) charts.forEach(function (ch, ci) { ch.rooms.forEach(function (ri) { chartOf[ri] = ci; }); });
-      for (var k = 0; k < R && k < N; k++) {
-        var rm = rooms[k];
-        sh.x[k] = g.rx(rm.bld, rm.x);
-        sh.y[k] = g.ry(rm.lv) + rm.row * g.rowGap;
-        sh.s[k] = roomSize;
-        sh.c[k] = !rm.fc ? 3 : packed ? 7 + (chartOf[k] % NCH) : 2;
-      }
-      // Slabs under each level that has rooms, and the bridges between buildings.
-      var segs = [];
-      var levelsOf = { 1: [0, 1, 3, 4, 5, 6], 2: [2, 3, 4, 5], 3: [0, 1, 2, 3, 4] };
-      ORDER.forEach(function (b) {
-        levelsOf[b].forEach(function (lv) {
-          var y = g.ry(lv) + g.rowGap * 1.9;
-          segs.push([g.left[b], y, g.left[b] + (g.widths[b] + 0.8) * g.u, y, 4]);
-        });
-      });
-      BRIDGES.forEach(function (br) {
-        var a = br[0], b = br[1], west = ORDER.indexOf(a) < ORDER.indexOf(b) ? a : b, east = west === a ? b : a;
-        br[2].forEach(function (lvName) {
-          var y = g.ry(LEVELS.indexOf(lvName)) + g.rowGap * 0.5;
-          segs.push([g.left[west] + (g.widths[west] + 0.8) * g.u, y, g.left[east], y, 6]);
-        });
-      });
-      var total = 0;
-      segs.forEach(function (s) { total += Math.abs(s[2] - s[0]); });
-      var structN = Math.min(N - R, Math.round(total / 2.2));
-      for (var k2 = R; k2 < N; k2++) {
-        if (k2 - R < structN) {
-          var d = Math.random() * total, si = 0;
-          while (d > Math.abs(segs[si][2] - segs[si][0]) && si < segs.length - 1) { d -= Math.abs(segs[si][2] - segs[si][0]); si++; }
-          var s = segs[si];
-          sh.x[k2] = s[0] + d; sh.y[k2] = s[1] + (Math.random() - 0.5) * 1.2;
-          sh.c[k2] = s[4]; sh.s[k2] = base * 0.9;
-        } else dust(sh, k2);
-      }
-      sh.geo = g;
-      return sh;
-    };
-
-    // ---- a calm field behind the "recent projects" card ----------------
-    var fieldShape = function () {
-      var sh = blank(), bx = new Float32Array(N), by = new Float32Array(N);
-      for (var k = 0; k < N; k++) {
-        bx[k] = sh.x[k] = Math.random() * W;
-        by[k] = sh.y[k] = Math.random() * H;
-        if (Math.random() < 0.35) { sh.c[k] = GR; sh.s[k] = base * 0.9; }
-        else { sh.c[k] = 5; sh.s[k] = base * 0.8; }
-      }
-      sh.dyn = function (k, tsec, out) {       // a slow drift, so the field breathes
-        out[0] = bx[k] + Math.sin(tsec * 0.35 + k * 0.7) * 10;
-        out[1] = by[k] + Math.cos(tsec * 0.3 + k * 1.3) * 10;
-        return true;
-      };
-      return sh;
-    };
-
-    // ---- budget vs actual ------------------------------------------------
-    // Illustrative months, not the department's figures: an outline for each
-    // month's budget, a fill for what was spent, amber where spend ran over.
-    var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-    var BUD = [52, 58, 55, 44, 30, 28, 34, 36, 32, 30, 40, 54];
-    var ACT = [49, 66, 51, 41, 27, 26, 31, 33, 28, 27, 36, 49];   // February runs over
-
-    var budgetShape = function (box) {
-      var sh = blank(), n = BUD.length, gap = box.w / n, bw = gap * 0.6, bottom = box.y + box.h;
-      var hOf = function (v) { return v / 66 * box.h; };
-      var left = function (m) { return box.x + m * gap + (gap - bw) / 2; };
-      var pick = function (weights) {                  // month chosen in proportion to its weight
-        var total = weights.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * total, m = 0;
-        while (r > weights[m] && m < weights.length - 1) { r -= weights[m]; m++; }
-        return m;
-      };
-      var perims = BUD.map(function (b) { return 2 * hOf(b) + bw; });
-      var outN = Math.round(N * 0.3), fillN = Math.round(N * 0.55);
-      for (var k = 0; k < N; k++) {
-        if (k < outN) {                                  // budget outline: sides and top
-          var m = pick(perims), h = hOf(BUD[m]), t = Math.random() * perims[m];
-          if (t < h) { sh.x[k] = left(m); sh.y[k] = bottom - t; }
-          else if (t < h + bw) { sh.x[k] = left(m) + (t - h); sh.y[k] = bottom - h; }
-          else { sh.x[k] = left(m) + bw; sh.y[k] = bottom - (t - h - bw); }
-          sh.c[k] = 1; sh.s[k] = base * 0.85;
-        } else if (k < outN + fillN) {                   // actual spend
-          var m2 = pick(ACT), y = bottom - Math.random() * hOf(ACT[m2]);
-          sh.x[k] = left(m2) + 2 + Math.random() * (bw - 4);
-          sh.y[k] = y;
-          sh.c[k] = y < bottom - hOf(BUD[m2]) ? 2 : GR;
-        } else dust(sh, k);
-      }
-      sh.over = { x: left(1) + bw / 2, y: bottom - hOf(ACT[1]) };
-      sh.left = left; sh.bw = bw; sh.bottom = bottom;
-      return sh;
-    };
-
-    // ---- the dbt lineage -----------------------------------------------
-    var MODELS = [
-      ["raw_projects", 0], ["raw_resources", 0], ["raw_allocations", 0], ["raw_tickets", 0],
-      ["stg_projects", 1], ["stg_resources", 1], ["stg_allocations", 1], ["stg_tickets", 1],
-      ["int_allocation_cost", 2], ["int_ticket_resolution", 2],
-      ["dim_project", 3], ["dim_resource", 3], ["fct_allocation", 3], ["fct_ticket", 3],
-      ["rpt_project_health", 4]
-    ];
-    var REFS = [   // child <- parent, from each model's ref() calls
-      ["stg_projects", "raw_projects"], ["stg_resources", "raw_resources"],
-      ["stg_allocations", "raw_allocations"], ["stg_tickets", "raw_tickets"],
-      ["int_allocation_cost", "stg_allocations"], ["int_allocation_cost", "stg_resources"],
-      ["int_ticket_resolution", "stg_tickets"],
-      ["dim_project", "stg_projects"], ["dim_resource", "stg_allocations"], ["dim_resource", "stg_resources"],
-      ["fct_allocation", "int_allocation_cost"], ["fct_ticket", "int_ticket_resolution"],
-      ["rpt_project_health", "dim_project"], ["rpt_project_health", "fct_allocation"], ["rpt_project_health", "fct_ticket"]
-    ];
-
-    var dagShape = function (box) {
-      var sh = blank(), nodes = {}, cols = [[], [], [], [], []];
-      MODELS.forEach(function (m) { cols[m[1]].push(m[0]); });
-      var vertical = mobile;
-      var nw = vertical ? Math.min(92, box.w / 4 - 6) : Math.min(176, box.w / 5 - 24);
-      var nh = vertical ? 26 : 30;
-      cols.forEach(function (names, ci) {
-        // stacked on phones: rows with fewer models get wider boxes so the names fit
-        var w = vertical ? Math.min(170, box.w / names.length - 8) : nw;
-        names.forEach(function (name, ni) {
-          var along = (ni + 0.5) / names.length, cx, cy;
-          if (vertical) { cx = box.x + along * box.w; cy = box.y + (ci + 0.5) / 5 * box.h; }
-          else { cx = box.x + (ci + 0.5) / 5 * box.w; cy = box.y + along * box.h; }
-          nodes[name] = { cx: cx, cy: cy, w: w, h: nh, layer: ci };
-        });
-      });
-      var edges = REFS.map(function (e) { return [nodes[e[1]], nodes[e[0]]]; });
-      var nodeN = Math.round(N * 0.5), edgeN = Math.round(N * 0.38);
-      var names = Object.keys(nodes);
-      for (var k = 0; k < N; k++) {
-        if (k < nodeN) {                         // node outlines
-          var nd = nodes[names[k % names.length]], t = Math.random() * 2 * (nd.w + nd.h);
-          var x = t < nd.w ? t : t < nd.w + nd.h ? nd.w : t < 2 * nd.w + nd.h ? 2 * nd.w + nd.h - t : 0;
-          var y = t < nd.w ? 0 : t < nd.w + nd.h ? t - nd.w : t < 2 * nd.w + nd.h ? nd.h : 2 * (nd.w + nd.h) - t;
-          sh.x[k] = nd.cx - nd.w / 2 + x; sh.y[k] = nd.cy - nd.h / 2 + y;
-          sh.c[k] = nd.layer === 4 ? 2 : GR;
-          sh.s[k] = base * 0.9;
-        } else if (k < nodeN + edgeN) {          // rows flowing along the edges
-          sh.c[k] = 2; sh.s[k] = base;
-        } else dust(sh, k);
-      }
-      // Edge particles move, so their targets are computed each frame.
-      var edgeOf = new Int16Array(N).fill(-1), phase = new Float32Array(N);
-      for (var k2 = nodeN; k2 < nodeN + edgeN; k2++) { edgeOf[k2] = k2 % edges.length; phase[k2] = Math.random(); }
-      sh.dyn = function (k, tsec, out) {
-        var e = edgeOf[k] < 0 ? null : edges[edgeOf[k]];
-        if (!e) return false;
-        var t = (phase[k] + tsec * 0.16) % 1, a = e[0], b = e[1];
-        var x0, y0, x3, y3, x1, y1, x2, y2;
-        if (vertical) { x0 = a.cx; y0 = a.cy + a.h / 2; x3 = b.cx; y3 = b.cy - b.h / 2; x1 = x0; x2 = x3; y1 = y2 = (y0 + y3) / 2; }
-        else { x0 = a.cx + a.w / 2; y0 = a.cy; x3 = b.cx - b.w / 2; y3 = b.cy; y1 = y0; y2 = y3; x1 = x2 = (x0 + x3) / 2; }
-        var m = 1 - t;
-        out[0] = m * m * m * x0 + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t * t * t * x3;
-        out[1] = m * m * m * y0 + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t * t * t * y3;
-        return true;
-      };
-      sh.nodes = nodes;
-      return sh;
-    };
-
-    // ---- labels --------------------------------------------------------
-    var label = function (text, x, y, stages, cls) {
-      var el = document.createElement("span");
-      el.className = "hx-label" + (cls ? " " + cls : "");
-      el.textContent = text;
-      el.style.left = x.toFixed(1) + "px";
-      el.style.top = y.toFixed(1) + "px";
-      labelLayer.appendChild(el);
-      labels.push({ el: el, stages: stages });
-      return el;
-    };
-
-    var build = function () {
-      var rect = pin.getBoundingClientRect();
-      W = rect.width; H = rect.height;
-      mobile = W < 700;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
-      base = mobile ? 1.7 : 2.1;
-
-      var s = stage.getBoundingClientRect();
-      var nameBox = { x: s.left - rect.left, y: s.top - rect.top + 10, w: s.width, h: s.height - 20 };
-      var nameLines = nameBox.w > 720 ? ["HARI PRASATH", "ULAGANATHAN"] : ["HARI", "PRASATH", "ULAGANATHAN"];
-      var side = mobile ? 16 : Math.max(24, (W - 1180) / 2);
-      var propBox, dagBox, budBox, numBox;
-      if (mobile) {
-        // On phones the captions wrap to several lines, so start each visual just
-        // below the tallest caption instead of at a fixed share of the screen.
-        // caps[0] is the intro card; caps[1..5] belong to stages 2..6 in order.
-        var capEnd = function () {
-          var b = H * 0.18;
-          Array.prototype.forEach.call(arguments, function (i) { var c = caps[i]; if (c) b = Math.max(b, c.offsetTop + c.offsetHeight); });
-          return b;
-        };
-        var room = function (top, bottomPad, cap) { return Math.max(160, Math.min(H * cap, H - top - bottomPad)); };
-        var propTop = capEnd(1, 2) + 44, budTop = capEnd(3) + 74, dagTop = capEnd(4) + 26, numTop = capEnd(5) + 18;
-        propBox = { x: 16, y: propTop, w: W - 32, h: room(propTop, 64, 0.42) };
-        budBox = { x: 16, y: budTop, w: W - 32, h: room(budTop, 54, 0.42) };
-        dagBox = { x: 12, y: dagTop, w: W - 24, h: room(dagTop, 28, 0.66) };
-        numBox = { x: W * 0.06, y: numTop, w: W * 0.88, h: room(numTop, 40, 0.5) };
-      } else {
-        propBox = { x: side + 40, y: H * 0.33, w: W - side * 2 - 40, h: H * 0.5 };
-        dagBox = { x: side, y: H * 0.34, w: W - side * 2, h: H * 0.52 };
-        budBox = { x: side + 40, y: H * 0.38, w: W - side * 2 - 80, h: H * 0.44 };
-        numBox = { x: W * 0.08, y: H * 0.3, w: W * 0.84, h: H * 0.6 };
-      }
-
-      charts = packCharts();
-      var prop = propertyShape(propBox, false);
-      var dag = dagShape(dagBox);
-      var bud = budgetShape(budBox);
-      shapes = [
-        textShape(nameLines, nameBox),
-        fieldShape(),
-        prop,
-        propertyShape(propBox, true),
-        bud,
-        dag,
-        textShape(["990 HRS", "$36,250"], numBox)
-      ];
-
-      // Labels: buildings and levels for the property, model names for the DAG.
-      labels.forEach(function (l) { l.el.remove(); });
-      labels = [];
-      var g = prop.geo;
-      ORDER.forEach(function (b) {
-        label("BLDG " + b, g.left[b] + g.widths[b] * g.u / 2, propBox.y + propBox.h + 16, [2, 3], "hx-label-c");
-      });
-      if (!mobile) LEVELS.forEach(function (lv, i) {
-        label(lv === "Plaza" || lv === "Terrace" ? lv.toUpperCase() : "L" + lv, g.left[3] - 14, g.ry(i) + g.rowGap * 0.5, [2, 3], "hx-label-r");
-      });
-      var fcCount = rooms.filter(function (rm) { return rm.fc; }).length;
-      label(fcCount + " rooms need a Full Clean today", W / 2, propBox.y - 30, [2], "hx-label-c hx-label-hi");
-      label(fcCount + " rooms → " + charts.length + " charts  ·  0 apartments split  ·  0 charts across bldgs 2 + 3",
-        W / 2, propBox.y - 30, [3], "hx-label-c hx-label-hi");
-      MONTHS.forEach(function (mo, m) {
-        label(mobile ? mo.charAt(0) : mo, bud.left(m) + bud.bw / 2, bud.bottom + 16, [4], "hx-label-c");
-      });
-      label("Outline = budget  ·  filled = actual  ·  illustrative months", W / 2, budBox.y - 56, [4], "hx-label-c hx-label-hi");
-      if (mobile) label("Over budget → alert", bud.left(1) - 4, bud.over.y - 18, [4], "hx-label-hi hx-label-alert");
-      else label("Over budget → alert sent", bud.over.x, bud.over.y - 18, [4], "hx-label-c hx-label-hi hx-label-alert");
-      Object.keys(dag.nodes).forEach(function (name) {
-        var nd = dag.nodes[name];
-        var el = label(name, nd.cx, nd.cy, [5], "hx-label-c hx-label-node" + (nd.layer === 4 ? " hx-label-hi" : ""));
-        if (mobile) el.style.fontSize = Math.max(8, Math.min(11, (nd.w - 6) / (name.length * 0.6))).toFixed(1) + "px";
-      });
-      if (!mobile) ["raw", "staging", "intermediate", "marts", "report"].forEach(function (t, ci) {
-        label(t.toUpperCase(), dagBox.x + (ci + 0.5) / 5 * dagBox.w, dagBox.y - 30, [5], "hx-label-c");
-      });
-
-      if (!built) { // first build: start as raw noise across the whole panel
-        for (var k = 0; k < N; k++) { px[k] = Math.random() * W; py[k] = Math.random() * H; }
-        born = performance.now();
-        built = true;
-      }
-    };
-
-    var progress = function () {
-      var r = hx.getBoundingClientRect();
-      var track = r.height - H;
-      return track > 0 ? clamp(-r.top / track) : 0;
-    };
-
-    // Stops where a stage is fully drawn and captioned: the name, then each
-    // caption's peak (see the caption fade below), then the end of the story.
-    // When scrolling pauses inside the hero it glides to the next stop in the
-    // direction of travel, so it never rests half-morphed between two stages.
-    var STOPS = [0];
-    for (var sp = 1; sp < POS.length; sp++) STOPS.push(POS[sp] + ((POS[sp + 1] || 1) - POS[sp]) * 0.18);
-    STOPS.push(1);
-    var stopY = function (st) {
-      return Math.round(hx.getBoundingClientRect().top + window.scrollY + st * (hx.offsetHeight - H));
-    };
-    var railBtns = hx.querySelectorAll(".hx-rail button");
-    railBtns.forEach(function (b, n) {
-      b.addEventListener("click", function () { window.scrollTo({ top: stopY(STOPS[n]), behavior: "smooth" }); });
-    });
-    var lastY = window.scrollY, dir = 1, touching = false, settleT;
-    var settle = function () {
-      if (touching || !built) return;
-      var p = progress();
-      if (p <= 0 || p >= 1) return;
-      var near = 0;
-      for (var n = 1; n < STOPS.length; n++) if (Math.abs(p - STOPS[n]) < Math.abs(p - STOPS[near])) near = n;
-      if (Math.abs(p - STOPS[near]) < 0.003) return;
-      var target = STOPS[near];
-      if (Math.abs(p - STOPS[near]) > 0.015) {   // a real move, not a nudge: go on to the next stop
-        if (dir > 0) { for (n = 0; n < STOPS.length; n++) if (STOPS[n] > p) { target = STOPS[n]; break; } }
-        else { for (n = STOPS.length - 1; n >= 0; n--) if (STOPS[n] < p) { target = STOPS[n]; break; } }
-      }
-      window.scrollTo({ top: stopY(target), behavior: "smooth" });
-    };
-    var onScroll = function () {
-      var y = window.scrollY;
-      if (y !== lastY) dir = y > lastY ? 1 : -1;
-      lastY = y;
-      clearTimeout(settleT);
-      settleT = setTimeout(settle, 170);
-      var p = progress(), on = 0;
-      for (var n = 1; n < railBtns.length; n++) if (p >= (STOPS[n - 1] + STOPS[n]) / 2) on = n;
-      railBtns.forEach(function (b, k) { b.classList.toggle("on", k === on); });
-      hx.classList.toggle("past-intro", p > 0.04 && p < 0.995);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("touchstart", function () { touching = true; }, { passive: true });
-    window.addEventListener("touchend", function () { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 170); }, { passive: true });
-    onScroll();
-
-    var tmpA = [0, 0], tmpB = [0, 0];
-    var buckets = COL.map(function () { return []; });
-
-    var frame = function (now) {
-      if (!running) return;
-      var p = progress();
-
-      // Which two shapes are we between? Each segment holds its shape for the
-      // first 40% of its scroll, then morphs over the rest.
-      var k = POS.length - 1, t = 0;
-      for (var s = 0; s < POS.length - 1; s++) {
-        if (p < POS[s + 1]) { k = s; t = smooth(clamp(((p - POS[s]) / (POS[s + 1] - POS[s]) - 0.4) / 0.6)); break; }
-      }
-      var A = shapes[k], B = shapes[Math.min(k + 1, POS.length - 1)];
-      var intro = clamp((now - born - 250) / 1500);
-      var tsec = now * 0.001;
-      var weight = function (st) { return st === k ? 1 - t : st === k + 1 ? t : 0; };
-
-      for (var b = 0; b < buckets.length; b++) buckets[b].length = 0;
-
-      for (var i = 0; i < N; i++) {
-        var e = easeOut(clamp(t * 1.5 - lag[i] * 0.5));
-        var ax0 = A.x[i], ay0 = A.y[i], bx0 = B.x[i], by0 = B.y[i];
-        if (A.dyn && A.dyn(i, tsec, tmpA)) { ax0 = tmpA[0]; ay0 = tmpA[1]; }
-        if (B.dyn && B.dyn(i, tsec, tmpB)) { bx0 = tmpB[0]; by0 = tmpB[1]; }
-        var tx = ax0 + (bx0 - ax0) * e, ty = ay0 + (by0 - ay0) * e;
-        if (intro < 1) {
-          var ib = easeOut(clamp(intro * 1.7 - lag[i] * 0.7));
-          tx = px[i] + (tx - px[i]) * ib;
-          ty = py[i] + (ty - py[i]) * ib;
-        }
-        var ax = (tx - px[i]) * 0.08, ay = (ty - py[i]) * 0.08;
-        var dx = px[i] - mx, dy = py[i] - my, d2 = dx * dx + dy * dy;
-        if (d2 < 8100 && d2 > 0.01) {                // 90px cursor repel
-          var d = Math.sqrt(d2), push = (1 - d / 90) * 5;
-          ax += dx / d * push; ay += dy / d * push;
-        }
-        vx[i] = (vx[i] + ax) * 0.78;
-        vy[i] = (vy[i] + ay) * 0.78;
-        px[i] += vx[i]; py[i] += vy[i];
-        var ci = e < 0.5 ? A.c[i] : B.c[i];
-        if (ci === GR) ci = GBASE + Math.min(GRAD.length - 1, Math.max(0, (px[i] / W * GRAD.length) | 0));
-        buckets[ci].push(i);
-      }
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-
-      // Walking routes for each chart, drawn through the rooms' live positions.
-      var wr = weight(3);
-      if (wr > 0.05) {
-        ctx.lineWidth = 1.4;
-        ctx.globalAlpha = 0.6 * wr;
-        charts.forEach(function (ch, ci) {
-          ctx.strokeStyle = COL[7 + (ci % NCH)];
-          ctx.beginPath();
-          ch.rooms.forEach(function (ri, n) { if (n) ctx.lineTo(px[ri], py[ri]); else ctx.moveTo(px[ri], py[ri]); });
-          ctx.stroke();
-        });
-        ctx.globalAlpha = 1;
-      }
-
-      for (var c = 0; c < buckets.length; c++) {
-        var list = buckets[c];
-        if (!list.length) continue;
-        ctx.fillStyle = COL[c];
-        for (var j = 0; j < list.length; j++) {
-          var q = list[j], e2 = easeOut(clamp(t * 1.5 - lag[q] * 0.5));
-          var sz = A.s[q] + (B.s[q] - A.s[q]) * e2;
-          ctx.fillRect(px[q] - sz / 2, py[q] - sz / 2, sz, sz);
-        }
-      }
-
-      // Overlay text: intro UI fades out as the story starts, then one caption per stage.
-      var uiO = 1 - clamp((p - 0.015) / 0.06);
-      ui.style.opacity = uiO.toFixed(3);
-      ui.style.transform = "translateY(" + (-(1 - uiO) * 24).toFixed(1) + "px)";
-      ui.style.visibility = uiO < 0.02 ? "hidden" : "";
-      if (cue) cue.style.opacity = (1 - clamp(p / 0.03)).toFixed(3);
-      for (var ci2 = 0; ci2 < caps.length; ci2++) {
-        var st = ci2 + 1, seg = (POS[st + 1] || 1) - POS[st];
-        var mid = POS[st] + seg * 0.18;
-        var o = clamp((1 - Math.abs(p - mid) / (seg * 0.32)) * 2.2);
-        if (st === POS.length - 1 && p > mid) o = 1;   // the last figure stays captioned as it leaves
-        caps[ci2].style.opacity = o.toFixed(3);
-        caps[ci2].style.transform = "translate(-50%," + (-(1 - o) * 12).toFixed(1) + "px)";   // drops in from above
-        caps[ci2].style.visibility = o < 0.02 ? "hidden" : "";
-      }
-      labels.forEach(function (l) {
-        var w = 0;
-        l.stages.forEach(function (st2) { w = Math.max(w, weight(st2)); });
-        l.el.style.opacity = clamp(w * 2 - 1).toFixed(3);
-      });
-
-      requestAnimationFrame(frame);
-    };
-
-    var start = function () {
-      build();
-      new IntersectionObserver(function (entries) {
-        var on = entries[0].isIntersecting;
-        if (on && !running) { running = true; requestAnimationFrame(frame); }
-        else if (!on) running = false;
-      }).observe(hx);
-    };
-
-    window.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var r = pin.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top;
-    }, { passive: true });
-    document.addEventListener("pointerleave", function () { mx = my = -1e4; });
-
-    var lastW = window.innerWidth, lastH = window.innerHeight, rt;
-    window.addEventListener("resize", function () {
-      // Mobile toolbars nudge the height while scrolling; only rebuild on real changes.
-      if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) return;
-      lastW = window.innerWidth; lastH = window.innerHeight;
-      clearTimeout(rt);
-      rt = setTimeout(function () { if (built) build(); }, 150);
-    });
-
-    var fontReady = document.fonts && document.fonts.load
-      ? document.fonts.load("700 100px Archivo").catch(function () {})
-      : Promise.resolve();
-    Promise.race([fontReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(start);
-  })();
-
-  // ---------------------------------------------------------------------
-  // Flow diagrams inside the case studies, in the same pixel style as the
-  // hero's dbt lineage: boxes assemble from scattered dots when the figure
-  // scrolls into view, then dots keep flowing along the edges.
-  // Each box is a real part of the app; labels are kept plain on purpose.
-  // ---------------------------------------------------------------------
-  var FLOWS = {
-    auto: {
-      heads: ["Sources", "Collected", "5 AM build", "Stored", "Delivered"],
-      cols: [
-        [["mail", "Arrival Report email"], ["rpt", "Room list report"], ["staff", "Staff schedule"]],
-        [["pa", "Power Automate"], ["agent", "Office PC agent"]],
-        [["eng", "Rules engine + OR-Tools"]],
-        [["db", "Supabase"]],
-        [["hot", "HotSOS assignments", 1], ["sp", "SharePoint & Teams", 1], ["app", "Phone app", 1], ["fc", "Forecast & reports", 1]]
-      ],
-      edges: [["mail", "pa"], ["pa", "agent"], ["rpt", "agent"], ["staff", "agent"], ["agent", "eng"], ["eng", "db"],
-        ["db", "hot"], ["db", "sp"], ["db", "app"], ["db", "fc"]]
-    },
-    sched: {
-      heads: ["In", "Algorithms", "Routing", "Assignment", "Out to the floor"],
-      cols: [
-        [["rooms", "Morning room list"], ["staff", "Staff sheet"], ["plans", "Floor plans"]],
-        [["fc", "Full Clean packer"], ["ds", "Daily Service packer"]],
-        [["route", "Shortest walking route"]],
-        [["assign", "Assign staff"]],
-        [["phone", "Phone app, English / Spanish", 1], ["live", "Inspector live board", 1]]
-      ],
-      edges: [["rooms", "fc"], ["rooms", "ds"], ["plans", "fc"], ["plans", "ds"], ["plans", "route"],
-        ["fc", "route"], ["ds", "route"], ["route", "assign"], ["staff", "assign"],
-        ["assign", "phone"], ["assign", "live"]]
-    },
-    budget: {
-      heads: ["In", "Checks", "Storage", "Tracking", "Out to managers"],
-      cols: [
-        [["xl", "Old Excel workbook"], ["new", "New expense"]],
-        [["imp", "Clean & import"], ["dup", "Duplicate check"]],
-        [["db", "One database"]],
-        [["audit", "Audit trail"], ["bva", "Budget vs actual"]],
-        [["dash", "Live dashboard", 1], ["alert", "Over-budget alerts", 1], ["pdf", "Monthly PDF report", 1]]
-      ],
-      edges: [["xl", "imp"], ["new", "dup"], ["imp", "db"], ["dup", "db"], ["db", "audit"], ["db", "bva"],
-        ["bva", "dash"], ["bva", "alert"], ["bva", "pdf"]]
-    },
-    etl: {
-      heads: ["In", "Extract", "Transform", "Load", "Analysis"],
-      cols: [
-        [["wb", "85-tab Excel workbook"]],
-        [["read", "Read every tab"]],
-        [["clean", "Clean & standardise"]],
-        [["tbl", "30,401 shift records"]],
-        [["trend", "Trends & clusters", 1], ["bal", "Workload balance", 1], ["travel", "Travel comparison", 1]]
-      ],
-      edges: [["wb", "read"], ["read", "clean"], ["clean", "tbl"], ["tbl", "trend"], ["tbl", "bal"], ["tbl", "travel"]]
-    }
-  };
-  var FGRAD = ["#0b6b4f", "#0e7c57", "#118c5e", "#159c63", "#1aab67", "#24b86d", "#35c477", "#4fcf85"];
-  var AMBER = "#f0a44c";
-
-  var makeFlow = function (fig, spec) {
-    var box = fig.querySelector(".flow-stage");
-    var cv = fig.querySelector("canvas");
-    var layer = fig.querySelector(".flow-labels");
-    var ctx = cv.getContext && cv.getContext("2d");
-    if (!ctx || !spec) return;
-    fig.classList.add("on");
-
-    var W, H, dpr, edges, dots = [], born = 0, started = false, running = false, lastW = 0;
-
-    var bez = function (e, t, out) {
-      var a = e[0], b = e[1], v = e[2], x0, y0, x3, y3, x1, y1, x2, y2;
-      if (v) { x0 = a.cx; y0 = a.cy + a.h / 2; x3 = b.cx; y3 = b.cy - b.h / 2; x1 = x0; x2 = x3; y1 = y2 = (y0 + y3) / 2; }
-      else { x0 = a.cx + a.w / 2; y0 = a.cy; x3 = b.cx - b.w / 2; y3 = b.cy; y1 = y0; y2 = y3; x1 = x2 = (x0 + x3) / 2; }
-      var m = 1 - t;
-      out[0] = m * m * m * x0 + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t * t * t * x3;
-      out[1] = m * m * m * y0 + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t * t * t * y3;
-    };
-
-    var build = function () {
-      W = box.clientWidth; H = box.clientHeight; lastW = W;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      var vertical = W < 640, n = spec.cols.length;
-      var maxPer = Math.max.apply(null, spec.cols.map(function (c) { return c.length; }));
-      var nw = vertical ? Math.min(124, (W - 16) / maxPer - 10) : Math.min(170, W / n - 26);
-      var nh = vertical ? 40 : 38, top = vertical ? 10 : 42, bottom = 10;
-      var nodes = {};
-      layer.innerHTML = "";
-      spec.cols.forEach(function (col, ci) {
-        col.forEach(function (nd, ni) {
-          var along = (ni + 0.5) / col.length, cx, cy;
-          if (vertical) { cx = 8 + along * (W - 16); cy = top + (ci + 0.5) / n * (H - top - bottom); }
-          else { cx = (ci + 0.5) / n * W; cy = top + along * (H - top - bottom); }
-          nodes[nd[0]] = { cx: cx, cy: cy, w: nw, h: nh, hi: !!nd[2] };
-          var el = document.createElement("span");
-          el.className = "flow-label" + (nd[2] ? " hi" : "");
-          el.textContent = nd[1];
-          el.style.left = cx.toFixed(1) + "px"; el.style.top = cy.toFixed(1) + "px";
-          el.style.width = (nw - 10).toFixed(0) + "px";
-          layer.appendChild(el);
-        });
-        if (!vertical && spec.heads) {
-          var hd = document.createElement("span");
-          hd.className = "flow-head";
-          hd.textContent = spec.heads[ci];
-          hd.style.left = ((ci + 0.5) / n * W).toFixed(1) + "px";
-          layer.appendChild(hd);
-        }
-      });
-      edges = spec.edges.map(function (e) { return [nodes[e[0]], nodes[e[1]], vertical]; });
-
-      // Dots: box outlines every ~5px, plus a stream on each edge.
-      dots = [];
-      Object.keys(nodes).forEach(function (id) {
-        var nd = nodes[id], per = 2 * (nd.w + nd.h), count = Math.round(per / 5);
-        for (var k = 0; k < count; k++) {
-          var t = k / count * per;
-          var x = t < nd.w ? t : t < nd.w + nd.h ? nd.w : t < 2 * nd.w + nd.h ? 2 * nd.w + nd.h - t : 0;
-          var y = t < nd.w ? 0 : t < nd.w + nd.h ? t - nd.w : t < 2 * nd.w + nd.h ? nd.h : per - t;
-          var tx = nd.cx - nd.w / 2 + x, ty = nd.cy - nd.h / 2 + y;
-          dots.push({ tx: tx, ty: ty, e: -1, s: 2.2,
-            col: nd.hi ? AMBER : FGRAD[Math.min(FGRAD.length - 1, Math.max(0, (tx / W * FGRAD.length) | 0))] });
-        }
-      });
-      var tmp = [0, 0];
-      edges.forEach(function (e, ei) {
-        bez(e, 0, tmp); var ax = tmp[0], ay = tmp[1]; bez(e, 1, tmp);
-        var len = Math.hypot(tmp[0] - ax, tmp[1] - ay), count = Math.max(5, Math.round(len / 20));
-        for (var k = 0; k < count; k++) dots.push({ e: ei, ph: k / count, s: 2.6, col: AMBER });
-      });
-      dots.forEach(function (d) {
-        d.lag = Math.random();
-        d.x = started ? (d.tx || W / 2) : Math.random() * W;
-        d.y = started ? (d.ty || H / 2) : Math.random() * H;
-        d.sx = d.x; d.sy = d.y;
-      });
-    };
-
-    var tmpP = [0, 0];
-    var draw = function (now) {
-      var tsec = now * 0.001;
-      var intro = reduce ? 1 : clamp((now - born) / 1500);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      // faint edge lines so the structure reads even between dots
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(110,200,160," + (0.18 * intro).toFixed(3) + ")";
-      edges.forEach(function (e) {
-        ctx.beginPath();
-        for (var s = 0; s <= 24; s++) { bez(e, s / 24, tmpP); if (s) ctx.lineTo(tmpP[0], tmpP[1]); else ctx.moveTo(tmpP[0], tmpP[1]); }
-        ctx.stroke();
-      });
-      for (var i = 0; i < dots.length; i++) {
-        var d = dots[i], tx = d.tx, ty = d.ty;
-        if (d.e >= 0) { bez(edges[d.e], (d.ph + (reduce ? 0 : tsec * 0.22)) % 1, tmpP); tx = tmpP[0]; ty = tmpP[1]; }
-        var ib = 1 - Math.pow(1 - clamp(intro * 1.6 - d.lag * 0.6), 3);
-        var gx = d.sx + (tx - d.sx) * ib, gy = d.sy + (ty - d.sy) * ib;
-        if (reduce) { d.x = gx; d.y = gy; } else { d.x += (gx - d.x) * 0.2; d.y += (gy - d.y) * 0.2; }
-        ctx.fillStyle = d.col;
-        ctx.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s);
-      }
-      layer.style.opacity = clamp(intro * 2.5 - 1.4).toFixed(3);   // labels land after the boxes do
-    };
-    var frame = function (now) {
-      if (!running) return;
-      draw(now);
-      requestAnimationFrame(frame);
-    };
-
-    build();
-    new IntersectionObserver(function (entries) {
-      var on = entries[0].isIntersecting;
-      if (on && !started) { started = true; born = performance.now(); }
-      if (reduce) { if (on) draw(performance.now()); return; }
-      if (on && !running) { running = true; requestAnimationFrame(frame); }
-      else if (!on) running = false;
-    }, { threshold: 0.25 }).observe(fig);
-
-    var rt;
-    window.addEventListener("resize", function () {
-      if (box.clientWidth === lastW) return;
-      clearTimeout(rt);
-      rt = setTimeout(function () { build(); if (reduce) draw(performance.now()); }, 150);
-    });
-  };
-
-  document.querySelectorAll(".flow[data-flow]").forEach(function (fig) {
-    makeFlow(fig, FLOWS[fig.getAttribute("data-flow")]);
-  });
-})();
-</script>
+<footer>
+  <div class="wrap">
+    <span>Hari Prasath Ulaganathan · Silverthorne, Colorado · Open to relocation</span>
+    <span>Visits are counted with GoatCounter: approximate location and device, no cookies or personal details.</span>
+  </div>
+</footer>
+</body>
+</html>
