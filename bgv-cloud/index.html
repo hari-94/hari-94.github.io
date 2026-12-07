@@ -56,10 +56,6 @@ th{font-weight:600;font-size:14px;color:var(--soft);border-bottom:1.5px solid va
 td:first-child{font-weight:600}
 .now{color:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
-.role{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
-.role ol{margin:6px 0 0;padding-left:20px}
-.role li{margin-bottom:4px}
 .states{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
 .st{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1.5px solid currentColor;font-size:14px;font-weight:500;white-space:nowrap}
 .st i{width:9px;height:9px;border-radius:50%;background:currentColor}
@@ -81,9 +77,6 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .eyebrow span{background:var(--blue);color:#fff;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
 .hero h1{max-width:22ch}
 .figs b{color:var(--blue)}
-.role{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.role:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 12%,transparent)}
-#glance .role{border-top:3px solid var(--blue)}
 .nav a{position:relative;transition:background .2s,color .2s}
 .nav a.on{color:var(--blue);font-weight:600}
 .nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--blue)}
@@ -97,8 +90,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   .anim .rv.in{opacity:1;transform:none}
 }
 @media print{.rv{opacity:1!important;transform:none!important}.totop,.progress{display:none}}
-.plain{background:var(--blueSoft);border-radius:10px;padding:12px 16px;max-width:72ch}
-.tech{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px}
+.plain{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--ink);max-width:60ch;margin-bottom:18px}
+.tech{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tech>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:8px}
 .tech>summary::-webkit-details-marker{display:none}
 .tech>summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:15px;line-height:1;transition:transform .25s}
@@ -113,6 +106,44 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:99px;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--blue) 25%,transparent)}
 .btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+/* Open layouts: rules and whitespace instead of cards */
+.facts{margin-top:20px;border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr);gap:6px clamp(20px,4vw,56px);padding:18px 0;border-bottom:1px solid var(--line)}
+.facts h3{font-size:19px;margin:0;line-height:1.3}
+.facts p{margin:0}
+#glance .facts h3{color:var(--blue)}
+@media(max-width:700px){.facts>div{grid-template-columns:minmax(0,1fr)}}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:30px clamp(24px,3vw,44px);margin-top:28px;counter-reset:lane}
+.lanes>div{counter-increment:lane}
+.lanes>div::before{content:"0" counter(lane);display:block;width:2.4em;font:600 15px Spectral,Georgia,serif;color:var(--blue);padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--blue)}
+.lanes ol{margin:8px 0 0;padding-left:18px}
+.lanes li{margin-bottom:6px}
+.tabx{margin-top:24px}
+.tabx-list,.tabx-next{display:none}
+.tabx-panel{padding:20px 0;border-top:1px solid var(--line)}
+.tabx-panel:last-child{border-bottom:1px solid var(--line)}
+.tabx-panel h3{font-size:23px}
+.tabx-panel p{margin-bottom:0}
+.tabx-kicker{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:8px!important}
+.tabx-kicker span{font:600 15px Spectral,Georgia,serif;letter-spacing:0;color:var(--blue);margin-right:10px}
+@media(min-width:820px){
+  .tabx.ready{display:grid;grid-template-columns:15em minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+  .tabx.ready .tabx-list{display:flex;flex-direction:column;position:sticky;top:86px}
+  .tabx-group{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:18px 0 6px}
+  .tabx-group:first-child{margin-top:0}
+  .tabx-list button{font:inherit;font-size:16px;text-align:left;background:none;border:0;border-left:2px solid var(--line);color:var(--soft);padding:7px 0 7px 16px;cursor:pointer;transition:color .2s,border-color .2s}
+  .tabx-list button:hover{color:var(--ink)}
+  .tabx-list button[aria-selected=true]{color:var(--ink);font-weight:600;border-left-color:var(--blue)}
+  .tabx-list button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .tabx.ready .tabx-panel{display:none;border:0;padding:6px 0 0}
+  .tabx.ready .tabx-panel.on{display:block;animation:tabin .35s ease}
+  .tabx.ready .tabx-panel h3{font-size:clamp(32px,3.6vw,44px);margin-bottom:14px}
+  .tabx.ready .tabx-panel p:not(.tabx-kicker){font-size:18.5px;line-height:1.65;max-width:58ch}
+  .tabx.ready .tabx-next{display:inline-block;margin-top:26px;font:inherit;font-weight:600;color:var(--blue);background:none;border:0;padding:6px 0;cursor:pointer}
+  .tabx.ready .tabx-next:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tabx-panel.on{animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -140,13 +171,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band alt" id="glance" aria-labelledby="glance-h"><div class="wrap">
   <h2 id="glance-h">At a glance</h2>
-  <div class="roles">
-    <div class="role"><h3>The problem</h3><p>Rooms are assigned by hand every morning, the schedule lives in one shared Excel sheet that everyone can see, and nobody can see how long cleaning or inspection takes.</p></div>
-    <div class="role"><h3>What BGV Cloud does</h3><p>Builds the day's room assignments at 5 AM under the managers' rules, gives each person their own schedule and rooms on their phone, and times every clean and inspection.</p></div>
-    <div class="role"><h3>Already working</h3><p>The working version builds the department's schedule every morning, and the team uses it to see their days and rooms. The new version was rebuilt beside it and checked against real past days.</p></div>
-    <div class="role"><h3>Cost</h3><p>$0 a month on Cloudflare's free plan, with tools the hotel already licenses. If it ever outgrew the free plan, the paid plan is $5 a month.</p></div>
-    <div class="role"><h3>Risk</h3><p>Rollout runs beside the current system, which is paused, not deleted, so it can be switched back. Access follows each person's role, and the only guest detail kept is a name on a room card.</p></div>
-    <div class="role"><h3>What I'm asking</h3><p>Approval to make it the department's scheduling and room-tracking tool. <a href="#next">The full ask</a>, and an offer to show it to you live.</p></div>
+  <div class="facts">
+    <div><h3>The problem</h3><p>Rooms are assigned by hand every morning, the schedule lives in one shared Excel sheet that everyone can see, and nobody can see how long cleaning or inspection takes.</p></div>
+    <div><h3>What BGV Cloud does</h3><p>Builds the day's room assignments at 5 AM under the managers' rules, gives each person their own schedule and rooms on their phone, and times every clean and inspection.</p></div>
+    <div><h3>Already working</h3><p>The working version builds the department's schedule every morning, and the team uses it to see their days and rooms. The new version was rebuilt beside it and checked against real past days.</p></div>
+    <div><h3>Cost</h3><p>$0 a month on Cloudflare's free plan, with tools the hotel already licenses. If it ever outgrew the free plan, the paid plan is $5 a month.</p></div>
+    <div><h3>Risk</h3><p>Rollout runs beside the current system, which is paused, not deleted, so it can be switched back. Access follows each person's role, and the only guest detail kept is a name on a room card.</p></div>
+    <div><h3>What I'm asking</h3><p>Approval to make it the department's scheduling and room-tracking tool. <a href="#next">The full ask</a>, and an offer to show it to you live.</p></div>
   </div>
 </div></section>
 
@@ -200,11 +231,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <span class="st" style="color:var(--green)"><i></i>Inspected</span>
   </div>
   <p class="note">Off the road: Do not disturb, Already clean, and Help, which tells the inspector someone needs a hand.</p>
-  <div class="roles">
-    <div class="role"><h3>Room attendant</h3><ol><li>Signs in on their phone, in English or Spanish.</li><li>Sees today's rooms in the order to clean them, paced to finish by 3:30 PM, with late checkouts and arrivals marked.</li><li>Taps start and done on each room.</li><li>Sees their own week and any change to it.</li></ol></div>
-    <div class="role"><h3>Inspector (RQS)</h3><ol><li>Gets the charts they are assigned to inspect.</li><li>Sees rooms turn to done as they happen.</li><li>Signs each room off as inspected; only an inspector can.</li><li>Moves rooms between people when the day changes.</li></ol></div>
-    <div class="role"><h3>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
-    <div class="role"><h3>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
+  <div class="lanes">
+    <div><h3>Room attendant</h3><ol><li>Signs in on their phone, in English or Spanish.</li><li>Sees today's rooms in the order to clean them, paced to finish by 3:30 PM, with late checkouts and arrivals marked.</li><li>Taps start and done on each room.</li><li>Sees their own week and any change to it.</li></ol></div>
+    <div><h3>Inspector (RQS)</h3><ol><li>Gets the charts they are assigned to inspect.</li><li>Sees rooms turn to done as they happen.</li><li>Signs each room off as inspected; only an inspector can.</li><li>Moves rooms between people when the day changes.</li></ol></div>
+    <div><h3>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
+    <div><h3>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
   </div>
   <div class="ask" style="margin-top:22px">
     <h3 style="margin:0 0 6px">It installs as a real app on Android and iPhone</h3>
@@ -250,33 +281,46 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <section class="band alt" id="tour" aria-labelledby="tour-h"><div class="wrap">
   <h2 id="tour-h">A walk through the app, tab by tab</h2>
   <p>These are the tabs in the app's menu, in order. Each person sees only the tabs their role needs: most of the team only ever opens the first three.</p>
-  <h3>For everyone</h3>
-  <div class="roles">
-    <div class="role"><h3>My Home</h3><p>Opens on today: your shift and area, how many rooms you have with a button to them, and the day's lead inspectors. A notice appears when one of your coming days changed. Below it are your next day off, a calendar of every posted day, and your work days this week, next week and this month. You see only your own schedule, never anyone else's.</p></div>
-    <div class="role"><h3>My Rooms</h3><p>Today's rooms in the order to clean them, each with a done-by time. Tap a room to start it, tap again when it's done, or ask for help. An inspector sees their whole team here and signs rooms off.</p></div>
-    <div class="role"><h3>Profile</h3><p>Your own account: English or Spanish, your password, and signing out.</p></div>
-  </div>
-  <h3 style="margin-top:22px">Running the day</h3>
-  <div class="roles">
-    <div class="role"><h3>Schedule</h3><p>The day's build, in three views: Schedule shows every chart and who has it, Reassign lets a manager move a room or a whole chart to someone else, and Front Desk shows the same day from the desk's side.</p></div>
-    <div class="role"><h3>Who's Working</h3><p>Today's people, team by team, with each person's shift and the day's RQS 1 and RQS 2. Managers always see it; an inspector sees it on the days they lead.</p></div>
-    <div class="role"><h3>Front Desk</h3><p>Every room live, with its attendant, inspector and times, and a search that filters as you type. The desk marks a late checkout or a departed guest, and it reaches the attendant's route at once.</p></div>
-    <div class="role"><h3>Property</h3><p>A 3D model of the three buildings, or a flat floor plan, with every room coloured by its status and each person shown at the room they marked last.</p></div>
-  </div>
-  <h3 style="margin-top:22px">Planning and people</h3>
-  <div class="roles">
-    <div class="role"><h3>Roster Import</h3><p>The staff schedule, with Week view, Month view, Plan a week, Attendance, Apply to roster, What changed, and Upload &amp; sync. Managers set who is working and who is off, and each person sees only their own days on My Home, apart from their rooms. Plan a week builds a coming week from past patterns, set against what the bookings need, so managers can plan ahead here and the shared Excel schedule is no longer needed.</p></div>
-    <div class="role"><h3>Forecast</h3><p>For each coming day, how many attendants and inspectors the bookings need against how many the schedule has on: whether the team is short or over, and when. It refreshes from the bookings report through the day.</p></div>
-    <div class="role"><h3>Report</h3><p>Three views over a week, month, year or any range: Rooms (cleaned and inspected per person beside the days they were scheduled), Timing (start, done and inspected times, with late marking flagged), and Fair share (the order the build used and what each person got).</p></div>
-    <div class="role"><h3>Ask</h3><p>Managers ask a question about the inspection records in plain words and get an answer drawn from those records, with every number checked against them.</p></div>
-    <div class="role"><h3>Stats</h3><p>The health of everything that runs the morning, part by part: OK, look at this, or broken, in words, with what to do. It refreshes itself every 15 seconds.</p></div>
-    <div class="role"><h3>Admin</h3><p>Accounts and roles (All Users, Create User, Reset Password), sign-in activity, the office PC's service logins, and the Light Duty list the engine reads.</p></div>
+  <div class="tabx" id="tabx">
+    <div class="tabx-list" role="tablist" aria-label="Tabs in the app" aria-orientation="vertical">
+      <p class="tabx-group" aria-hidden="true">For everyone</p>
+      <button type="button" role="tab" id="tt-1" aria-controls="tp-1">My Home</button>
+      <button type="button" role="tab" id="tt-2" aria-controls="tp-2">My Rooms</button>
+      <button type="button" role="tab" id="tt-3" aria-controls="tp-3">Profile</button>
+      <p class="tabx-group" aria-hidden="true">Running the day</p>
+      <button type="button" role="tab" id="tt-4" aria-controls="tp-4">Schedule</button>
+      <button type="button" role="tab" id="tt-5" aria-controls="tp-5">Who's Working</button>
+      <button type="button" role="tab" id="tt-6" aria-controls="tp-6">Front Desk</button>
+      <button type="button" role="tab" id="tt-7" aria-controls="tp-7">Property</button>
+      <p class="tabx-group" aria-hidden="true">Planning and people</p>
+      <button type="button" role="tab" id="tt-8" aria-controls="tp-8">Roster Import</button>
+      <button type="button" role="tab" id="tt-9" aria-controls="tp-9">Forecast</button>
+      <button type="button" role="tab" id="tt-10" aria-controls="tp-10">Report</button>
+      <button type="button" role="tab" id="tt-11" aria-controls="tp-11">Ask</button>
+      <button type="button" role="tab" id="tt-12" aria-controls="tp-12">Stats</button>
+      <button type="button" role="tab" id="tt-13" aria-controls="tp-13">Admin</button>
+    </div>
+    <div class="tabx-panels">
+      <div class="tabx-panel" role="tabpanel" id="tp-1" aria-labelledby="tt-1"><p class="tabx-kicker"><span>01</span>For everyone</p><h3>My Home</h3><p>Opens on today: your shift and area, how many rooms you have with a button to them, and the day's lead inspectors. A notice appears when one of your coming days changed. Below it are your next day off, a calendar of every posted day, and your work days this week, next week and this month. You see only your own schedule, never anyone else's.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-2" aria-labelledby="tt-2"><p class="tabx-kicker"><span>02</span>For everyone</p><h3>My Rooms</h3><p>Today's rooms in the order to clean them, each with a done-by time. Tap a room to start it, tap again when it's done, or ask for help. An inspector sees their whole team here and signs rooms off.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-3" aria-labelledby="tt-3"><p class="tabx-kicker"><span>03</span>For everyone</p><h3>Profile</h3><p>Your own account: English or Spanish, your password, and signing out.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-4" aria-labelledby="tt-4"><p class="tabx-kicker"><span>04</span>Running the day</p><h3>Schedule</h3><p>The day's build, in three views: Schedule shows every chart and who has it, Reassign lets a manager move a room or a whole chart to someone else, and Front Desk shows the same day from the desk's side.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-5" aria-labelledby="tt-5"><p class="tabx-kicker"><span>05</span>Running the day</p><h3>Who's Working</h3><p>Today's people, team by team, with each person's shift and the day's RQS 1 and RQS 2. Managers always see it; an inspector sees it on the days they lead.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-6" aria-labelledby="tt-6"><p class="tabx-kicker"><span>06</span>Running the day</p><h3>Front Desk</h3><p>Every room live, with its attendant, inspector and times, and a search that filters as you type. The desk marks a late checkout or a departed guest, and it reaches the attendant's route at once.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-7" aria-labelledby="tt-7"><p class="tabx-kicker"><span>07</span>Running the day</p><h3>Property</h3><p>A 3D model of the three buildings, or a flat floor plan, with every room coloured by its status and each person shown at the room they marked last.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-8" aria-labelledby="tt-8"><p class="tabx-kicker"><span>08</span>Planning and people</p><h3>Roster Import</h3><p>The staff schedule, with Week view, Month view, Plan a week, Attendance, Apply to roster, What changed, and Upload &amp; sync. Managers set who is working and who is off, and each person sees only their own days on My Home, apart from their rooms. Plan a week builds a coming week from past patterns, set against what the bookings need, so managers can plan ahead here and the shared Excel schedule is no longer needed.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-9" aria-labelledby="tt-9"><p class="tabx-kicker"><span>09</span>Planning and people</p><h3>Forecast</h3><p>For each coming day, how many attendants and inspectors the bookings need against how many the schedule has on: whether the team is short or over, and when. It refreshes from the bookings report through the day.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-10" aria-labelledby="tt-10"><p class="tabx-kicker"><span>10</span>Planning and people</p><h3>Report</h3><p>Three views over a week, month, year or any range: Rooms (cleaned and inspected per person beside the days they were scheduled), Timing (start, done and inspected times, with late marking flagged), and Fair share (the order the build used and what each person got).</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-11" aria-labelledby="tt-11"><p class="tabx-kicker"><span>11</span>Planning and people</p><h3>Ask</h3><p>Managers ask a question about the inspection records in plain words and get an answer drawn from those records, with every number checked against them.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-12" aria-labelledby="tt-12"><p class="tabx-kicker"><span>12</span>Planning and people</p><h3>Stats</h3><p>The health of everything that runs the morning, part by part: OK, look at this, or broken, in words, with what to do. It refreshes itself every 15 seconds.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-13" aria-labelledby="tt-13"><p class="tabx-kicker"><span>13</span>Planning and people</p><h3>Admin</h3><p>Accounts and roles (All Users, Create User, Reset Password), sign-in activity, the office PC's service logins, and the Light Duty list the engine reads.</p></div>
+    </div>
   </div>
 </div></section>
 
 <section class="band" id="design" aria-labelledby="design-h"><div class="wrap">
   <h2 id="design-h">One small agent in the office feeds a cloud app that every phone reads</h2>
-  <p class="plain"><b>In plain words:</b> one small program on an office computer collects the hotel's reports each morning and builds the schedule. The app itself lives on Cloudflare's servers on the internet, so every phone opens it quickly, and nothing else has to be installed at the hotel.</p>
+  <p class="plain">One small program on an office computer collects the hotel's reports each morning and builds the schedule. The app itself lives on Cloudflare's servers on the internet, so every phone opens it quickly, and nothing else has to be installed at the hotel.</p>
   <p>The hotel's own systems stay where they are. An agent on an office PC reads them, builds the schedule and keeps the cloud copy current; Cloudflare serves the app to phones and computers.</p>
   <figure class="diagram">
     <div class="scroll">
@@ -341,7 +385,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band alt" id="data" aria-labelledby="data-h"><div class="wrap">
   <h2 id="data-h">The data model keeps people, shifts and rooms apart, and times every room-day</h2>
-  <p class="plain"><b>In plain words:</b> the app keeps people, their shifts and their rooms in separate lists that point to each other. That is what lets it say who cleaned and who inspected each room, and when.</p>
+  <p class="plain">The app keeps people, their shifts and their rooms in separate lists that point to each other. That is what lets it say who cleaned and who inspected each room, and when.</p>
   <details class="tech"><summary>For the technical reader</summary>
   <p>This is the app's own database map, read from its migrations: 38 tables in the new schema plus 6 staging tables that copy the old Supabase ones until the switch. It shows structure only, no data. Tap or hover a table to see what it points to and what points to it. The <code>room_state</code> and <code>assignments</code> tables carry the attendant, the inspector and the times, which is what makes the timing reports possible.</p>
   <figure class="diagram">
@@ -353,7 +397,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band" id="tools" aria-labelledby="tools-h"><div class="wrap">
   <h2 id="tools-h">The tool suite runs on free tiers and tools the hotel already licenses</h2>
-  <p class="plain"><b>In plain words:</b> everything runs on services with free plans, or on Microsoft 365, which the hotel already has. Nothing new has to be bought.</p>
+  <p class="plain">Everything runs on services with free plans, or on Microsoft 365, which the hotel already has. Nothing new has to be bought. BGV Cloud could replace HotSOS completely; it stays connected for now only because the team already works in it (see <a href="#standalone">Standalone</a>).</p>
   <details class="tech"><summary>For the technical reader</summary>
   <div class="scroll">
   <table class="stack">
@@ -363,7 +407,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       <tr><td>Database</td><td>Cloudflare D1 (SQLite)</td><td>Schedules, room status, people, shifts, accounts, inspections.</td></tr>
       <tr><td>Protection</td><td>Cloudflare Turnstile, rate limiting</td><td>Blocks bots and repeated password guesses at sign-in.</td></tr>
       <tr><td>Scheduling engine</td><td>Python, Google OR-Tools</td><td>Packs Full Clean charts under the hard rules, then an exact solver checks for fewer, tighter charts.</td></tr>
-      <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status today; the app pushes assignments back into HotSOS. Not needed once the standalone version is live.</td></tr>
+      <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status today, and the app pushes assignments back into HotSOS. BGV Cloud has the potential to replace HotSOS completely; I'm keeping HotSOS in the loop for now only because the team already works in it. <a href="#standalone">The standalone version</a> is that replacement.</td></tr>
       <tr><td>Microsoft 365</td><td>Power Automate, Teams, SharePoint, OneDrive, Excel Office Script, Outlook</td><td>Teams cards to each team, staff sheet sync, task sheet updates, alert emails.</td></tr>
       <tr><td>Quality</td><td>GitHub, GitHub Actions, Vitest, Biome, pytest</td><td>Every change runs the web, agent and tools test suites before it ships.</td></tr>
       <tr><td>Before the move</td><td>Streamlit, Streamlit Cloud, Supabase (Postgres)</td><td>The first version, still used as the reference the new one is checked against.</td></tr>
@@ -375,7 +419,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band alt" id="migration" aria-labelledby="mig-h"><div class="wrap">
   <h2 id="mig-h">The move to Cloudflare was built beside the working app, so the floor never lost a day</h2>
-  <p class="plain"><b>In plain words:</b> the first version proved the idea but was slow on phones, so I rebuilt it on a faster platform while the first version kept running the floor. Nobody had to stop work for the move.</p>
+  <p class="plain">The first version proved the idea but was slow on phones, so I rebuilt it on a faster platform while the first version kept running the floor. Nobody had to stop work for the move.</p>
   <div class="two">
     <div>
       <p>The first version was a Streamlit app on Supabase. It proved the idea, but Streamlit re-runs the whole page on the server for every tap, which is slow on a phone. Cloudflare gives a fast phone app, real sign-in protection and a free plan that fits the department's usage.</p>
@@ -488,19 +532,19 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
   <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
-  <p class="plain"><b>In plain words:</b> pages open quickly on a phone, even on a weak signal; everyone sees the same, up-to-date picture of the floor; and every change is tested automatically before it reaches the team.</p>
+  <p class="plain">Pages open quickly on a phone, even on a weak signal; everyone sees the same, up-to-date picture of the floor; and every change is tested automatically before it reaches the team.</p>
   <details class="tech"><summary>For the technical reader</summary>
   <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
-  <div class="roles">
-    <div class="role"><h3>One shared snapshot of the floor</h3><p>Instead of every page querying the database on its own timer, the server holds one snapshot of today and refreshes it at most every 10 seconds. Any write marks it stale, so the person who made a change sees it at once. Measured: 6 queries for the first read, then 0 for the next 50 page loads.</p></div>
-    <div class="role"><h3>Warm caches at start-up</h3><p>After a restart, the data every page needs (staff weeks, today's floor) is loaded in the background before anyone asks. First opens that took 5 to 8 seconds now take under a second.</p></div>
-    <div class="role"><h3>Small, split app bundles</h3><p>The phone app has a hard size budget (about 55 KB of a 60 KB limit, compressed), and the heavier manager screens are a separate download that phones never load. A build over budget fails.</p></div>
-    <div class="role"><h3>Load only what's opened</h3><p>Long histories, such as a person's full work record, load only when someone opens that section. Each page refreshes on its own sensible interval, and shows how fresh its data is.</p></div>
-    <div class="role"><h3>Indexed, batched database work</h3><p>Lookups by person use a database index across thousands of shift rows, and related writes go in one batch. A usage ledger keeps daily reads and writes inside the free plan.</p></div>
-    <div class="role"><h3>One writer per kind of data</h3><p>Schedules and room status each have exactly one writer, so screens can't disagree about who has a room. The front desk, the phones and the boards all read the same record.</p></div>
-    <div class="role"><h3>A typed contract between app and server</h3><p>The phone app and the server share one TypeScript definition of every request and reply, so a mismatch is caught when the code is built, not on the floor.</p></div>
-    <div class="role"><h3>Tests on every change</h3><p>Over 250 automated tests across the server, the app and the tools run in GitHub Actions with type checks and linting. The scheduling engine is also checked against real past days, which it must rebuild exactly.</p></div>
-    <div class="role"><h3>An exact solver with a safe fallback</h3><p>Full Clean charts are first packed by fast rules, then an optimisation solver (Google OR-Tools) looks for fewer, tighter charts. Its answer is audited, and the rule-based one is kept on any doubt.</p></div>
+  <div class="facts">
+    <div><h3>One shared snapshot of the floor</h3><p>Instead of every page querying the database on its own timer, the server holds one snapshot of today and refreshes it at most every 10 seconds. Any write marks it stale, so the person who made a change sees it at once. Measured: 6 queries for the first read, then 0 for the next 50 page loads.</p></div>
+    <div><h3>Warm caches at start-up</h3><p>After a restart, the data every page needs (staff weeks, today's floor) is loaded in the background before anyone asks. First opens that took 5 to 8 seconds now take under a second.</p></div>
+    <div><h3>Small, split app bundles</h3><p>The phone app has a hard size budget (about 55 KB of a 60 KB limit, compressed), and the heavier manager screens are a separate download that phones never load. A build over budget fails.</p></div>
+    <div><h3>Load only what's opened</h3><p>Long histories, such as a person's full work record, load only when someone opens that section. Each page refreshes on its own sensible interval, and shows how fresh its data is.</p></div>
+    <div><h3>Indexed, batched database work</h3><p>Lookups by person use a database index across thousands of shift rows, and related writes go in one batch. A usage ledger keeps daily reads and writes inside the free plan.</p></div>
+    <div><h3>One writer per kind of data</h3><p>Schedules and room status each have exactly one writer, so screens can't disagree about who has a room. The front desk, the phones and the boards all read the same record.</p></div>
+    <div><h3>A typed contract between app and server</h3><p>The phone app and the server share one TypeScript definition of every request and reply, so a mismatch is caught when the code is built, not on the floor.</p></div>
+    <div><h3>Tests on every change</h3><p>Over 250 automated tests across the server, the app and the tools run in GitHub Actions with type checks and linting. The scheduling engine is also checked against real past days, which it must rebuild exactly.</p></div>
+    <div><h3>An exact solver with a safe fallback</h3><p>Full Clean charts are first packed by fast rules, then an optimisation solver (Google OR-Tools) looks for fewer, tighter charts. Its answer is audited, and the rule-based one is kept on any doubt.</p></div>
   </div>
 </details>
 </div></section>
@@ -570,7 +614,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <script>
 (()=>{
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window;
-  const items = document.querySelectorAll('.band h2, .band > .wrap > p, .figs > div, .role, .diagram, .scroll > table, .steps li, .two > div, .ask');
+  const items = document.querySelectorAll('.band h2, .band > .wrap > p, .figs > div, .facts > div, .lanes > div, .tabx, .diagram, .scroll > table, .steps li, .two > div, .ask');
   if (motion) {
     document.documentElement.classList.add('anim');
     const groups = new Map();
@@ -602,6 +646,26 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
   upd();
   top.addEventListener('click', () => scrollTo({top: 0, behavior: motion ? 'smooth' : 'auto'}));
+})();
+</script>
+<script>
+(()=>{
+  const x = document.getElementById('tabx'); if (!x) return;
+  const tabs = [...x.querySelectorAll('[role=tab]')], panels = [...x.querySelectorAll('[role=tabpanel]')];
+  const sel = (i, focus) => { tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[j].classList.toggle('on', on); }); if (focus) tabs[i].focus(); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(i));
+    t.addEventListener('keydown', e => {
+      const k = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+      if (k) sel((i + k + tabs.length) % tabs.length, true);
+      else if (e.key === 'Home') sel(0, true);
+      else if (e.key === 'End') sel(tabs.length - 1, true);
+      else return;
+      e.preventDefault();
+    });
+  });
+  panels.forEach((p, i) => { if (i === panels.length - 1) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'tabx-next'; b.textContent = 'Next: ' + tabs[i + 1].textContent + ' \u2192'; b.addEventListener('click', () => sel(i + 1, true)); p.append(b); });
+  sel(0); x.classList.add('ready');
 })();
 </script>
 </body>
