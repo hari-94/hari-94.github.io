@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </div></header>
 
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#more">More features</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
+  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#more">More features</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
 </div></nav>
 
 <section class="band route" aria-labelledby="route-h"><div class="wrap">
@@ -154,9 +154,48 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div class="role"><h3>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
     <div class="role"><h3>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
   </div>
+  <div class="ask" style="margin-top:22px">
+    <h3 style="margin:0 0 6px">It installs as a real app on Android and iPhone</h3>
+    <p>BGV Cloud is an installable web app. On Android it installs straight from Chrome, and on iPhone from Safari with Add to Home Screen. From then on it opens full screen from its own icon, like any other app on the phone, gets push alerts when a schedule changes, and opens fast on a weak signal. It is not a website wrapped in an app-store shell: it is one app built for phones, and an update reaches every phone at once, with no store download.</p>
+  </div>
 </div></section>
 
-<section class="band" id="more" aria-labelledby="more-h"><div class="wrap">
+<section class="band" id="engine" aria-labelledby="engine-h"><div class="wrap">
+  <h2 id="engine-h">The assignment engine is the heart of the app: it assigns rooms the way managers expect</h2>
+  <p>Assigning rooms well is the hardest part of a housekeeping morning, and it is why the app exists. The engine was built to give the same answer an experienced manager would, and every rule below came from the housekeeping managers' own instructions. I have been building and refining it since June: the first scheduler in June, a rule-checking packer in September, the exact optimisation solver in October, and fair share and light duty in November, tested each time against real past days.</p>
+  <div class="two">
+    <div>
+      <h3>Rules it never breaks</h3>
+      <ul>
+        <li>A guest apartment (connected rooms behind one door) is never split between two attendants.</li>
+        <li>A Full Clean chart stays under its minute cap, holds at most one 140-minute room, and never puts a 140 beside more than one 120.</li>
+        <li>No chart holds rooms in both buildings 2 and 3, the two that don't connect.</li>
+        <li>A chart never mixes services: Full Clean, Daily Service and Dust n Vac stay apart.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How managers expect the day to look</h3>
+      <ul>
+        <li>Each building is filled on its own first; a chart crosses a bridge only when the headcount forces it.</li>
+        <li>A Daily Service round is filled to its cap before anyone comes off Full Clean for it.</li>
+        <li>Fair share: rooms go first to whoever has had the fewest rooms per working day over the year, and inspections the same way for inspectors.</li>
+        <li>Light duty: the person gets a free day if the day allows, otherwise the lightest day they can legally take, and is skipped for Daily Service.</li>
+        <li>Scheduled staff with no chart go on before anyone is borrowed from another duty.</li>
+        <li>Every Full Clean chart gets an inspector, handed out in walking order, and RQS 1 and RQS 2 keep their roles.</li>
+        <li>Each attendant's rooms are ordered by a simulation of the day from 10 AM: big rooms early, early check-ins first, late checkouts waited out, paced to finish by 3:30 PM.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Fast rules, then Google's optimisation solver, then a check</h3>
+  <ol class="steps">
+    <li><b>Fast rules.</b> A rule-based packer builds legal charts in moments, one building at a time down the floors, then improves them by shifting and swapping apartments.</li>
+    <li><b>Google OR-Tools.</b> An exact optimisation solver (CP-SAT) takes each building and finds the fewest charts, then the fewest short days, then the rooms closest together. Daily Service rounds are filled one person at a time the same way.</li>
+    <li><b>Helpers and an audit.</b> Helper functions supply what the solver needs: a walking model of the property (bridges, lifts, levels), apartment detection, inspector rounds and fair-share order. Every answer is audited, and if the solver's version loses a room, breaks a rule or needs an extra person, the rule-based version is kept.</li>
+  </ol>
+  <p class="note">From the app's own measurements: on a test day the old method split 8 to 11 guest apartments and the engine split none with the same or fewer charts; single-building Daily Service charts rose from 112 to 153 over the stored days; inspector rounds crossing buildings fell from 245 to 192; and 95% of charts are paced to finish at 3:30 PM.</p>
+</div></section>
+
+<section class="band alt" id="more" aria-labelledby="more-h"><div class="wrap">
   <h2 id="more-h">There is much more to the app than the daily schedule</h2>
   <p>Beyond assigning rooms, BGV Cloud gives managers tools that today live in separate spreadsheets or nowhere at all.</p>
   <div class="roles">
@@ -270,10 +309,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
         <li><b>Rebuilt page by page.</b> Each screen went live in the new app while the old one kept running the floor.</li>
         <li><b>Proved the schedule matches.</b> Past days were rebuilt from scratch by the new engine and compared with what the old app produced.</li>
         <li><b>Wrote the hand-over.</b> A runbook moves the office PC, Teams flows and logins to a new account in about an hour.</li>
+        <li><b>Next: run on its own.</b> A standalone version is already built that no longer needs HotSOS at all. <a href="#standalone">What that looks like</a>.</li>
       </ol>
     </div>
     <figure class="diagram">
-      <svg viewBox="0 0 460 380" role="img" aria-label="Before and after: before, each tap went from the phone to a Streamlit server that redrew the page and queried Supabase; after, the phone app calls a Worker that reads D1, with Turnstile at sign-in.">
+      <svg viewBox="0 0 460 540" role="img" aria-label="Before, after and next: before, each tap went from the phone to a Streamlit server that redrew the page and queried Supabase; after, the phone app calls a Worker that reads D1, with Turnstile at sign-in; next, the same app runs on its own with no HotSOS step.">
         <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
         <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
           <text x="10" y="22" font-weight="600" font-size="14">Before</text>
@@ -298,14 +338,54 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
         </g>
         <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a3)">
           <path d="M120 70 H168"/><path d="M300 70 H338"/><path d="M120 260 H168"/><path d="M300 260 H338"/>
+          <path d="M120 430 H168"/><path d="M300 430 H338"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+          <text x="10" y="382" font-weight="600" font-size="14" fill="var(--green)">Next: standalone</text>
+          <text x="65" y="425" text-anchor="middle" font-weight="600">Phone app</text><text x="65" y="445" text-anchor="middle" opacity=".75">installed</text>
+          <text x="235" y="425" text-anchor="middle" font-weight="600">BGV Cloud</text><text x="235" y="445" text-anchor="middle" opacity=".75">the only system</text>
+          <text x="395" y="420" text-anchor="middle" opacity=".7" text-decoration="line-through">HotSOS</text><text x="395" y="440" text-anchor="middle" opacity=".7">not needed</text>
+          <text x="10" y="500" opacity=".8">Rooms are marked only in the app.</text>
+          <text x="10" y="520" opacity=".8">No push to HotSOS, no status read back.</text>
+        </g>
+        <g fill="none" stroke-width="1.4">
+          <rect x="10" y="400" width="110" height="60" rx="8" stroke="currentColor"/>
+          <rect x="170" y="400" width="130" height="60" rx="8" stroke="var(--green)" stroke-width="2"/>
+          <rect x="340" y="400" width="110" height="60" rx="8" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
         </g>
       </svg>
-      <figcaption>The same engine and rules carried over; only the hosting and the screens changed.</figcaption>
+      <figcaption>The same engine and rules carried over; only the hosting and the screens changed. The last step removes HotSOS from the loop.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
+<section class="band" id="standalone" aria-labelledby="sa-h"><div class="wrap">
+  <h2 id="sa-h">Once approved, it runs on its own, with no HotSOS in the loop</h2>
+  <div class="two">
+    <div>
+      <p>The version on the floor today works around HotSOS, because the hotel uses it: the office PC pushes the schedule into HotSOS at 5:30 and reads room status back every 2 minutes. That back-and-forth is why parts of this page look more complicated than they need to be.</p>
+      <p>I have already built the standalone version. Rooms are marked only in the app, and it no longer reads from or depends on HotSOS. The plan is a test on the floor, a rehearsal, then a switch-over night. The old system is paused, not deleted, and retired only after two clean weeks.</p>
+    </div>
+    <div>
+      <p>I have also worked through what the department's real usage costs. It runs on Cloudflare's free plan, with built-in limits that keep it there, and it is sized for about 60 staff phones and 3 desk screens.</p>
+    </div>
+  </div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>What it uses</th><th>Free allowance</th><th>Expected use</th></tr></thead>
+    <tbody>
+      <tr><td>Requests from phones</td><td>100,000 a day</td><td>Phones check one small version number every 60 seconds and download only when something changed. At a 20-second refresh, 60 phones through a shift would use about 97,000 a day, which is why the interval is 60.</td></tr>
+      <tr><td>Database writes</td><td>100,000 a day</td><td>About 400 room-status changes a day, 0.4% of the allowance.</td></tr>
+      <tr><td>Photos</td><td>10 GB of storage</td><td>Photos are compressed to about 250 KB, up to 3 per send-back. Two days of photos come to about 40 MB, 0.4% of the allowance. Send-back photos are deleted after 48 hours and work-order photos 90 days after the fix.</td></tr>
+      <tr><td>Misuse limits</td><td>Built in</td><td>At most 20 sign-in attempts a minute per network, and 60 changes a minute per account.</td></tr>
+      <tr><td>If it ever outgrows the free plan</td><td>Paid plan</td><td>Cloudflare's paid Workers plan is $5 a month.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Photos are stored privately with no public link, and each viewing link expires in an hour.</p>
+</div></section>
+
+<section class="band alt" id="speed" aria-labelledby="speed-h"><div class="wrap">
   <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
   <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
   <div class="roles">
@@ -340,8 +420,9 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <section class="band alt" id="next" aria-labelledby="next-h"><div class="wrap">
   <h2 id="next-h">What I'm asking for</h2>
   <div class="ask">
-    <p>Approval to use BGV Cloud as the department's schedule and room-tracking tool, in place of the shared Excel schedule and hand assignment, with HotSOS kept as the hotel's system of record.</p>
+    <p>Approval to use BGV Cloud as the department's schedule and room-tracking tool, in place of the shared Excel schedule and hand assignment, and to move it to the <a href="#standalone">standalone version</a> when the hotel is ready.</p>
     <p>Next on the list once approved: inspection checklists that score each room, photo storage for engineering work orders, and a short walkthrough for each team.</p>
+    <p>I would also be grateful to be considered for a role. If there is a place for me, I would be glad to look after BGV Cloud across our properties: managing user accounts and access, keeping it improved and up to date, and adding what each team needs next.</p>
   </div>
 </div></section>
 
