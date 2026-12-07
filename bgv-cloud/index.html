@@ -247,7 +247,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <thead><tr><th>Layer</th><th>Tools</th><th>What they do here</th></tr></thead>
     <tbody>
       <tr><td>App and API</td><td>Cloudflare Workers, TypeScript</td><td>Serves the phone app and the API close to the user; sign-in, roles and every read and write.</td></tr>
-      <tr><td>Database</td><td>Cloudflare D1 (SQLite)</td><td>Schedules, room status, people, shifts, accounts, work orders.</td></tr>
+      <tr><td>Database</td><td>Cloudflare D1 (SQLite)</td><td>Schedules, room status, people, shifts, accounts, inspections.</td></tr>
       <tr><td>Protection</td><td>Cloudflare Turnstile, rate limiting</td><td>Blocks bots and repeated password guesses at sign-in.</td></tr>
       <tr><td>Scheduling engine</td><td>Python, Google OR-Tools</td><td>Packs Full Clean charts under the hard rules, then an exact solver checks for fewer, tighter charts.</td></tr>
       <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status; the app pushes assignments back into HotSOS.</td></tr>
@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>BGV Cloud was designed and built by Hari Ulaganathan for the Housekeeping department. Diagrams are drawn from the app's code at entity and component level; no staff or guest data appears on this page.</p>
+  <p>BGV Cloud was designed and built by Hari Ulaganathan for the Housekeeping department. Diagrams are drawn from the app's code, and the database map shows table structure only; no staff or guest data appears on this page.</p>
 </div></footer>
 
 </body>
