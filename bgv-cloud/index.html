@@ -97,6 +97,22 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   .anim .rv.in{opacity:1;transform:none}
 }
 @media print{.rv{opacity:1!important;transform:none!important}.totop,.progress{display:none}}
+.plain{background:var(--blueSoft);border-radius:10px;padding:12px 16px;max-width:72ch}
+.tech{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px}
+.tech>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:8px}
+.tech>summary::-webkit-details-marker{display:none}
+.tech>summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:15px;line-height:1;transition:transform .25s}
+.tech[open]>summary::before{content:"\2212"}
+.tech[open]{padding-bottom:16px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px 28px;margin:14px 0 0}
+.gloss div{border-bottom:1px solid var(--line);padding:8px 0}
+.gloss dt{font-weight:600}
+.gloss dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.about{max-width:72ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:99px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--blue) 25%,transparent)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -119,7 +135,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#glance">At a glance</a><a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#tour">App tour</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#support">Rollout &amp; support</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
+  <a href="#glance">At a glance</a><a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#tour">App tour</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#support">Rollout &amp; support</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#words">Glossary</a><a href="#next">The ask</a><a href="#about">About me</a>
 </div></nav>
 
 <section class="band alt" id="glance" aria-labelledby="glance-h"><div class="wrap">
@@ -198,7 +214,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band" id="engine" aria-labelledby="engine-h"><div class="wrap">
   <h2 id="engine-h">The assignment engine is the heart of the app: it assigns rooms the way managers expect</h2>
-  <p>Assigning rooms well is the hardest part of a housekeeping morning, and it is why the app exists. The engine was built to give the same answer an experienced manager would, and every rule below came from the housekeeping managers' own instructions. I have been building and refining it since June: the first scheduler in June, a rule-checking packer in September, the exact optimisation solver in October, and fair share and light duty in November, tested each time against real past days.</p>
+  <p>Assigning rooms well is the hardest part of a housekeeping morning, and it is why the app exists. The engine was built to give the same answer an experienced manager would, and every rule below came from the housekeeping managers' own instructions. I have been building and refining it in my evenings since the first scheduler in June: a rule-checking packer in September, the exact optimisation solver in October, and fair share and light duty in November, tested each time against real past days.</p>
   <div class="two">
     <div>
       <h3>Rules it never breaks</h3>
@@ -260,6 +276,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band" id="design" aria-labelledby="design-h"><div class="wrap">
   <h2 id="design-h">One small agent in the office feeds a cloud app that every phone reads</h2>
+  <p class="plain"><b>In plain words:</b> one small program on an office computer collects the hotel's reports each morning and builds the schedule. The app itself lives on Cloudflare's servers on the internet, so every phone opens it quickly, and nothing else has to be installed at the hotel.</p>
   <p>The hotel's own systems stay where they are. An agent on an office PC reads them, builds the schedule and keeps the cloud copy current; Cloudflare serves the app to phones and computers.</p>
   <figure class="diagram">
     <div class="scroll">
@@ -324,15 +341,20 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band alt" id="data" aria-labelledby="data-h"><div class="wrap">
   <h2 id="data-h">The data model keeps people, shifts and rooms apart, and times every room-day</h2>
+  <p class="plain"><b>In plain words:</b> the app keeps people, their shifts and their rooms in separate lists that point to each other. That is what lets it say who cleaned and who inspected each room, and when.</p>
+  <details class="tech"><summary>For the technical reader</summary>
   <p>This is the app's own database map, read from its migrations: 38 tables in the new schema plus 6 staging tables that copy the old Supabase ones until the switch. It shows structure only, no data. Tap or hover a table to see what it points to and what points to it. The <code>room_state</code> and <code>assignments</code> tables carry the attendant, the inspector and the times, which is what makes the timing reports possible.</p>
   <figure class="diagram">
     <iframe src="er.html" title="BGV Cloud database map: every table, column and foreign key" loading="lazy" style="display:block;width:100%;height:min(82vh,860px);border:1px solid var(--line);border-radius:8px;background:var(--bg)"></iframe>
     <figcaption><a href="er.html" target="_blank" rel="noopener">Open the database map full screen</a>. No guest names are stored anywhere in it.</figcaption>
   </figure>
+</details>
 </div></section>
 
 <section class="band" id="tools" aria-labelledby="tools-h"><div class="wrap">
   <h2 id="tools-h">The tool suite runs on free tiers and tools the hotel already licenses</h2>
+  <p class="plain"><b>In plain words:</b> everything runs on services with free plans, or on Microsoft 365, which the hotel already has. Nothing new has to be bought.</p>
+  <details class="tech"><summary>For the technical reader</summary>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th>Layer</th><th>Tools</th><th>What they do here</th></tr></thead>
@@ -348,10 +370,12 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     </tbody>
   </table>
   </div>
+</details>
 </div></section>
 
 <section class="band alt" id="migration" aria-labelledby="mig-h"><div class="wrap">
   <h2 id="mig-h">The move to Cloudflare was built beside the working app, so the floor never lost a day</h2>
+  <p class="plain"><b>In plain words:</b> the first version proved the idea but was slow on phones, so I rebuilt it on a faster platform while the first version kept running the floor. Nobody had to stop work for the move.</p>
   <div class="two">
     <div>
       <p>The first version was a Streamlit app on Supabase. It proved the idea, but Streamlit re-runs the whole page on the server for every tap, which is slow on a phone. Cloudflare gives a fast phone app, real sign-in protection and a free plan that fits the department's usage.</p>
@@ -464,6 +488,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
   <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
+  <p class="plain"><b>In plain words:</b> pages open quickly on a phone, even on a weak signal; everyone sees the same, up-to-date picture of the floor; and every change is tested automatically before it reaches the team.</p>
+  <details class="tech"><summary>For the technical reader</summary>
   <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
   <div class="roles">
     <div class="role"><h3>One shared snapshot of the floor</h3><p>Instead of every page querying the database on its own timer, the server holds one snapshot of today and refreshes it at most every 10 seconds. Any write marks it stale, so the person who made a change sees it at once. Measured: 6 queries for the first read, then 0 for the next 50 page loads.</p></div>
@@ -476,6 +502,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div class="role"><h3>Tests on every change</h3><p>Over 250 automated tests across the server, the app and the tools run in GitHub Actions with type checks and linting. The scheduling engine is also checked against real past days, which it must rebuild exactly.</p></div>
     <div class="role"><h3>An exact solver with a safe fallback</h3><p>Full Clean charts are first packed by fast rules, then an optimisation solver (Google OR-Tools) looks for fewer, tighter charts. Its answer is audited, and the rule-based one is kept on any doubt.</p></div>
   </div>
+</details>
 </div></section>
 
 <section class="band alt" id="security" aria-labelledby="sec-h"><div class="wrap">
@@ -493,13 +520,43 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
-<section class="band" id="next" aria-labelledby="next-h"><div class="wrap">
+<section class="band" id="words" aria-labelledby="words-h"><div class="wrap">
+  <h2 id="words-h">Words used on this page</h2>
+  <dl class="gloss">
+    <div><dt>Chart</dt><dd>One person's set of rooms for the day.</dd></div>
+    <div><dt>RQS</dt><dd>A room inspector. RQS 1 and RQS 2 are the day's lead inspectors.</dd></div>
+    <div><dt>Full Clean, Daily Service, Dust n Vac</dt><dd>The three kinds of room service, each with its own standard minutes.</dd></div>
+    <div><dt>HotSOS</dt><dd>The hotel's current room-status system.</dd></div>
+    <div><dt>Office PC agent</dt><dd>A small program on one office computer that reads the hotel's reports and builds the schedule.</dd></div>
+    <div><dt>Cloudflare</dt><dd>The company whose servers host the app on the internet.</dd></div>
+    <div><dt>Worker</dt><dd>The part of the app on Cloudflare that answers each phone's requests and checks who is allowed to see what.</dd></div>
+    <div><dt>D1</dt><dd>Cloudflare's database, where schedules, rooms and people are kept.</dd></div>
+    <div><dt>R2</dt><dd>Cloudflare's file storage, used for photos.</dd></div>
+    <div><dt>Database map</dt><dd>A drawing of the app's lists and how they link. It shows structure only, never real data.</dd></div>
+    <div><dt>Solver (Google OR-Tools)</dt><dd>Free software from Google that tries every way of grouping rooms and picks the best one under the rules.</dd></div>
+    <div><dt>Installable web app</dt><dd>An app that installs from the phone's browser, with its own icon and alerts, without an app store.</dd></div>
+    <div><dt>Cache, snapshot</dt><dd>A copy of today's data kept ready so pages don't have to wait for the database.</dd></div>
+    <div><dt>Rate limit</dt><dd>A cap on how often something can be tried, such as sign-in attempts, to stop abuse.</dd></div>
+    <div><dt>Turnstile</dt><dd>Cloudflare's check at sign-in that stops automated bots without a puzzle for people.</dd></div>
+    <div><dt>Teams card</dt><dd>A short message posted to a team's Microsoft Teams chat each morning.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band alt" id="next" aria-labelledby="next-h"><div class="wrap">
   <h2 id="next-h">What I'm asking for</h2>
   <div class="ask">
     <p>Approval to use BGV Cloud as the department's schedule and room-tracking tool, in place of the shared Excel schedule and hand assignment, and to move it to the <a href="#standalone">standalone version</a> when the hotel is ready.</p>
     <p>Next on the list once approved: inspection checklists that score each room, photo storage for engineering work orders, and a short walkthrough for each team.</p>
     <p>I would be glad to show it to you running, live, at a time that suits you.</p>
     <p>I would also be grateful to be considered for a role. If there is a place for me, I would be glad to look after BGV Cloud across our properties: managing user accounts and access, keeping it improved and up to date, and adding what each team needs next.</p>
+  </div>
+</div></section>
+
+<section class="band" id="about" aria-labelledby="about-h"><div class="wrap">
+  <h2 id="about-h">Know more about me</h2>
+  <div class="about">
+    <p>I'm Hari Ulaganathan. I've been an RQS, a room inspector, in the Housekeeping department, and I built BGV Cloud in my evenings after work so the department would have a tool made for how it actually runs. I hold a master's degree in Computer Information Systems from Colorado State University.</p>
+    <p class="links"><a class="btn" href="https://github.com/hari-94" target="_blank" rel="noopener">My GitHub</a><a class="btn ghost" href="https://hari-94.github.io/" target="_blank" rel="noopener">My portfolio</a></p>
   </div>
 </div></section>
 
