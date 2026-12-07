@@ -185,6 +185,16 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   .tabx.ready .tabx-panel p:not(.tabx-kicker){max-width:66ch}
   .grow{max-width:900px}
 }
+/* Screenshots of the demo app */
+.shot{margin:26px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:0 1px 2px rgb(0 0 0 / .06),0 8px 24px -12px rgb(0 0 0 / .25)}
+.shot figcaption{color:var(--soft);font-size:14px;line-height:1.5;margin-top:10px;max-width:70ch}
+.shot-pair{display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:end}
+.shot-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:620px}
+.shot-phone{max-width:300px}
+.shot-wide{max-width:1100px}
+.tabx-panel .shot{margin-top:18px}
+@media(max-width:600px){.shot-pair{grid-template-columns:minmax(0,1fr)}.shot-pair img+img,.shot-pair .ph{max-width:240px;margin-inline:auto}}
 /* Links: one teal accent, calm underline */
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -207,6 +217,13 @@ a:hover{text-decoration-thickness:2px}
     <div><b>~245</b><span>rooms across 3 buildings</span></div>
     <div><b>EN / ES</b><span>bilingual for the floor team</span></div>
   </div>
+  <figure class="shot">
+    <div class="shot-pair">
+      <img src="screenshots/signin-desktop.webp" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async" alt="BGV Cloud sign-in page on a computer: a mountain scene beside the username and password form, with a Spanish switch.">
+      <div class="ph"><img src="screenshots/signin-phone.webp" width="780" height="1688" loading="eager" fetchpriority="high" decoding="async" alt="The same sign-in page on a phone."></div>
+    </div>
+    <figcaption>The sign-in page on a computer and on a phone. Screens on this page are from a demo copy of the app with made-up staff and guests; guest names are blurred.</figcaption>
+  </figure>
 </div></header>
 
 
@@ -326,6 +343,10 @@ a:hover{text-decoration-thickness:2px}
     <li><b>Helpers and an audit.</b> Helper functions supply what the solver needs: a walking model of the property (bridges, lifts, levels), apartment detection, inspector rounds and fair-share order. Every answer is audited, and if the solver's version loses a room, breaks a rule or needs an extra person, the rule-based version is kept.</li>
   </ol>
   <p class="note">From the app's own measurements: on a test day the old method split 8 to 11 guest apartments and the engine split none with the same or fewer charts; single-building Daily Service charts rose from 112 to 153 over the stored days; inspector rounds crossing buildings fell from 245 to 192; and 95% of charts are paced to finish at 3:30 PM.</p>
+  <figure class="shot shot-wide">
+    <img src="screenshots/schedule-desktop.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The manager's Schedule on a computer: totals for rooms, housekeepers, inspectors and hours, then each inspector's team with every housekeeper's rooms and late checkouts.">
+    <figcaption>What the engine's build looks like to a manager: each inspector's team, every housekeeper's rooms with their minutes, and the late checkouts. Sample data.</figcaption>
+  </figure>
 </div></section>
 
 <section class="band alt" id="tour" aria-labelledby="tour-h"><div class="wrap">
@@ -351,12 +372,12 @@ a:hover{text-decoration-thickness:2px}
       <button type="button" role="tab" id="tt-13" aria-controls="tp-13">Admin</button>
     </div>
     <div class="tabx-panels">
-      <div class="tabx-panel" role="tabpanel" id="tp-1" aria-labelledby="tt-1"><p class="tabx-kicker"><span>01</span>For everyone</p><h3>My Home</h3><p>Opens on today: your shift and area, how many rooms you have with a button to them, and the day's lead inspectors. A notice appears when one of your coming days changed. Below it are your next day off, a calendar of every posted day, and your work days this week, next week and this month. You see only your own schedule, never anyone else's.</p></div>
-      <div class="tabx-panel" role="tabpanel" id="tp-2" aria-labelledby="tt-2"><p class="tabx-kicker"><span>02</span>For everyone</p><h3>My Rooms</h3><p>Today's rooms in the order to clean them, each with a done-by time. Tap a room to start it, tap again when it's done, or ask for help. An inspector sees their whole team here and signs rooms off.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-1" aria-labelledby="tt-1"><p class="tabx-kicker"><span>01</span>For everyone</p><h3>My Home</h3><p>Opens on today: your shift and area, how many rooms you have with a button to them, and the day's lead inspectors. A notice appears when one of your coming days changed. Below it are your next day off, a calendar of every posted day, and your work days this week, next week and this month. You see only your own schedule, never anyone else's.</p><figure class="shot shot-phone"><img src="screenshots/myhome-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="My Home on a phone: an alerts prompt, a how-did-today-go check, today with rooms done and the next room, an Open My Rooms button and the day's inspectors."><figcaption>My Home on a phone. Sample data.</figcaption></figure></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-2" aria-labelledby="tt-2"><p class="tabx-kicker"><span>02</span>For everyone</p><h3>My Rooms</h3><p>Today's rooms in the order to clean them, each with a done-by time. Tap a room to start it, tap again when it's done, or ask for help. An inspector sees their whole team here and signs rooms off.</p><figure class="shot"><div class="shot-phones"><img src="screenshots/myrooms-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="My Rooms on a phone: progress, a timeline of the day's rooms, counts of late checkouts and arrivals, and the next room with a note from the inspector."><img src="screenshots/inspection-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A room sheet on a phone: status steps from awaiting to inspected with times, a cleaning score button, a note box and a reported repair."></div><figcaption>My Rooms, and the sheet an inspector opens for one room: its status steps with times, a preview of the cleaning score, and any repair already reported. Sample data, guest names blurred.</figcaption></figure></div>
       <div class="tabx-panel" role="tabpanel" id="tp-3" aria-labelledby="tt-3"><p class="tabx-kicker"><span>03</span>For everyone</p><h3>Profile</h3><p>Your own account: English or Spanish, your password, and signing out.</p></div>
       <div class="tabx-panel" role="tabpanel" id="tp-4" aria-labelledby="tt-4"><p class="tabx-kicker"><span>04</span>Running the day</p><h3>Schedule</h3><p>The day's build, in three views: Schedule shows every chart and who has it, Reassign lets a manager move a room or a whole chart to someone else, and Front Desk shows the same day from the desk's side.</p></div>
       <div class="tabx-panel" role="tabpanel" id="tp-5" aria-labelledby="tt-5"><p class="tabx-kicker"><span>05</span>Running the day</p><h3>Who's Working</h3><p>Today's people, team by team, with each person's shift and the day's RQS 1 and RQS 2. Managers always see it; an inspector sees it on the days they lead.</p></div>
-      <div class="tabx-panel" role="tabpanel" id="tp-6" aria-labelledby="tt-6"><p class="tabx-kicker"><span>06</span>Running the day</p><h3>Front Desk</h3><p>Every room live, with its attendant, inspector and times, and a search that filters as you type. The desk marks a late checkout or a departed guest, and it reaches the attendant's route at once.</p></div>
+      <div class="tabx-panel" role="tabpanel" id="tp-6" aria-labelledby="tt-6"><p class="tabx-kicker"><span>06</span>Running the day</p><h3>Front Desk</h3><p>Every room live, with its attendant, inspector and times, and a search that filters as you type. The desk marks a late checkout or a departed guest, and it reaches the attendant's route at once.</p><figure class="shot"><img src="screenshots/dashboard-desktop.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The live room board on a computer: counts of rooms ready, arrivals and rooms to inspect, status filters, a search box, and a list of rooms with status, service, housekeeper, inspector and times."><figcaption>The live room board on a computer, with status filters and search. Sample data, guest names blurred.</figcaption></figure></div>
       <div class="tabx-panel" role="tabpanel" id="tp-7" aria-labelledby="tt-7"><p class="tabx-kicker"><span>07</span>Running the day</p><h3>Property</h3><p>A 3D model of the three buildings, or a flat floor plan, with every room coloured by its status and each person shown at the room they marked last.</p></div>
       <div class="tabx-panel" role="tabpanel" id="tp-8" aria-labelledby="tt-8"><p class="tabx-kicker"><span>08</span>Planning and people</p><h3>Roster Import</h3><p>The staff schedule, with Week view, Month view, Plan a week, Attendance, Apply to roster, What changed, and Upload &amp; sync. Managers set who is working and who is off, and each person sees only their own days on My Home, apart from their rooms. Plan a week builds a coming week from past patterns, set against what the bookings need, so managers can plan ahead here and the shared Excel schedule is no longer needed.</p></div>
       <div class="tabx-panel" role="tabpanel" id="tp-9" aria-labelledby="tt-9"><p class="tabx-kicker"><span>09</span>Planning and people</p><h3>Forecast</h3><p>For each coming day, how many attendants and inspectors the bookings need against how many the schedule has on: whether the team is short or over, and when. It refreshes from the bookings report through the day.</p></div>
@@ -668,6 +689,10 @@ a:hover{text-decoration-thickness:2px}
     <p>I would also be grateful to be considered for a role. If there is a place for me, I would be glad to look after BGV Cloud across our properties: managing user accounts and access, keeping it improved and up to date, and adding what each team needs next.</p>
     <p>Beyond housekeeping, I would love to help other departments in the same way: spend time with each team, such as sales or HR, learn how their work really runs, and find where a small app or some automation could save them time and save the company money, as BGV Cloud does for housekeeping. With an MBA in Systems and Marketing and degrees in computer science, I hope I can understand both how a department works and how to build for it.</p>
   </div>
+  <figure class="shot shot-wide">
+    <img src="screenshots/workorders-desktop.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The engineering work-orders board on a computer: open, in-hand and fixed columns, each order with its room, priority, problem, who reported it and how long it has waited.">
+    <figcaption>A preview of the engineering work-orders board: what is open, who has it in hand, and what was fixed this week, with how long each waited. Sample data.</figcaption>
+  </figure>
 </div></section>
 
 <section class="band" id="about" aria-labelledby="about-h"><div class="wrap">
