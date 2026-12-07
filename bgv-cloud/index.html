@@ -12,10 +12,10 @@
 /* VOICE work: a proposal shown to a manager, conclusion first, every claim checkable
    IDEA the housekeeping room board: each room moves pending, cleaning, done, inspected
    PICTURE the morning route, from the 5 AM report to a room signed off, drawn as stations
-   COLOUR white, ink, ultramarine for the app's own path; room-status hues only where they mean status
+   COLOUR cool slate neutrals, harbour navy as the brand, one teal accent for links and key figures; room-status hues only where they mean status
    TYPE Spectral for headings, Inter for text
    LAYOUT title and ask across the top, route full width beneath; sections stack on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5a5752,#a9a8b8);--line:light-dark(#dcdad6,#2a2c40);--panel:light-dark(#f4f5fb,#151729);--blue:light-dark(#1d2bd8,#8d97ff);--blueSoft:light-dark(#e4e7ff,#1d2150);--amber:light-dark(#b86e00,#f2b24a);--green:light-dark(#1d7a46,#5fd08f);--grey:light-dark(#8a877f,#8d8ca0)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16202e,#e6ebf2);--soft:light-dark(#526071,#a2adbd);--line:light-dark(#dde3eb,#283345);--panel:light-dark(#f4f6f9,#161d2b);--blue:light-dark(#1b365d,#a9c2ea);--onBlue:light-dark(#ffffff,#0f1420);--blueSoft:light-dark(#e6edf7,#1c2a44);--accent:light-dark(#0b6e70,#5cc8c0);--routeBg:light-dark(#1b365d,#172a4a);--amber:light-dark(#9a5b00,#f0b45a);--green:light-dark(#1c6e42,#6fd39a);--grey:light-dark(#5f6b7a,#9aa5b4)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,9 +39,9 @@ p{margin:0 0 12px;max-width:68ch}
 .figs div{padding:14px 16px 14px 0}
 .figs b{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;white-space:nowrap}
 .figs span{color:var(--soft);font-size:14px}
-.route{background:var(--blue);color:#fff}
+.route{background:var(--routeBg);color:#fff}
 .route h2{color:#fff;font-size:22px;margin-bottom:4px}
-.route p{color:#dfe2ff;font-size:15px}
+.route p{color:#d3deee;font-size:15px}
 .scroll{overflow-x:auto}
 .route svg{display:block;width:100%;min-width:760px;height:auto;margin-top:18px}
 .route svg text{font-family:Inter,sans-serif}
@@ -63,7 +63,7 @@ td:first-child{font-weight:600}
 .alt{background:var(--panel)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
 .steps li{counter-increment:s;position:relative;padding-left:44px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--onBlue);font-weight:600;font-size:14px;display:grid;place-items:center}
 .ask{border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin-top:8px}
 .note{font-size:14px;color:var(--soft)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
@@ -74,14 +74,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 /* Polish: hero, active nav, reveal on scroll, back to top */
 .hero{background:radial-gradient(1200px 420px at 85% -10%,var(--blueSoft),transparent 70%),var(--bg)}
 .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:14px}
-.eyebrow span{background:var(--blue);color:#fff;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
+.eyebrow span{background:var(--blue);color:var(--onBlue);font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
 .hero h1{max-width:22ch}
-.figs b{color:var(--blue)}
+.figs b{color:var(--accent)}
 .nav a{position:relative;transition:background .2s,color .2s}
 .nav a.on{color:var(--blue);font-weight:600}
 .nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--blue)}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:20}
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;z-index:20}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:var(--onBlue);font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;z-index:20}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:focus-visible{outline:3px solid var(--blueSoft);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
@@ -103,7 +103,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .gloss dd{margin:2px 0 0;color:var(--soft);font-size:15px}
 .about{max-width:72ch}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:99px;transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;background:var(--blue);color:var(--onBlue);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:99px;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--blue) 25%,transparent)}
 .btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
 /* Open layouts: rules and whitespace instead of cards */
@@ -145,12 +145,50 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tabx-panel.on{animation:none!important}}
 .grow{margin-top:14px;max-width:760px}
+.nextidea{margin-top:34px}
 .grow-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .grow-lab{font-size:15px;color:var(--soft)}
 .grow-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .grow-bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
-.grow-row b{font-family:Spectral,Georgia,serif;font-size:20px;color:var(--blue);white-space:nowrap}
+.grow-row b{font-family:Spectral,Georgia,serif;font-size:20px;color:var(--accent);white-space:nowrap}
 @media(max-width:600px){.grow-row{grid-template-columns:minmax(0,1fr) auto}.grow-lab{grid-column:1/-1}}
+
+/* Desktop: wider page and a side menu; mid widths: menu wraps, no sideways scrolling */
+.nav .scroll{position:relative}
+.nav-g,.nav-home{display:none}
+@media(min-width:900px) and (max-width:1179px){
+  html{scroll-padding-top:110px}
+  .nav .scroll{flex-wrap:wrap;justify-content:center;overflow:visible;white-space:normal;gap:2px 4px;padding-block:6px}
+  .nav a{padding:7px 10px}
+  .tabx.ready .tabx-list{top:116px}
+}
+@media(min-width:1180px){
+  html{scroll-padding-top:28px}
+  body{padding-left:248px;font-size:17px}
+  .nav{position:fixed;top:0;left:0;bottom:0;width:248px;border-bottom:0;border-right:1px solid var(--line);background:var(--bg);backdrop-filter:none;z-index:15}
+  .nav .scroll{height:100%;flex-direction:column;overflow-y:auto;overflow-x:hidden;white-space:normal;gap:0;padding:26px 18px 26px 22px;max-width:none}
+  .nav-home{display:block;font:600 19px/1.2 Spectral,Georgia,serif;color:var(--ink)!important;padding:0 0 14px!important;border:0!important;margin-bottom:6px}
+  .nav-home::after{display:none}
+  .nav-g{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:16px 0 4px}
+  .nav a{font-size:14.5px;padding:5px 0 5px 14px;border-radius:0;border-left:2px solid var(--line);color:var(--soft)}
+  .nav a:hover,.nav a:focus-visible{background:none;color:var(--ink)}
+  .nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .nav a.on{color:var(--ink);border-left-color:var(--blue)}
+  .nav a.on::after{display:none}
+  .band{padding-left:clamp(36px,4.5vw,80px);padding-right:clamp(36px,4.5vw,80px)}
+  .wrap{max-width:1320px}
+  p{max-width:80ch}
+  .lede{max-width:70ch;font-size:19px}
+  .plain{max-width:72ch}
+  .hero h1{max-width:24ch}
+  .tabx.ready .tabx-list{top:28px}
+  .tabx.ready .tabx-panel p:not(.tabx-kicker){max-width:66ch}
+  .grow{max-width:900px}
+}
+/* Links: one teal accent, calm underline */
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.route a{color:#fff}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -173,7 +211,12 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#glance">At a glance</a><a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#tour">App tour</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#support">Rollout &amp; support</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#words">Glossary</a><a href="#next">The ask</a><a href="#about">About me</a>
+  <a class="nav-home" href="#">BGV Cloud overview</a>
+  <span class="nav-g" aria-hidden="true">The case</span><a href="#glance">At a glance</a><a href="#case">Why change</a><a href="#workflow">Workflow</a>
+  <span class="nav-g" aria-hidden="true">The app</span><a href="#engine">Assignment engine</a><a href="#tour">App tour</a>
+  <span class="nav-g" aria-hidden="true">How it's built</span><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a>
+  <span class="nav-g" aria-hidden="true">The plan</span><a href="#standalone">Standalone</a><a href="#support">Rollout &amp; support</a><a href="#speed">Performance</a><a href="#security">Security</a>
+  <span class="nav-g" aria-hidden="true">More</span><a href="#words">Glossary</a><a href="#next">The ask</a><a href="#about">About me</a>
 </div></nav>
 
 <section class="band alt" id="glance" aria-labelledby="glance-h"><div class="wrap">
@@ -190,22 +233,22 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band route" aria-labelledby="route-h"><div class="wrap">
   <h2 id="route-h">A housekeeping morning, end to end, with nobody assigning rooms by hand</h2>
-  <p>The blue line is the app's own path. Each station is automatic unless it names a person.</p>
+  <p>The line across is the app's own path. Each station is automatic unless it names a person.</p>
   <div class="scroll">
   <svg viewBox="0 0 1100 250" role="img" aria-label="The morning route: the 5 AM report arrives, the schedule is built, pushed to HotSOS, Teams alerts go to each team, staff work rooms on their phones, inspectors sign rooms off, and every step is timed.">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
     <path id="rail" d="M60 110 H1040" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
-    <circle class="token" r="9" fill="#ffe14d" style="offset-path:path('M60 110 H1040')"/>
+    <circle class="token" r="9" fill="#5cc8c0" style="offset-path:path('M60 110 H1040')"/>
     <g fill="#fff" font-size="13">
-      <g><circle cx="60" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="60" y="152" text-anchor="middle">Daily report</text><text x="60" y="170" text-anchor="middle" opacity=".8">arrives by email</text></g>
-      <g><circle cx="225" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="225" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="225" y="152" text-anchor="middle">Schedule built</text><text x="225" y="170" text-anchor="middle" opacity=".8">rules, fair share</text><text x="225" y="188" text-anchor="middle" opacity=".8">inspector per chart</text></g>
-      <g><circle cx="390" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="390" y="66" text-anchor="middle" font-weight="600" font-size="15">5:30</text><text x="390" y="152" text-anchor="middle">Pushed to HotSOS</text><text x="390" y="170" text-anchor="middle" opacity=".8">no typing it in</text></g>
-      <g><circle cx="555" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="555" y="66" text-anchor="middle" font-weight="600" font-size="15">7:30</text><text x="555" y="152" text-anchor="middle">Teams alerts</text><text x="555" y="170" text-anchor="middle" opacity=".8">one card per team chat</text></g>
-      <g><circle cx="720" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="720" y="66" text-anchor="middle" font-weight="600" font-size="15">10:00</text><text x="720" y="152" text-anchor="middle">Attendant works rooms</text><text x="720" y="170" text-anchor="middle" opacity=".8">own rooms only, in order</text></g>
-      <g><circle cx="885" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="885" y="66" text-anchor="middle" font-weight="600" font-size="15">all day</text><text x="885" y="152" text-anchor="middle">Inspector signs off</text><text x="885" y="170" text-anchor="middle" opacity=".8">assigned per chart</text></g>
-      <g><circle cx="1040" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="1040" y="66" text-anchor="middle" font-weight="600" font-size="15">report</text><text x="1040" y="152" text-anchor="middle">Every step timed</text><text x="1040" y="170" text-anchor="middle" opacity=".8">clean and inspection</text></g>
+      <g><circle cx="60" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="60" y="152" text-anchor="middle">Daily report</text><text x="60" y="170" text-anchor="middle" opacity=".8">arrives by email</text></g>
+      <g><circle cx="225" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="225" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="225" y="152" text-anchor="middle">Schedule built</text><text x="225" y="170" text-anchor="middle" opacity=".8">rules, fair share</text><text x="225" y="188" text-anchor="middle" opacity=".8">inspector per chart</text></g>
+      <g><circle cx="390" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="390" y="66" text-anchor="middle" font-weight="600" font-size="15">5:30</text><text x="390" y="152" text-anchor="middle">Pushed to HotSOS</text><text x="390" y="170" text-anchor="middle" opacity=".8">no typing it in</text></g>
+      <g><circle cx="555" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="555" y="66" text-anchor="middle" font-weight="600" font-size="15">7:30</text><text x="555" y="152" text-anchor="middle">Teams alerts</text><text x="555" y="170" text-anchor="middle" opacity=".8">one card per team chat</text></g>
+      <g><circle cx="720" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="720" y="66" text-anchor="middle" font-weight="600" font-size="15">10:00</text><text x="720" y="152" text-anchor="middle">Attendant works rooms</text><text x="720" y="170" text-anchor="middle" opacity=".8">own rooms only, in order</text></g>
+      <g><circle cx="885" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="885" y="66" text-anchor="middle" font-weight="600" font-size="15">all day</text><text x="885" y="152" text-anchor="middle">Inspector signs off</text><text x="885" y="170" text-anchor="middle" opacity=".8">assigned per chart</text></g>
+      <g><circle cx="1040" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="1040" y="66" text-anchor="middle" font-weight="600" font-size="15">report</text><text x="1040" y="152" text-anchor="middle">Every step timed</text><text x="1040" y="170" text-anchor="middle" opacity=".8">clean and inspection</text></g>
     </g>
-    <text x="555" y="232" fill="#dfe2ff" font-size="13" text-anchor="middle">Room status is read back from HotSOS every 2 minutes, so the phones, the boards and the front desk all see the same thing.</text>
+    <text x="555" y="232" fill="#d3deee" font-size="13" text-anchor="middle">Room status is read back from HotSOS every 2 minutes, so the phones, the boards and the front desk all see the same thing.</text>
   </svg>
   </div>
 </div></section>
@@ -527,6 +570,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div class="grow-row"><span class="grow-lab">If growth doubled, about 5.6 MB a month</span><span class="grow-bar"><i style="width:50%"></i></span><b>about 7 years</b></div>
     <figcaption>The math: 12.7 MB in the 139 days from 3 June to 20 October is about 2.8 MB a month. The 487 MB left, divided by 2.8, is about 175 months. The measurement is from the first version's database, the only usage history so far, and it covers 4&#189; months, not six. The first version also moves data older than a year to an archive, which would keep the database far smaller than this. For one department; another property would get its own database, with its own 500 MB.</figcaption>
   </figure>
+  <h3 class="nextidea">An idea for later: linking BGV Cloud to TSW</h3>
+  <p>The resort already uses TSW, the live app that tracks the timeshare and which guest is staying where. A natural next step would be a small connection between the two apps (an API, a doorway that lets one app ask another for information). Housekeeping would see who is arriving in which room, and the front desk and every other department would see each room's status as it changes, so everyone works from the same picture.</p>
+  <p>This is an idea, not something built yet. It would only happen with the TSW team's agreement and the access they choose to give.</p>
+
 </div></section>
 
 <section class="band alt" id="support" aria-labelledby="sup-h"><div class="wrap">
@@ -595,6 +642,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div><dt>RQS</dt><dd>A room inspector. RQS 1 and RQS 2 are the day's lead inspectors.</dd></div>
     <div><dt>Full Clean, Daily Service, Dust n Vac</dt><dd>The three kinds of room service, each with its own standard minutes.</dd></div>
     <div><dt>HotSOS</dt><dd>The hotel's current room-status system.</dd></div>
+    <div><dt>TSW</dt><dd>The resort's live app for the timeshare and which guest is staying where.</dd></div>
+    <div><dt>API</dt><dd>A doorway that lets one app ask another for information or send it updates.</dd></div>
     <div><dt>Office PC agent</dt><dd>A small program on one office computer that reads the hotel's reports and builds the schedule.</dd></div>
     <div><dt>Cloudflare</dt><dd>The company whose servers host the app on the internet.</dd></div>
     <div><dt>Worker</dt><dd>The part of the app on Cloudflare that answers each phone's requests and checks who is allowed to see what.</dd></div>
@@ -650,7 +699,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
     items.forEach(el => io.observe(el));
   }
-  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.nav-home)')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const on = new IntersectionObserver(es => es.forEach(e => {
@@ -658,7 +707,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       links.forEach(a => {
         const hit = a.getAttribute('href') === '#' + e.target.id;
         a.classList.toggle('on', hit);
-        if (hit) { a.setAttribute('aria-current', 'true'); const bar = a.parentElement; const x = a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2; bar.scrollTo({left: x, behavior: motion ? 'smooth' : 'auto'}); }
+        if (hit) { a.setAttribute('aria-current', 'true'); const bar = a.parentElement; if (bar.scrollWidth > bar.clientWidth + 1) bar.scrollTo({left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: motion ? 'smooth' : 'auto'}); if (bar.scrollHeight > bar.clientHeight + 1) bar.scrollTo({top: a.offsetTop - bar.clientHeight / 2, behavior: motion ? 'smooth' : 'auto'}); }
         else a.removeAttribute('aria-current');
       });
     }), {rootMargin: '-45% 0px -50% 0px'});
