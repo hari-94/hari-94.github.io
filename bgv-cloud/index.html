@@ -501,6 +501,7 @@ a:hover{text-decoration-thickness:2px}
   <h2 id="design-h">One small agent in the office feeds a cloud app that every phone reads</h2>
   <p class="plain">One small program on an office computer collects the hotel's reports each morning and builds the schedule. The app itself lives on Cloudflare's servers on the internet, so every phone opens it quickly, and nothing else has to be installed at the hotel.</p>
   <p>The hotel's own systems stay where they are. An agent on an office PC reads them, builds the schedule and keeps the cloud copy current; Cloudflare serves the app to phones and computers.</p>
+  <h3 style="margin-top:26px">Today: working beside HotSOS</h3>
   <figure class="diagram">
     <div class="scroll">
     <svg viewBox="0 0 1080 430" role="img" aria-label="System design: hotel systems feed an office PC agent, which writes to the Cloudflare app and database; phones and computers read the app; Microsoft 365 carries Teams alerts and sheet updates.">
@@ -559,6 +560,68 @@ a:hover{text-decoration-thickness:2px}
     </svg>
     </div>
     <figcaption>Each kind of data has exactly one writer. The agent writes schedules and room status; the phones write only their own taps on a day HotSOS is down; the front desk writes its own marks.</figcaption>
+  </figure>
+  <h3 style="margin-top:34px">Standalone, once approved: the same app with HotSOS taken out</h3>
+  <p>The app becomes the room system. Rooms are marked only on the phones, the database is the one record of every room's status, and the office PC goes back to a single job: building the morning's schedule from the hotel's reports.</p>
+  <figure class="diagram">
+    <div class="scroll">
+    <svg viewBox="0 0 1080 450" role="img" aria-label="Standalone system design: the hotel's morning reports feed the office PC agent, which builds the schedule and writes it to the Cloudflare app and database; attendants, inspectors, the front desk and managers read and write room status only in the app; HotSOS is no longer connected; Microsoft 365 carries Teams alerts.">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="20" y="28" font-weight="600" font-size="14">Hotel reports, read only</text>
+        <text x="300" y="28" font-weight="600" font-size="14">Office PC agent</text>
+        <text x="600" y="28" font-weight="600" font-size="14" fill="var(--blue)">Cloudflare</text>
+        <text x="892" y="28" font-weight="600" font-size="14">People</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="20" y="60" width="200" height="56" rx="8"/><rect x="20" y="132" width="200" height="56" rx="8"/><rect x="20" y="204" width="200" height="56" rx="8"/>
+        <rect x="300" y="60" width="210" height="244" rx="10"/>
+        <rect x="892" y="60" width="178" height="52" rx="8"/><rect x="892" y="124" width="178" height="52" rx="8"/><rect x="892" y="188" width="178" height="52" rx="8"/><rect x="892" y="252" width="178" height="52" rx="8"/>
+        <rect x="300" y="346" width="760" height="62" rx="10" stroke-dasharray="5 4"/>
+      </g>
+      <rect x="600" y="60" width="238" height="244" rx="10" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width="2"/>
+      <rect x="616" y="122" width="206" height="44" rx="7" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="1.4"/>
+      <g opacity=".45"><rect x="20" y="290" width="200" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M30 318 H210" stroke="currentColor" stroke-width="1.4"/></g>
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="34" y="84" font-weight="600">Housekeeping Dashboard</text><text x="34" y="103" opacity=".75">the day's rooms, at 5 AM</text>
+        <text x="34" y="156" font-weight="600">Arrival Report</text><text x="34" y="175" opacity=".75">late checkouts, arrivals</text>
+        <text x="34" y="228" font-weight="600">Staff schedule sheet</text><text x="34" y="247" opacity=".75">SharePoint</text>
+        <g opacity=".6"><text x="34" y="310" font-weight="600">HotSOS</text><text x="34" y="337">not connected</text></g>
+        <text x="316" y="86" font-weight="600">Python agent</text>
+        <text x="316" y="112">Schedule builder, 5 AM</text><text x="316" y="130" opacity=".75">packer + OR-Tools solver</text>
+        <text x="316" y="160">Guest names stay here</text><text x="316" y="178" opacity=".75">only stand-ins go to the cloud</text>
+        <text x="316" y="208">Sheet sync</text>
+        <text x="316" y="234">Health heartbeat</text>
+        <text x="316" y="270" opacity=".75">No HotSOS push,</text><text x="316" y="288" opacity=".75">no status mirror</text>
+        <text x="616" y="86" font-weight="600">Worker (API)</text>
+        <text x="616" y="106" opacity=".8">sign-in, roles, rate limits</text>
+        <text x="626" y="141" font-weight="600">D1 database</text>
+        <text x="626" y="158" opacity=".85">the one record of room status</text>
+        <text x="616" y="190" font-weight="600">Phone app</text>
+        <text x="616" y="210" opacity=".8">checks for changes every 60 s</text>
+        <text x="616" y="240" font-weight="600">R2 photos · Turnstile</text>
+        <text x="616" y="260" opacity=".8">send-backs, repairs · sign-in</text>
+        <text x="616" y="288" opacity=".8">Cron: watchdog, nightly clean-up</text>
+        <text x="905" y="82" font-weight="600">Attendants</text><text x="905" y="100" opacity=".75">Start, Done, Help</text>
+        <text x="905" y="146" font-weight="600">Inspectors</text><text x="905" y="164" opacity=".75">Inspected, clean again</text>
+        <text x="905" y="210" font-weight="600">Front desk</text><text x="905" y="228" opacity=".75">late checkout, departed</text>
+        <text x="905" y="274" font-weight="600">Managers</text><text x="905" y="292" opacity=".75">Reassign, reports</text>
+        <text x="316" y="372" font-weight="600">Microsoft 365</text>
+        <text x="316" y="392" opacity=".8">Teams chat cards for each team · email alerts if something stops · push alerts go straight to the phones</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a3)">
+        <path d="M220 88 H298"/><path d="M220 160 H298"/><path d="M220 232 H298"/>
+        <path d="M510 182 H598"/>
+        <path d="M840 86 H890" marker-start="url(#a3)"/><path d="M840 150 H890" marker-start="url(#a3)"/><path d="M840 214 H890" marker-start="url(#a3)"/><path d="M840 278 H890" marker-start="url(#a3)"/>
+        <path d="M405 304 V344"/>
+        <path d="M710 344 V306"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity=".8">
+        <text x="236" y="80">reads</text><text x="522" y="172">writes</text><text x="851" y="78">taps</text><text x="416" y="330">files</text><text x="720" y="330">alerts</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Every room status is written once, by the person who did the work, on their phone; the boards, the front desk and the reports all read that one record. The agent only writes the morning's schedule.</figcaption>
   </figure>
 </div></section>
 
