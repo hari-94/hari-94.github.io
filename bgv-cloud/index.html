@@ -144,6 +144,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 }
 @keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tabx-panel.on{animation:none!important}}
+.grow{margin-top:14px;max-width:760px}
+.grow-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.grow-lab{font-size:15px;color:var(--soft)}
+.grow-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.grow-bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.grow-row b{font-family:Spectral,Georgia,serif;font-size:20px;color:var(--blue);white-space:nowrap}
+@media(max-width:600px){.grow-row{grid-template-columns:minmax(0,1fr) auto}.grow-lab{grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -507,11 +514,19 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       <tr><td>Database writes</td><td>100,000 a day</td><td>About 400 room-status changes a day, 0.4% of the allowance.</td></tr>
       <tr><td>Photos</td><td>10 GB of storage</td><td>Photos are compressed to about 250 KB, up to 3 per send-back. Two days of photos come to about 40 MB, 0.4% of the allowance. Send-back photos are deleted after 48 hours and work-order photos 90 days after the fix.</td></tr>
       <tr><td>Misuse limits</td><td>Built in</td><td>At most 20 sign-in attempts a minute per network, and 60 changes a minute per account.</td></tr>
-      <tr><td>If it ever outgrows the free plan</td><td>Paid plan</td><td>Cloudflare's paid Workers plan is $5 a month.</td></tr>
+      <tr><td>Stored data</td><td>500 MB per database</td><td>Measured at 12.7 MB on 20 October, holding everything since the first schedule on 3 June, about 4&#189; months: roughly 3 MB a month. See the growth estimate below.</td></tr>
+      <tr><td>If it ever outgrows the free plan</td><td>Paid plan</td><td>Cloudflare's paid Workers plan is $5 a month. At today's growth that is more than a decade away; see below.</td></tr>
     </tbody>
   </table>
   </div>
   <p class="note">Photos are stored privately with no public link, and each viewing link expires in an hour.</p>
+  <h3 style="margin-top:28px">How long the free plan lasts</h3>
+  <p>Only stored data grows with time. Requests, writes and photos follow the size of the team, not the calendar, and photos delete themselves. So the question is how fast the database fills its 500 MB.</p>
+  <figure class="grow" aria-label="Years until the database reaches the 500 MB free limit">
+    <div class="grow-row"><span class="grow-lab">At today's pace, about 2.8 MB a month</span><span class="grow-bar"><i style="width:100%"></i></span><b>about 14 years</b></div>
+    <div class="grow-row"><span class="grow-lab">If growth doubled, about 5.6 MB a month</span><span class="grow-bar"><i style="width:50%"></i></span><b>about 7 years</b></div>
+    <figcaption>The math: 12.7 MB in the 139 days from 3 June to 20 October is about 2.8 MB a month. The 487 MB left, divided by 2.8, is about 175 months. The measurement is from the first version's database, the only usage history so far, and it covers 4&#189; months, not six. The first version also moves data older than a year to an archive, which would keep the database far smaller than this. For one department; another property would get its own database, with its own 500 MB.</figcaption>
+  </figure>
 </div></section>
 
 <section class="band alt" id="support" aria-labelledby="sup-h"><div class="wrap">
