@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BGV Cloud overview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a proposal shown to a manager, conclusion first, every claim checkable
+   IDEA the housekeeping room board: each room moves pending, cleaning, done, inspected
+   PICTURE the morning route, from the 5 AM report to a room signed off, drawn as stations
+   COLOUR white, ink, ultramarine for the app's own path; room-status hues only where they mean status
+   TYPE Spectral for headings, Inter for text
+   LAYOUT title and ask across the top, route full width beneath; sections stack on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5a5752,#a9a8b8);--line:light-dark(#dcdad6,#2a2c40);--panel:light-dark(#f4f5fb,#151729);--blue:light-dark(#1d2bd8,#8d97ff);--blueSoft:light-dark(#e4e7ff,#1d2150);--amber:light-dark(#b86e00,#f2b24a);--green:light-dark(#1d7a46,#5fd08f);--grey:light-dark(#8a877f,#8d8ca0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(25px,3vw,34px);text-wrap:balance;margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--ink);max-width:62ch;margin-top:16px}
+.meta{color:var(--soft);font-size:14px;margin-top:10px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1280px;margin:0 auto;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--blueSoft);outline:none}
+@media(max-width:899px){.nav{position:static}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:14px 16px 14px 0}
+.figs b{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;white-space:nowrap}
+.figs span{color:var(--soft);font-size:14px}
+.route{background:var(--blue);color:#fff}
+.route h2{color:#fff;font-size:22px;margin-bottom:4px}
+.route p{color:#dfe2ff;font-size:15px}
+.scroll{overflow-x:auto}
+.route svg{display:block;width:100%;min-width:760px;height:auto;margin-top:18px}
+.route svg text{font-family:Inter,sans-serif}
+figure{margin:0}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:70ch}
+.diagram svg{display:block;width:100%;height:auto;color:var(--ink)}
+.diagram{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.diagram .scroll svg{min-width:720px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--soft);border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:600}
+.now{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.role{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.role ol{margin:6px 0 0;padding-left:20px}
+.role li{margin-bottom:4px}
+.states{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+.st{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1.5px solid currentColor;font-size:14px;font-weight:500;white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.arr{color:var(--soft)}
+.alt{background:var(--panel)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding-left:44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}
+.ask{border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin-top:8px}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:500}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:no-preference){.token{animation:ride 9s linear infinite}}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div role="note" style="background:var(--blueSoft);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px">This page is kept live for your reference only and will be taken down soon for security reasons.</div>
+
+<header class="band"><div class="wrap">
+  <h1>BGV Cloud: every room assigned before the shift, every clean and inspection timed</h1>
+  <p class="lede">I'm asking for approval to make BGV Cloud the housekeeping department's scheduling tool. It replaces the shared Excel schedule and the morning's hand assignment with an automatic build, a phone app for each person, Teams alerts for each team, and timing for both room attendants and inspectors.</p>
+  <p class="meta">Prepared by Hari Ulaganathan, Housekeeping, Grand Colorado on Peak 8 · December 2026</p>
+  <div class="figs">
+    <div><b>5:00 AM</b><span>schedule built automatically</span></div>
+    <div><b>5:30 AM</b><span>assignments land in HotSOS</span></div>
+    <div><b>2 min</b><span>room status refresh, all day</span></div>
+    <div><b>~245</b><span>rooms across 3 buildings</span></div>
+    <div><b>EN / ES</b><span>bilingual for the floor team</span></div>
+  </div>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#more">More features</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#security">Security</a><a href="#next">The ask</a>
+</div></nav>
+
+<section class="band route" aria-labelledby="route-h"><div class="wrap">
+  <h2 id="route-h">A housekeeping morning, end to end, with nobody assigning rooms by hand</h2>
+  <p>The blue line is the app's own path. Each station is automatic unless it names a person.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 1100 250" role="img" aria-label="The morning route: the 5 AM report arrives, the schedule is built, pushed to HotSOS, Teams alerts go to each team, staff work rooms on their phones, inspectors sign rooms off, and every step is timed.">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+    <path id="rail" d="M60 110 H1040" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+    <circle class="token" r="9" fill="#ffe14d" style="offset-path:path('M60 110 H1040')"/>
+    <g fill="#fff" font-size="13">
+      <g><circle cx="60" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="60" y="152" text-anchor="middle">Daily report</text><text x="60" y="170" text-anchor="middle" opacity=".8">arrives by email</text></g>
+      <g><circle cx="225" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="225" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="225" y="152" text-anchor="middle">Schedule built</text><text x="225" y="170" text-anchor="middle" opacity=".8">rules, fair share</text><text x="225" y="188" text-anchor="middle" opacity=".8">inspector per chart</text></g>
+      <g><circle cx="390" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="390" y="66" text-anchor="middle" font-weight="600" font-size="15">5:30</text><text x="390" y="152" text-anchor="middle">Pushed to HotSOS</text><text x="390" y="170" text-anchor="middle" opacity=".8">no typing it in</text></g>
+      <g><circle cx="555" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="555" y="66" text-anchor="middle" font-weight="600" font-size="15">7:30</text><text x="555" y="152" text-anchor="middle">Teams alerts</text><text x="555" y="170" text-anchor="middle" opacity=".8">one card per team chat</text></g>
+      <g><circle cx="720" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="720" y="66" text-anchor="middle" font-weight="600" font-size="15">10:00</text><text x="720" y="152" text-anchor="middle">Attendant works rooms</text><text x="720" y="170" text-anchor="middle" opacity=".8">own rooms only, in order</text></g>
+      <g><circle cx="885" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="885" y="66" text-anchor="middle" font-weight="600" font-size="15">all day</text><text x="885" y="152" text-anchor="middle">Inspector signs off</text><text x="885" y="170" text-anchor="middle" opacity=".8">assigned per chart</text></g>
+      <g><circle cx="1040" cy="110" r="16" fill="#1d2bd8" stroke="#fff" stroke-width="4"/><text x="1040" y="66" text-anchor="middle" font-weight="600" font-size="15">report</text><text x="1040" y="152" text-anchor="middle">Every step timed</text><text x="1040" y="170" text-anchor="middle" opacity=".8">clean and inspection</text></g>
+    </g>
+    <text x="555" y="232" fill="#dfe2ff" font-size="13" text-anchor="middle">Room status is read back from HotSOS every 2 minutes, so the phones, the boards and the front desk all see the same thing.</text>
+  </svg>
+  </div>
+</div></section>
+
+<section class="band" id="case" aria-labelledby="case-h"><div class="wrap">
+  <h2 id="case-h">Today's process costs a supervisor's morning and still leaves gaps nobody can see</h2>
+  <p>Four problems repeat across the department. Each row shows what happens now and what BGV Cloud does instead.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Area</th><th>Today</th><th>With BGV Cloud</th></tr></thead>
+    <tbody>
+      <tr><td>Seeing your schedule</td><td class="now">Everyone opens one shared Excel sheet each day, and sees everyone else's schedule too. When someone sees that a coworker they prefer to work with is off, they sometimes don't come in either. This keeps happening.</td><td>Each person signs in on their phone and sees their own week and their own rooms. Only managers and that day's lead inspectors see the whole team.</td></tr>
+      <tr><td>Assigning rooms</td><td class="now">Every morning someone sits down and assigns each room by hand.</td><td>The schedule builds itself at 5 AM from the day's report. Hard rules are enforced: no split guest apartments, a cap on minutes per chart, no chart across buildings that don't connect. Light work and Daily Service rotate fairly.</td></tr>
+      <tr><td>The room system</td><td class="now">HotSOS looks dated and its menus take many steps to navigate.</td><td>A simple bilingual phone app: tap a room to start it, tap again when it's done. The app still writes to HotSOS, so nothing the hotel relies on changes.</td></tr>
+      <tr><td>Inspectors</td><td class="now">There is no place to assign an inspector to a room, and no way to see how long inspections take.</td><td>Every Full Clean chart names its inspector. The app records when a room was cleaned and when it was inspected, and the wait between the two.</td></tr>
+      <tr><td>Timing</td><td class="now">Nobody can see how long rooms take, or whether they were marked late.</td><td>Start, done and inspected times for every room. The report flags rooms marked done and started within 3 minutes, rooms left open far past their minutes, and inspections more than an hour after cleaning.</td></tr>
+      <tr><td>Telling the teams</td><td class="now">Word of mouth and the shared sheet.</td><td>Each team's Teams chat gets a card each morning, and staff get alerts in the app when their schedule changes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band alt" id="workflow" aria-labelledby="wf-h"><div class="wrap">
+  <h2 id="wf-h">Each person sees only the part of the day that is theirs</h2>
+  <p>A room moves along one road, and the phone page, the boards and the reports all read the same status.</p>
+  <div class="states" aria-label="Room states">
+    <span class="st" style="color:var(--grey)"><i></i>Pending</span><span class="arr">→</span>
+    <span class="st" style="color:var(--amber)"><i></i>Cleaning started</span><span class="arr">→</span>
+    <span class="st" style="color:var(--blue)"><i></i>Cleaning done</span><span class="arr">→</span>
+    <span class="st" style="color:var(--green)"><i></i>Inspected</span>
+  </div>
+  <p class="note">Off the road: Do not disturb, Already clean, and Help, which tells the inspector someone needs a hand.</p>
+  <div class="roles">
+    <div class="role"><h3>Room attendant</h3><ol><li>Signs in on their phone, in English or Spanish.</li><li>Sees today's rooms in the order to clean them, paced to finish by 3:30 PM, with late checkouts and arrivals marked.</li><li>Taps start and done on each room.</li><li>Sees their own week and any change to it.</li></ol></div>
+    <div class="role"><h3>Inspector (RQS)</h3><ol><li>Gets the charts they are assigned to inspect.</li><li>Sees rooms turn to done as they happen.</li><li>Signs each room off as inspected; only an inspector can.</li><li>Moves rooms between people when the day changes.</li></ol></div>
+    <div class="role"><h3>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
+    <div class="role"><h3>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="more" aria-labelledby="more-h"><div class="wrap">
+  <h2 id="more-h">There is much more to the app than the daily schedule</h2>
+  <p>Beyond assigning rooms, BGV Cloud gives managers tools that today live in separate spreadsheets or nowhere at all.</p>
+  <div class="roles">
+    <div class="role"><h3>Forecast</h3><p>For each coming day, how many attendants and inspectors the bookings need, set against who the staff schedule actually has on. The need refreshes from the dashboard report through the day.</p></div>
+    <div class="role"><h3>3D property view</h3><p>A small 3D model of the three buildings, or a flat floor plan, with every room coloured by its cleaning status as the day moves.</p></div>
+    <div class="role"><h3>Fair share</h3><p>Rooms are handed out by need: whoever has had the fewest rooms over the last four weeks gets charts first, so the same people aren't left without work, or overloaded, day after day.</p></div>
+    <div class="role"><h3>Section reports</h3><p>Detailed reports for inspectors and attendants, built at the manager's request: rooms cleaned and inspected per person beside the days they were scheduled, plus the timing report for each side.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="design" aria-labelledby="design-h"><div class="wrap">
+  <h2 id="design-h">One small agent in the office feeds a cloud app that every phone reads</h2>
+  <p>The hotel's own systems stay where they are. An agent on an office PC reads them, builds the schedule and keeps the cloud copy current; Cloudflare serves the app to phones and computers.</p>
+  <figure class="diagram">
+    <div class="scroll">
+    <svg viewBox="0 0 1080 430" role="img" aria-label="System design: hotel systems feed an office PC agent, which writes to the Cloudflare app and database; phones and computers read the app; Microsoft 365 carries Teams alerts and sheet updates.">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="20" y="28" font-weight="600" font-size="14">Hotel systems</text>
+        <text x="300" y="28" font-weight="600" font-size="14">Office PC agent</text>
+        <text x="600" y="28" font-weight="600" font-size="14" fill="var(--blue)">Cloudflare</text>
+        <text x="900" y="28" font-weight="600" font-size="14">People</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="20" y="46" width="200" height="56" rx="8"/><rect x="20" y="118" width="200" height="56" rx="8"/><rect x="20" y="190" width="200" height="56" rx="8"/><rect x="20" y="262" width="200" height="56" rx="8"/>
+        <rect x="300" y="60" width="210" height="244" rx="10"/>
+        <rect x="900" y="60" width="160" height="56" rx="8"/><rect x="900" y="134" width="160" height="56" rx="8"/><rect x="900" y="208" width="160" height="56" rx="8"/>
+        <rect x="300" y="346" width="760" height="62" rx="10" stroke-dasharray="5 4"/>
+      </g>
+      <rect x="600" y="60" width="220" height="244" rx="10" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width="2"/>
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="34" y="70" font-weight="600">HotSOS</text><text x="34" y="89" opacity=".75">room status and assignments</text>
+        <text x="34" y="142" font-weight="600">Daily dashboard report</text><text x="34" y="161" opacity=".75">emailed at 5 AM</text>
+        <text x="34" y="214" font-weight="600">Staff schedule sheet</text><text x="34" y="233" opacity=".75">SharePoint</text>
+        <text x="34" y="286" font-weight="600">Arrival report</text><text x="34" y="305" opacity=".75">late checkouts, arrivals</text>
+        <text x="316" y="86" font-weight="600">Python agent</text>
+        <text x="316" y="112">Schedule builder</text><text x="316" y="130" opacity=".75">packer + OR-Tools solver</text>
+        <text x="316" y="160">HotSOS push at 5:30</text>
+        <text x="316" y="186">HotSOS mirror every 2 min</text>
+        <text x="316" y="212">Sheet sync every 10 min</text>
+        <text x="316" y="238">Health heartbeat</text>
+        <text x="316" y="270" opacity=".75">Runs on one office PC,</text><text x="316" y="288" opacity=".75">recovers from network drops</text>
+        <text x="616" y="86" font-weight="600">Worker (API)</text>
+        <text x="616" y="106" opacity=".8">sign-in, roles, rate limits</text>
+        <text x="616" y="138" font-weight="600">D1 database</text>
+        <text x="616" y="158" opacity=".8">schedules, rooms, people</text>
+        <text x="616" y="190" font-weight="600">Phone app</text>
+        <text x="616" y="210" opacity=".8">static files on the edge</text>
+        <text x="616" y="242" font-weight="600">Turnstile</text>
+        <text x="616" y="262" opacity=".8">bot check on sign-in</text>
+        <text x="616" y="290" opacity=".8">R2 photo storage (planned)</text>
+        <text x="914" y="84" font-weight="600">Attendants</text><text x="914" y="102" opacity=".75">phone</text>
+        <text x="914" y="158" font-weight="600">Inspectors</text><text x="914" y="176" opacity=".75">phone</text>
+        <text x="914" y="232" font-weight="600">Managers, desk</text><text x="914" y="250" opacity=".75">computer or phone</text>
+        <text x="316" y="372" font-weight="600">Microsoft 365</text>
+        <text x="316" y="392" opacity=".8">Power Automate flows → Teams chat cards · Excel task sheet updates · email alerts if something stops</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)">
+        <path d="M220 74 H298"/><path d="M220 146 H298"/><path d="M220 218 H298"/><path d="M220 290 H298"/>
+        <path d="M298 160 C260 160 250 92 222 86"/>
+        <path d="M510 182 H598"/>
+        <path d="M820 88 H898"/><path d="M820 162 H898"/><path d="M820 236 H898"/>
+        <path d="M405 304 V344"/>
+        <path d="M710 344 V306"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity=".8">
+        <text x="236" y="66">reads</text><text x="250" y="126">push</text><text x="522" y="172">writes</text><text x="834" y="80">reads</text><text x="416" y="330">files</text><text x="720" y="330">alerts</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Each kind of data has exactly one writer. The agent writes schedules and room status; the phones write only their own taps on a day HotSOS is down; the front desk writes its own marks.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band alt" id="data" aria-labelledby="data-h"><div class="wrap">
+  <h2 id="data-h">The data model keeps people, shifts and rooms apart, and times every room-day</h2>
+  <p>Entity level only. Each daily room row carries the attendant, the inspector and the times, which is what makes the timing report possible.</p>
+  <figure class="diagram">
+    <div class="scroll">
+    <svg viewBox="0 0 1080 520" role="img" aria-label="Entity relationship diagram: a property has people, rooms and daily schedules; a person has one account, many shifts and shift changes; a daily schedule has charts; each chart has an attendant and an inspector and holds room-day rows with times; rooms have work orders from an issue catalogue; accounts have sign-ins and alerts.">
+      <defs><marker id="many" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 6H11M11 1L0 6L11 11" stroke="currentColor" fill="none" stroke-width="1.4"/></marker><marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 6H11M8 1V11" stroke="currentColor" fill="none" stroke-width="1.4"/></marker></defs>
+      <g fill="var(--bg)" stroke="currentColor" stroke-width="1.4">
+        <rect x="430" y="20" width="200" height="70" rx="6"/>
+        <rect x="40" y="150" width="200" height="88" rx="6"/>
+        <rect x="430" y="150" width="200" height="88" rx="6"/>
+        <rect x="830" y="150" width="210" height="88" rx="6"/>
+        <rect x="40" y="330" width="200" height="70" rx="6"/>
+        <rect x="260" y="330" width="170" height="70" rx="6"/>
+        <rect x="430" y="300" width="200" height="88" rx="6"/>
+        <rect x="830" y="300" width="210" height="88" rx="6"/>
+        <rect x="830" y="430" width="210" height="70" rx="6"/>
+        <rect x="40" y="440" width="200" height="60" rx="6"/>
+      </g>
+      <rect x="430" y="420" width="200" height="88" rx="6" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width="2"/>
+      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+        <text x="446" y="44" font-weight="600">Property</text><text x="446" y="64" opacity=".75">name, time zone</text>
+        <text x="56" y="174" font-weight="600">Person</text><text x="56" y="194" opacity=".75">name, job</text><text x="56" y="212" opacity=".75">property</text>
+        <text x="446" y="174" font-weight="600">Daily schedule</text><text x="446" y="194" opacity=".75">date, how it was built</text><text x="446" y="212" opacity=".75">(5 AM auto or by hand)</text>
+        <text x="846" y="174" font-weight="600">Room</text><text x="846" y="194" opacity=".75">number, building, floor</text><text x="846" y="212" opacity=".75">minutes by room size</text>
+        <text x="56" y="354" font-weight="600">Account</text><text x="56" y="374" opacity=".75">role, language</text>
+        <text x="276" y="354" font-weight="600">Shift</text><text x="276" y="374" opacity=".75">date, code, section</text>
+        <text x="446" y="324" font-weight="600">Chart</text><text x="446" y="344" opacity=".75">service type, minutes</text><text x="446" y="362" opacity=".75">attendant, inspector</text>
+        <text x="846" y="324" font-weight="600">Work order</text><text x="846" y="344" opacity=".75">issue, priority, status</text><text x="846" y="362" opacity=".75">reported by, photos</text>
+        <text x="846" y="454" font-weight="600">Issue catalogue</text><text x="846" y="474" opacity=".75">group, issue, department</text>
+        <text x="56" y="464" font-weight="600">Sign-in · Alert</text><text x="56" y="484" opacity=".75">history, preferences</text>
+        <text x="446" y="444" font-weight="600" fill="var(--blue)">Room-day status</text><text x="446" y="464" opacity=".85">status, attendant, inspector</text><text x="446" y="482" opacity=".85">started, cleaned, inspected</text><text x="446" y="500" opacity=".85">notes, who changed it</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none">
+        <path d="M430 55 H140 V148" marker-end="url(#many)"/>
+        <path d="M530 90 V148" marker-end="url(#many)"/>
+        <path d="M630 55 H935 V148" marker-end="url(#many)"/>
+        <path d="M140 238 V328" marker-end="url(#one)"/>
+        <path d="M200 238 Q260 280 330 328" marker-end="url(#many)"/>
+        <path d="M530 238 V298" marker-end="url(#many)"/>
+        <path d="M240 210 Q340 250 428 340" marker-end="url(#many)" stroke-dasharray="5 4"/>
+        <path d="M530 388 V418" marker-end="url(#many)"/>
+        <path d="M935 238 V298" marker-end="url(#many)"/>
+        <path d="M900 238 Q860 400 632 460" marker-end="url(#many)"/>
+        <path d="M935 428 V390" marker-end="url(#many)"/>
+        <path d="M140 400 V438" marker-end="url(#many)"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity=".8">
+        <text x="148" y="122">employs</text><text x="538" y="124">has one a day</text><text x="760" y="48">has</text>
+        <text x="148" y="290">signs in as</text><text x="268" y="268">works</text><text x="538" y="276">splits into</text>
+        <text x="310" y="252">attends / inspects</text><text x="540" y="410">holds</text><text x="943" y="276">raises</text><text x="760" y="410">one a day</text><text x="943" y="420">typed by</text><text x="148" y="424">has</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Crow's foot marks the "many" end; a bar marks "one". Shift changes, duties and app settings hang off Person and Property and are left out to keep the picture readable. No guest phone numbers or other guest details are stored.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="tools" aria-labelledby="tools-h"><div class="wrap">
+  <h2 id="tools-h">The tool suite runs on free tiers and tools the hotel already licenses</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Layer</th><th>Tools</th><th>What they do here</th></tr></thead>
+    <tbody>
+      <tr><td>App and API</td><td>Cloudflare Workers, TypeScript</td><td>Serves the phone app and the API close to the user; sign-in, roles and every read and write.</td></tr>
+      <tr><td>Database</td><td>Cloudflare D1 (SQLite)</td><td>Schedules, room status, people, shifts, accounts, work orders.</td></tr>
+      <tr><td>Protection</td><td>Cloudflare Turnstile, rate limiting</td><td>Blocks bots and repeated password guesses at sign-in.</td></tr>
+      <tr><td>Scheduling engine</td><td>Python, Google OR-Tools</td><td>Packs Full Clean charts under the hard rules, then an exact solver checks for fewer, tighter charts.</td></tr>
+      <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status; the app pushes assignments back into HotSOS.</td></tr>
+      <tr><td>Microsoft 365</td><td>Power Automate, Teams, SharePoint, OneDrive, Excel Office Script, Outlook</td><td>Teams cards to each team, staff sheet sync, task sheet updates, alert emails.</td></tr>
+      <tr><td>Quality</td><td>GitHub, GitHub Actions, Vitest, Biome, pytest</td><td>Every change runs the web, agent and tools test suites before it ships.</td></tr>
+      <tr><td>Before the move</td><td>Streamlit, Streamlit Cloud, Supabase (Postgres)</td><td>The first version, still used as the reference the new one is checked against.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band alt" id="migration" aria-labelledby="mig-h"><div class="wrap">
+  <h2 id="mig-h">The move to Cloudflare was built beside the working app, so the floor never lost a day</h2>
+  <div class="two">
+    <div>
+      <p>The first version was a Streamlit app on Supabase. It proved the idea, but Streamlit re-runs the whole page on the server for every tap, which is slow on a phone. Cloudflare gives a fast phone app, real sign-in protection and a free plan that fits the department's usage.</p>
+      <ol class="steps">
+        <li><b>Measured the fit.</b> Counted daily reads and writes against the free plan before writing code, and kept a usage ledger after.</li>
+        <li><b>Copied and verified the data.</b> Every table copied to D1 and counted against the source.</li>
+        <li><b>Rebuilt page by page.</b> Each screen went live in the new app while the old one kept running the floor.</li>
+        <li><b>Proved the schedule matches.</b> Past days were rebuilt from scratch by the new engine and compared with what the old app produced.</li>
+        <li><b>Wrote the hand-over.</b> A runbook moves the office PC, Teams flows and logins to a new account in about an hour.</li>
+      </ol>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 460 380" role="img" aria-label="Before and after: before, each tap went from the phone to a Streamlit server that redrew the page and queried Supabase; after, the phone app calls a Worker that reads D1, with Turnstile at sign-in.">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+          <text x="10" y="22" font-weight="600" font-size="14">Before</text>
+          <text x="10" y="212" font-weight="600" font-size="14" fill="var(--blue)">After</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="10" y="40" width="110" height="60" rx="8"/><rect x="170" y="40" width="130" height="60" rx="8"/><rect x="340" y="40" width="110" height="60" rx="8"/>
+          <rect x="10" y="230" width="110" height="60" rx="8"/><rect x="340" y="230" width="110" height="60" rx="8"/>
+        </g>
+        <rect x="170" y="230" width="130" height="60" rx="8" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width="2"/>
+        <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+          <text x="65" y="75" text-anchor="middle">Phone</text>
+          <text x="235" y="66" text-anchor="middle" font-weight="600">Streamlit</text><text x="235" y="86" text-anchor="middle" opacity=".75">redraws the page</text>
+          <text x="395" y="66" text-anchor="middle" font-weight="600">Supabase</text><text x="395" y="86" text-anchor="middle" opacity=".75">Postgres</text>
+          <text x="65" y="256" text-anchor="middle" font-weight="600">Phone app</text><text x="65" y="276" text-anchor="middle" opacity=".75">loads once</text>
+          <text x="235" y="256" text-anchor="middle" font-weight="600">Worker</text><text x="235" y="276" text-anchor="middle" opacity=".75">small JSON replies</text>
+          <text x="395" y="256" text-anchor="middle" font-weight="600">D1</text><text x="395" y="276" text-anchor="middle" opacity=".75">SQL database</text>
+          <text x="10" y="140" opacity=".8">Every tap re-runs the whole page on the server.</text>
+          <text x="10" y="160" opacity=".8">The settings table held everything with no home.</text>
+          <text x="10" y="330" opacity=".8">A tap sends one small request; the page stays put.</text>
+          <text x="10" y="350" opacity=".8">Turnstile and rate limits guard sign-in.</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a3)">
+          <path d="M120 70 H168"/><path d="M300 70 H338"/><path d="M120 260 H168"/><path d="M300 260 H338"/>
+        </g>
+      </svg>
+      <figcaption>The same engine and rules carried over; only the hosting and the screens changed.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band" id="security" aria-labelledby="sec-h"><div class="wrap">
+  <h2 id="sec-h">Guest data is limited to names, and access follows each person's role</h2>
+  <div class="two">
+    <ul>
+      <li><b>Guest data:</b> the only guest information is the guest's name on a room card. No phone numbers, emails or other linked details are stored; where a source sheet has them, they are never copied.</li>
+      <li><b>Sign-in:</b> passwords are stored hashed, a bot check runs at sign-in, and repeated attempts are slowed down.</li>
+      <li><b>Roles:</b> attendants see only their own rooms and week; inspectors see their team; managers, the front desk and engineering each see their own area.</li>
+    </ul>
+    <ul>
+      <li><b>Hotel logins:</b> the HotSOS password lives in the office PC's Windows Credential Manager, never in a file or in the code.</li>
+      <li><b>Teams addresses:</b> treated like passwords, shown cut short, with the last three kept so a change can be undone.</li>
+      <li><b>Records:</b> sign-ins and every room change are logged with who made them and when.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="next" aria-labelledby="next-h"><div class="wrap">
+  <h2 id="next-h">What I'm asking for</h2>
+  <div class="ask">
+    <p>Approval to use BGV Cloud as the department's schedule and room-tracking tool, in place of the shared Excel schedule and hand assignment, with HotSOS kept as the hotel's system of record.</p>
+    <p>Next on the list once approved: inspection checklists that score each room, photo storage for engineering work orders, and a short walkthrough for each team.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>BGV Cloud was designed and built by Hari Ulaganathan for the Housekeeping department. Diagrams are drawn from the app's code at entity and component level; no staff or guest data appears on this page.</p>
+</div></footer>
+
+</body>
+</html>
