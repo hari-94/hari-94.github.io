@@ -947,5 +947,13 @@ a:hover{text-decoration-thickness:2px}
   sel(0); x.classList.add('ready');
 })();
 </script>
+<script>
+/* Visit counter (_hits/README.md): no cookies, no IP stored. ?me=1 stops counting this browser. */
+(function(){try{var q=new URLSearchParams(location.search),m=q.get("me");if(m==="1")localStorage.setItem("nohits","1");if(m==="0")localStorage.removeItem("nohits");if(localStorage.getItem("nohits"))return;
+var u="https://page-hits.bgvgrandtimber.workers.dev/hit",t=q.get("from")||"",d={p:location.pathname,t:t,r:document.referrer};
+function s(e){d.e=e;navigator.sendBeacon?navigator.sendBeacon(u,JSON.stringify(d)):fetch(u,{method:"POST",body:JSON.stringify(d),keepalive:true,mode:"no-cors"});}
+s("view");var done=false;function read(){if(done)return;done=true;s("read");}
+setTimeout(read,30000);addEventListener("scroll",function(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.5)read();},{passive:true});}catch(e){}})();
+</script>
 </body>
 </html>

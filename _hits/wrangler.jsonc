@@ -1,0 +1,11 @@
+{
+  // A tiny visit counter for hari-94.github.io (README.md). Separate from the BGV app.
+  "name": "page-hits",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-10",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "page-hits", "database_id": "11da4e12-a380-486c-9fd9-5e234cfe33c2" }
+  ]
+}
