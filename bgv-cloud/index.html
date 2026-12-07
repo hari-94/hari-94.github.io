@@ -322,12 +322,13 @@ a:hover{text-decoration-thickness:2px}
   <p class="lede">BGV Cloud builds the day's room assignments under the managers' own rules, puts each person's schedule and rooms on their phone, and times every clean and inspection. It already builds the department's schedule every morning, and it runs on a free plan. I'm asking for approval to make it the department's tool.</p>
   <p class="meta">Prepared by Hari Ulaganathan, Housekeeping, Grand Colorado on Peak 8 · December 2026</p>
   <div class="figs">
-    <div><b>5:00 AM</b><span>schedule built automatically</span></div>
-    <div><b>$0</b><span>a month on Cloudflare's free plan</span></div>
-    <div><b>~60</b><span>staff phones it is sized for</span></div>
-    <div><b>~245</b><span>rooms across 3 buildings</span></div>
-    <div><b>EN / ES</b><span>bilingual for the floor team</span></div>
+    <div><b>~1,900 h</b><span>a year of hand-assigning saved across 3 properties and the new building</span></div>
+    <div><b>~$48K</b><span>a year in staff time, at $25 an hour</span></div>
+    <div><b>$0</b><span>a month to run, on Cloudflare's free plan</span></div>
+    <div><b>121</b><span>staff accounts at Peak 8, 83 on today's roster</span></div>
+    <div><b>246</b><span>rooms across 3 buildings at Peak 8</span></div>
   </div>
+  <p class="note">The savings assume about 1.5 hours of hand-assigning each morning at each property, every day of the year, with the other properties close to Peak 8's size and the new building counted as half: 1.5 h &times; 365 days &times; 3.5 &asymp; 1,900 hours. Staff and room counts are from the app's database on 7 December 2026.</p>
   <figure class="shot">
     <div class="shot-pair">
       <img src="screenshots/signin-desktop.webp" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async" alt="BGV Cloud sign-in page on a computer: a mountain scene beside the username and password form, with a Spanish switch.">
@@ -741,14 +742,14 @@ a:hover{text-decoration-thickness:2px}
       <p>I have already built the standalone version. Rooms are marked only in the app, and it no longer reads from or depends on HotSOS. The plan is a test on the floor, a rehearsal, then a switch-over night. The old system is paused, not deleted, and retired only after two clean weeks.</p>
     </div>
     <div>
-      <p>I have also worked through what the department's real usage costs. It runs on Cloudflare's free plan, with built-in limits that keep it there, and it is sized for about 60 staff phones and 3 desk screens.</p>
+      <p>I have also worked through what the department's real usage costs. It runs on Cloudflare's free plan, with built-in limits that keep it there, and it is sized for all 121 staff accounts and 3 desk screens. Even with every account open through a whole shift, phones checking every 60 seconds would use about 65,000 requests a day, two thirds of the free allowance.</p>
     </div>
   </div>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th>What it uses</th><th>Free allowance</th><th>Expected use</th></tr></thead>
     <tbody>
-      <tr><td>Requests from phones</td><td>100,000 a day</td><td>Phones check one small version number every 60 seconds and download only when something changed. At a 20-second refresh, 60 phones through a shift would use about 97,000 a day, which is why the interval is 60.</td></tr>
+      <tr><td>Requests from phones</td><td>100,000 a day</td><td>Phones check one small version number every 60 seconds and download only when something changed. At a 20-second refresh, 121 phones through a shift would use about 196,000 a day, nearly twice the allowance; at 60 seconds it is about 65,000, which is why the interval is 60.</td></tr>
       <tr><td>Database writes</td><td>100,000 a day</td><td>About 400 room-status changes a day, 0.4% of the allowance.</td></tr>
       <tr><td>Photos</td><td>10 GB of storage</td><td>Photos are compressed to about 250 KB, up to 3 per send-back. Two days of photos come to about 40 MB, 0.4% of the allowance. Send-back photos are deleted after 48 hours and work-order photos 90 days after the fix.</td></tr>
       <tr><td>Misuse limits</td><td>Built in</td><td>At most 20 sign-in attempts a minute per network, and 60 changes a minute per account.</td></tr>
