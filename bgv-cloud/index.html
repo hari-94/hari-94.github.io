@@ -75,28 +75,64 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:500}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:no-preference){.token{animation:ride 9s linear infinite}}
 @keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+/* Polish: hero, active nav, reveal on scroll, back to top */
+.hero{background:radial-gradient(1200px 420px at 85% -10%,var(--blueSoft),transparent 70%),var(--bg)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.eyebrow span{background:var(--blue);color:#fff;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
+.hero h1{max-width:22ch}
+.figs b{color:var(--blue)}
+.role{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.role:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 12%,transparent)}
+#glance .role{border-top:3px solid var(--blue)}
+.nav a{position:relative;transition:background .2s,color .2s}
+.nav a.on{color:var(--blue);font-weight:600}
+.nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--blue)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;z-index:20}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:focus-visible{outline:3px solid var(--blueSoft);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .anim .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .anim .rv.in{opacity:1;transform:none}
+}
+@media print{.rv{opacity:1!important;transform:none!important}.totop,.progress{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div role="note" style="background:var(--blueSoft);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px">This page is kept live for your reference only and will be taken down soon for security reasons.</div>
 
-<header class="band"><div class="wrap">
-  <h1>BGV Cloud: every room assigned before the shift, every clean and inspection timed</h1>
-  <p class="lede">I'm asking for approval to make BGV Cloud the housekeeping department's scheduling tool. It replaces the shared Excel schedule and the morning's hand assignment with an automatic build, a phone app for each person, Teams alerts for each team, and timing for both room attendants and inspectors.</p>
+<header class="band hero"><div class="wrap">
+  <p class="eyebrow"><span>BGV Cloud</span> Housekeeping scheduling, built in-house</p>
+  <h1>Every room assigned by 5 AM. No Excel, no hand assignment.</h1>
+  <p class="lede">BGV Cloud builds the day's room assignments under the managers' own rules, puts each person's schedule and rooms on their phone, and times every clean and inspection. It already builds the department's schedule every morning, and it runs on a free plan. I'm asking for approval to make it the department's tool.</p>
   <p class="meta">Prepared by Hari Ulaganathan, Housekeeping, Grand Colorado on Peak 8 · December 2026</p>
   <div class="figs">
     <div><b>5:00 AM</b><span>schedule built automatically</span></div>
-    <div><b>5:30 AM</b><span>assignments land in HotSOS</span></div>
-    <div><b>2 min</b><span>room status refresh, all day</span></div>
+    <div><b>$0</b><span>a month on Cloudflare's free plan</span></div>
+    <div><b>~60</b><span>staff phones it is sized for</span></div>
     <div><b>~245</b><span>rooms across 3 buildings</span></div>
     <div><b>EN / ES</b><span>bilingual for the floor team</span></div>
   </div>
 </div></header>
 
+
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#tour">App tour</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
+  <a href="#glance">At a glance</a><a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#engine">Assignment engine</a><a href="#tour">App tour</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#standalone">Standalone</a><a href="#support">Rollout &amp; support</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
 </div></nav>
+
+<section class="band alt" id="glance" aria-labelledby="glance-h"><div class="wrap">
+  <h2 id="glance-h">At a glance</h2>
+  <div class="roles">
+    <div class="role"><h3>The problem</h3><p>Rooms are assigned by hand every morning, the schedule lives in one shared Excel sheet that everyone can see, and nobody can see how long cleaning or inspection takes.</p></div>
+    <div class="role"><h3>What BGV Cloud does</h3><p>Builds the day's room assignments at 5 AM under the managers' rules, gives each person their own schedule and rooms on their phone, and times every clean and inspection.</p></div>
+    <div class="role"><h3>Already working</h3><p>The working version builds the department's schedule every morning, and the team uses it to see their days and rooms. The new version was rebuilt beside it and checked against real past days.</p></div>
+    <div class="role"><h3>Cost</h3><p>$0 a month on Cloudflare's free plan, with tools the hotel already licenses. If it ever outgrew the free plan, the paid plan is $5 a month.</p></div>
+    <div class="role"><h3>Risk</h3><p>Rollout runs beside the current system, which is paused, not deleted, so it can be switched back. Access follows each person's role, and the only guest detail kept is a name on a room card.</p></div>
+    <div class="role"><h3>What I'm asking</h3><p>Approval to make it the department's scheduling and room-tracking tool. <a href="#next">The full ask</a>, and an offer to show it to you live.</p></div>
+  </div>
+</div></section>
 
 <section class="band route" aria-labelledby="route-h"><div class="wrap">
   <h2 id="route-h">A housekeeping morning, end to end, with nobody assigning rooms by hand</h2>
@@ -129,7 +165,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <tbody>
       <tr><td>Seeing your schedule</td><td class="now">Everyone opens one shared Excel sheet each day, and sees everyone else's schedule too. When someone sees that a coworker they prefer to work with is off, they sometimes don't come in either. This keeps happening.</td><td>Each person signs in on their phone and sees their own week and their own rooms. Only managers and that day's lead inspectors see the whole team.</td></tr>
       <tr><td>Assigning rooms</td><td class="now">Every morning someone sits down and assigns each room by hand.</td><td>The schedule builds itself at 5 AM from the day's report. Hard rules are enforced: no split guest apartments, a cap on minutes per chart, no chart across buildings that don't connect. Light work and Daily Service rotate fairly.</td></tr>
-      <tr><td>The room system</td><td class="now">HotSOS looks dated and its menus take many steps to navigate.</td><td>A simple bilingual phone app: tap a room to start it, tap again when it's done. The app still writes to HotSOS, so nothing the hotel relies on changes.</td></tr>
+      <tr><td>The room system</td><td class="now">HotSOS looks dated and its menus take many steps to navigate.</td><td>A simple bilingual phone app: tap a room to start it, tap again when it's done. Until the standalone switch, the app still writes to HotSOS, so nothing the hotel relies on changes during the move.</td></tr>
       <tr><td>Inspectors</td><td class="now">There is no place to assign an inspector to a room, and no way to see how long inspections take.</td><td>Every Full Clean chart names its inspector. The app records when a room was cleaned and when it was inspected, and the wait between the two.</td></tr>
       <tr><td>Timing</td><td class="now">Nobody can see how long rooms take, or whether they were marked late.</td><td>Start, done and inspected times for every room. The report flags rooms marked done and started within 3 minutes, rooms left open far past their minutes, and inspections more than an hour after cleaning.</td></tr>
       <tr><td>Telling the teams</td><td class="now">Word of mouth and the shared sheet.</td><td>Each team's Teams chat gets a card each morning, and staff get alerts in the app when their schedule changes.</td></tr>
@@ -305,7 +341,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       <tr><td>Database</td><td>Cloudflare D1 (SQLite)</td><td>Schedules, room status, people, shifts, accounts, inspections.</td></tr>
       <tr><td>Protection</td><td>Cloudflare Turnstile, rate limiting</td><td>Blocks bots and repeated password guesses at sign-in.</td></tr>
       <tr><td>Scheduling engine</td><td>Python, Google OR-Tools</td><td>Packs Full Clean charts under the hard rules, then an exact solver checks for fewer, tighter charts.</td></tr>
-      <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status; the app pushes assignments back into HotSOS.</td></tr>
+      <tr><td>Hotel systems</td><td>HotSOS, the 5 AM dashboard report, the arrival report</td><td>The source of rooms and status today; the app pushes assignments back into HotSOS. Not needed once the standalone version is live.</td></tr>
       <tr><td>Microsoft 365</td><td>Power Automate, Teams, SharePoint, OneDrive, Excel Office Script, Outlook</td><td>Teams cards to each team, staff sheet sync, task sheet updates, alert emails.</td></tr>
       <tr><td>Quality</td><td>GitHub, GitHub Actions, Vitest, Biome, pytest</td><td>Every change runs the web, agent and tools test suites before it ships.</td></tr>
       <tr><td>Before the move</td><td>Streamlit, Streamlit Cloud, Supabase (Postgres)</td><td>The first version, still used as the reference the new one is checked against.</td></tr>
@@ -401,7 +437,32 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <p class="note">Photos are stored privately with no public link, and each viewing link expires in an hour.</p>
 </div></section>
 
-<section class="band alt" id="speed" aria-labelledby="speed-h"><div class="wrap">
+<section class="band alt" id="support" aria-labelledby="sup-h"><div class="wrap">
+  <h2 id="sup-h">How it would roll out, and what happens if something breaks</h2>
+  <div class="two">
+    <div>
+      <h3>Rollout and training</h3>
+      <ol class="steps">
+        <li><b>Floor test.</b> The standalone version runs on the floor beside the current system.</li>
+        <li><b>Rehearsal.</b> A full practice switch-over before the real one.</li>
+        <li><b>Switch-over night.</b> The department moves to BGV Cloud for the next morning.</li>
+        <li><b>Two clean weeks.</b> The old system stays paused, not deleted, and is retired only after two clean weeks.</li>
+      </ol>
+      <p>Each team gets a short walkthrough. Every screen a housekeeper sees is in English and Spanish, and most of the team only uses My Home and My Rooms.</p>
+    </div>
+    <div>
+      <h3>If something breaks, or I'm not there</h3>
+      <ul>
+        <li><b>It reports on itself.</b> The Stats tab shows every part that runs the morning as OK, look at this, or broken, with what to do, and alert emails go out if something stops.</li>
+        <li><b>It recovers on its own</b> from network drops on the office PC.</li>
+        <li><b>It can move to the hotel's own accounts.</b> A written runbook moves the office PC, the Teams flows and the logins to a new account in about an hour.</li>
+        <li><b>It is documented and tested.</b> The code, its design notes and over 250 automated tests live in GitHub, so another developer can pick it up.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
   <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
   <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
   <div class="roles">
@@ -417,7 +478,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
-<section class="band" id="security" aria-labelledby="sec-h"><div class="wrap">
+<section class="band alt" id="security" aria-labelledby="sec-h"><div class="wrap">
   <h2 id="sec-h">Guest data is limited to names, and access follows each person's role</h2>
   <div class="two">
     <ul>
@@ -426,18 +487,18 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       <li><b>Roles:</b> attendants see only their own rooms and week; inspectors see their team; managers, the front desk and engineering each see their own area.</li>
     </ul>
     <ul>
-      <li><b>Hotel logins:</b> the HotSOS password lives in the office PC's Windows Credential Manager, never in a file or in the code.</li>
       <li><b>Teams addresses:</b> treated like passwords, shown cut short, with the last three kept so a change can be undone.</li>
       <li><b>Records:</b> sign-ins and every room change are logged with who made them and when.</li>
     </ul>
   </div>
 </div></section>
 
-<section class="band alt" id="next" aria-labelledby="next-h"><div class="wrap">
+<section class="band" id="next" aria-labelledby="next-h"><div class="wrap">
   <h2 id="next-h">What I'm asking for</h2>
   <div class="ask">
     <p>Approval to use BGV Cloud as the department's schedule and room-tracking tool, in place of the shared Excel schedule and hand assignment, and to move it to the <a href="#standalone">standalone version</a> when the hotel is ready.</p>
     <p>Next on the list once approved: inspection checklists that score each room, photo storage for engineering work orders, and a short walkthrough for each team.</p>
+    <p>I would be glad to show it to you running, live, at a time that suits you.</p>
     <p>I would also be grateful to be considered for a role. If there is a place for me, I would be glad to look after BGV Cloud across our properties: managing user accounts and access, keeping it improved and up to date, and adding what each team needs next.</p>
   </div>
 </div></section>
@@ -446,5 +507,44 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <p>BGV Cloud was designed and built by Hari Ulaganathan for the Housekeeping department. Diagrams are drawn from the app's code, and the database map shows table structure only; no staff or guest data appears on this page.</p>
 </div></footer>
 
+<div class="progress" aria-hidden="true"></div>
+<button class="totop" type="button" aria-label="Back to top">&uarr;</button>
+<script>
+(()=>{
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window;
+  const items = document.querySelectorAll('.band h2, .band > .wrap > p, .figs > div, .role, .diagram, .scroll > table, .steps li, .two > div, .ask');
+  if (motion) {
+    document.documentElement.classList.add('anim');
+    const groups = new Map();
+    items.forEach(el => {
+      el.classList.add('rv');
+      const k = el.parentElement; const n = groups.get(k) || 0; groups.set(k, n + 1);
+      el.style.setProperty('--d', Math.min(n, 6) * 0.07 + 's');
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
+    items.forEach(el => io.observe(el));
+  }
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const on = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const hit = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', hit);
+        if (hit) { a.setAttribute('aria-current', 'true'); const bar = a.parentElement; const x = a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2; bar.scrollTo({left: x, behavior: motion ? 'smooth' : 'auto'}); }
+        else a.removeAttribute('aria-current');
+      });
+    }), {rootMargin: '-45% 0px -50% 0px'});
+    secs.forEach(s => on.observe(s));
+  }
+  const bar = document.querySelector('.progress'), top = document.querySelector('.totop');
+  let ticking = false;
+  const upd = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; const f = max > 0 ? h.scrollTop / max : 0; bar.style.transform = 'scaleX(' + f + ')'; top.classList.toggle('show', h.scrollTop > 700); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
+  upd();
+  top.addEventListener('click', () => scrollTo({top: 0, behavior: motion ? 'smooth' : 'auto'}));
+})();
+</script>
 </body>
 </html>
