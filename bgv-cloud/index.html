@@ -15,9 +15,7 @@
    COLOUR cool slate neutrals, harbour navy as the brand, one teal accent for links and key figures; room-status hues only where they mean status
    TYPE Spectral for headings, Inter for text
    LAYOUT title and ask across the top, route full width beneath; sections stack on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16202e,#e6ebf2);--soft:light-dark(#526071,#a2adbd);--line:light-dark(#dde3eb,#283345);--panel:light-dark(#f4f6f9,#161d2b);--blue:light-dark(#1b365d,#a9c2ea);--onBlue:light-dark(#ffffff,#0f1420);--blueSoft:light-dark(#e6edf7,#1c2a44);--accent:light-dark(#0b6e70,#5cc8c0);--routeBg:light-dark(#1b365d,#172a4a);--amber:light-dark(#9a5b00,#f0b45a);--green:light-dark(#1c6e42,#6fd39a);--grey:light-dark(#5f6b7a,#9aa5b4)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fffdf9;--ink:#1c2434;--soft:#556070;--line:#ebe4d8;--panel:#f8f4ec;--blue:#1e4fa3;--blueDeep:#173d82;--onBlue:#ffffff;--blueSoft:#eaf0fc;--accent:#0c716a;--accentSoft:#e3f4f1;--coral:#b83c0b;--coralSoft:#fff1e6;--routeBg:#173d82;--amber:#a35a00;--green:#1a7a46;--grey:#5f6b7a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -39,7 +37,7 @@ p{margin:0 0 12px;max-width:68ch}
 .figs div{padding:14px 16px 14px 0}
 .figs b{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;white-space:nowrap}
 .figs span{color:var(--soft);font-size:14px}
-.route{background:var(--routeBg);color:#fff}
+.route{background:linear-gradient(120deg,#132f66 0%,var(--routeBg) 45%,#1e4fa3 100%);color:#fff}
 .route h2{color:#fff;font-size:22px;margin-bottom:4px}
 .route p{color:#d3deee;font-size:15px}
 .scroll{overflow-x:auto}
@@ -101,7 +99,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .gloss div{border-bottom:1px solid var(--line);padding:8px 0}
 .gloss dt{font-weight:600}
 .gloss dd{margin:2px 0 0;color:var(--soft);font-size:15px}
-.about{max-width:72ch}
+.about{max-width:1100px}.about>p{max-width:72ch}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn{display:inline-block;background:var(--blue);color:var(--onBlue);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:99px;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--blue) 25%,transparent)}
@@ -195,6 +193,113 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .shot-wide{max-width:1100px}
 .tabx-panel .shot{margin-top:18px}
 @media(max-width:600px){.shot-pair{grid-template-columns:minmax(0,1fr)}.shot-pair img+img,.shot-pair .ph{max-width:240px;margin-inline:auto}}
+/* Visuals built from the page's own content */
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic-b{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:var(--blueSoft);color:var(--blue)}
+.ic-b.teal{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.ic-b.amber{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.ic-b.green{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.ic-b.grey{background:color-mix(in srgb,var(--grey) 15%,transparent);color:var(--grey)}
+.viz{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(16px,2.4vw,28px);max-width:1100px}
+.alt .viz{background:var(--bg)}
+.viz figcaption{margin-top:14px}
+.flow{display:flex;align-items:stretch}
+.flow .node{flex:1 1 0;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.alt .flow .node{background:var(--panel)}
+.flow .node b{display:block;font-size:15.5px;line-height:1.3}
+.flow .node span{display:block;color:var(--soft);font-size:13.5px;line-height:1.45;margin-top:3px}
+.flow .node.hl{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.flow .link{flex:0 0 clamp(44px,5.5vw,96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--soft);font-size:12px;line-height:1.3;text-align:center;padding:0 6px}
+.flow .link i{display:block;position:relative;width:100%;height:2px;background:var(--accent)}
+.flow .link i::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--accent);border-right:0}
+.flow .link.two i::before{content:"";position:absolute;left:-2px;top:-5px;border:6px solid transparent;border-right:9px solid var(--accent);border-left:0}
+.flow .link.idea i{background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 12px)}
+@media(max-width:860px){
+  .flow{flex-direction:column}
+  .flow .node{flex-direction:row;align-items:center;gap:14px;padding:12px 14px}
+  .flow .link{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 0 6px 34px;text-align:left}
+  .flow .link i{width:2px;height:24px;flex:none}
+  .flow .link i::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--accent);border-bottom:0}
+  .flow .link.two i::before{left:-5px;top:-2px;border:6px solid transparent;border-bottom:9px solid var(--accent);border-top:0}
+  .flow .link.idea i{background:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 10px)}
+}
+.road .node:nth-child(1) .ic-b{background:color-mix(in srgb,var(--grey) 15%,transparent);color:var(--grey)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.alt .tile{background:var(--panel)}
+.tile b{font:600 clamp(26px,3vw,34px)/1.05 Spectral,Georgia,serif;color:var(--accent)}
+.tile span{color:var(--soft);font-size:14px;line-height:1.45}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.cmp>div{display:flex;flex-direction:column;gap:12px}
+.cmp h4{display:flex;align-items:center;gap:10px;margin:0;font-size:15.5px}
+.cmp svg{display:block;width:100%;height:auto}
+.cmp p{margin:0;color:var(--soft);font-size:14px}
+.cmp .pf{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.alt .cmp .pf{fill:var(--panel)}
+.cmp .hd{fill:var(--blueSoft)}
+.cmp .nm{fill:var(--line)}
+.cmp .s1{fill:var(--accent);opacity:.75}
+.cmp .s2{fill:var(--amber);opacity:.7}
+.cmp .ln{stroke:var(--line);stroke-width:1}
+.cmp .me{fill:color-mix(in srgb,var(--accent) 16%,transparent);stroke:var(--accent);stroke-width:1.2}
+.cmp .rm{fill:var(--blueSoft);stroke:var(--blue);stroke-width:1}
+.cmp .eye{fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round}
+@media(max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.scope{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.scope svg{display:block;width:100%;max-width:440px;height:auto}
+.scope .r1{fill:var(--blueSoft);stroke:var(--blue);stroke-width:1.5}
+.scope .r2{fill:color-mix(in srgb,var(--accent) 14%,var(--bg));stroke:var(--accent);stroke-width:1.5}
+.scope .r3{fill:var(--blue)}
+.scope text{font:15px Inter,system-ui,sans-serif;fill:var(--ink)}
+.scope text.b{font-weight:600}
+.scope text.w{fill:var(--onBlue)}
+.scope ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.scope li{display:flex;gap:14px;align-items:flex-start}
+.scope li b{display:block}
+.scope li span{color:var(--soft);font-size:14px;line-height:1.45}
+@media(max-width:760px){.scope{grid-template-columns:minmax(0,1fr)}}
+#glance .facts h3,.lanes h3{display:flex;align-items:center;gap:12px}
+#glance .facts h3 .ic-b,.lanes h3 .ic-b{width:38px;height:38px;border-radius:10px}
+#glance .facts h3 .ic,.lanes h3 .ic{width:21px;height:21px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14.5px}
+.chip .ic-b{width:32px;height:32px;border-radius:99px}
+.chip .ic{width:18px;height:18px}
+/* Light theme: warm white, royal blue, teal links, coral highlights */
+html{background:var(--bg)}
+.hero{background:radial-gradient(900px 380px at 88% -8%,var(--blueSoft),transparent 70%),radial-gradient(700px 320px at 0% 105%,var(--coralSoft),transparent 70%),var(--bg)}
+.alt{background:linear-gradient(180deg,var(--panel),#fbf8f2)}
+.band:not(.route):not(.hero):not(footer) h2::before{content:"";display:block;width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--accent) 60%,var(--coral));margin-bottom:16px}
+.figs{border-color:color-mix(in srgb,var(--blue) 18%,var(--line))}
+.figs b,.tile b,.grow-row b{color:var(--coral)}
+.tabx-kicker span,.lanes>div::before{color:var(--coral)}
+.lanes>div::before{border-bottom-color:var(--coral)}
+.eyebrow span{background:linear-gradient(90deg,var(--blue),var(--blueDeep))}
+.btn{background:var(--blue)}
+.btn:hover{background:var(--blueDeep);box-shadow:0 8px 20px -6px color-mix(in srgb,var(--blue) 45%,transparent)}
+.ask{background:linear-gradient(90deg,var(--coralSoft),color-mix(in srgb,var(--coralSoft) 30%,transparent));border-left-color:var(--coral);border-radius:0 14px 14px 0;padding:18px 22px}
+.ask>*:last-child{margin-bottom:0}
+.tech>summary{color:var(--blue)}
+.progress{background:linear-gradient(90deg,var(--blue),var(--accent),var(--coral))}
+.steps li::before{background:var(--blue)}
+.st{background:var(--bg)}
+th{border-bottom-color:var(--blue)}
+.stack td:first-child{color:var(--blue)}
+.now{color:var(--soft)}
+.shot img{border-color:#e3dccf;background:#fff;box-shadow:0 1px 2px rgb(30 40 70 / .06),0 14px 34px -16px rgb(30 40 70 / .38)}
+.viz{background:#fff;border-color:var(--line);box-shadow:0 10px 30px -22px rgb(30 40 70 / .35)}
+.alt .viz{background:#fff}
+.flow .node,.alt .flow .node,.tile,.alt .tile{background:var(--bg)}
+.flow .node{border-color:#ece5da}
+.diagram{background:#fff;box-shadow:0 10px 30px -22px rgb(30 40 70 / .35)}
+.grow-bar i{background:linear-gradient(90deg,var(--blue),var(--accent))}
+.chip{background:#fff}
+@media(min-width:1180px){
+  .nav{background:linear-gradient(180deg,#fff,var(--panel))}
+  .nav a.on{color:var(--blue);font-weight:600;border-left-color:var(--coral);background:linear-gradient(90deg,var(--blueSoft),transparent)}
+  .nav-home{color:var(--blue)!important}
+}
+@media(max-width:1179px){.nav a.on{background:var(--blueSoft)}.nav a.on::after{background:var(--coral)}}
 /* Links: one teal accent, calm underline */
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -203,6 +308,7 @@ a:hover{text-decoration-thickness:2px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol><symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.6-1.3-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.4A3.3 3.3 0 0 0 7 18z"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4.3L20 15M20 20v-5h-5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 1.6 4 2.4 6 2.4s4-.8 6-2.4v-5M22 9v6"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3h12v18M3 21h18"/><circle cx="14.5" cy="12" r=".9"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 3l-7.5 7.5M8 10l6 6-2.5 5.5C8 20 5 17.5 3 14.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 5L21 12l-9 9-3-3 9-9-1.5-1.6a4 4 0 0 1-1-1.9zM3 21l4-4"/></symbol></defs></svg>
 <div role="note" style="background:var(--blueSoft);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px">This page is kept live for your reference only and will be taken down soon for security reasons.</div>
 
 <header class="band hero"><div class="wrap">
@@ -239,12 +345,12 @@ a:hover{text-decoration-thickness:2px}
 <section class="band alt" id="glance" aria-labelledby="glance-h"><div class="wrap">
   <h2 id="glance-h">At a glance</h2>
   <div class="facts">
-    <div><h3>The problem</h3><p>Rooms are assigned by hand every morning, the schedule lives in one shared Excel sheet that everyone can see, and nobody can see how long cleaning or inspection takes.</p></div>
-    <div><h3>What BGV Cloud does</h3><p>Builds the day's room assignments at 5 AM under the managers' rules, gives each person their own schedule and rooms on their phone, and times every clean and inspection.</p></div>
-    <div><h3>Already working</h3><p>The working version builds the department's schedule every morning, and the team uses it to see their days and rooms. The new version was rebuilt beside it and checked against real past days.</p></div>
-    <div><h3>Cost</h3><p>$0 a month on Cloudflare's free plan, with tools the hotel already licenses. If it ever outgrew the free plan, the paid plan is $5 a month.</p></div>
-    <div><h3>Risk</h3><p>Rollout runs beside the current system, which is paused, not deleted, so it can be switched back. Access follows each person's role, and the only guest detail kept is a name on a room card.</p></div>
-    <div><h3>What I'm asking</h3><p>Approval to make it the department's scheduling and room-tracking tool. <a href="#next">The full ask</a>, and an offer to show it to you live.</p></div>
+    <div><h3><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span>The problem</h3><p>Rooms are assigned by hand every morning, the schedule lives in one shared Excel sheet that everyone can see, and nobody can see how long cleaning or inspection takes.</p></div>
+    <div><h3><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>What BGV Cloud does</h3><p>Builds the day's room assignments at 5 AM under the managers' rules, gives each person their own schedule and rooms on their phone, and times every clean and inspection.</p></div>
+    <div><h3><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Already working</h3><p>The working version builds the department's schedule every morning, and the team uses it to see their days and rooms. The new version was rebuilt beside it and checked against real past days.</p></div>
+    <div><h3><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-dollar"/></svg></span>Cost</h3><p>$0 a month on Cloudflare's free plan, with tools the hotel already licenses. If it ever outgrew the free plan, the paid plan is $5 a month.</p></div>
+    <div><h3><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>Risk</h3><p>Rollout runs beside the current system, which is paused, not deleted, so it can be switched back. Access follows each person's role, and the only guest detail kept is a name on a room card.</p></div>
+    <div><h3><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>What I'm asking</h3><p>Approval to make it the department's scheduling and room-tracking tool. <a href="#next">The full ask</a>, and an offer to show it to you live.</p></div>
   </div>
 </div></section>
 
@@ -257,13 +363,13 @@ a:hover{text-decoration-thickness:2px}
     <path id="rail" d="M60 110 H1040" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
     <circle class="token" r="9" fill="#5cc8c0" style="offset-path:path('M60 110 H1040')"/>
     <g fill="#fff" font-size="13">
-      <g><circle cx="60" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="60" y="152" text-anchor="middle">Daily report</text><text x="60" y="170" text-anchor="middle" opacity=".8">arrives by email</text></g>
-      <g><circle cx="225" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="225" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="225" y="152" text-anchor="middle">Schedule built</text><text x="225" y="170" text-anchor="middle" opacity=".8">rules, fair share</text><text x="225" y="188" text-anchor="middle" opacity=".8">inspector per chart</text></g>
-      <g><circle cx="390" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="390" y="66" text-anchor="middle" font-weight="600" font-size="15">5:30</text><text x="390" y="152" text-anchor="middle">Pushed to HotSOS</text><text x="390" y="170" text-anchor="middle" opacity=".8">no typing it in</text></g>
-      <g><circle cx="555" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="555" y="66" text-anchor="middle" font-weight="600" font-size="15">7:30</text><text x="555" y="152" text-anchor="middle">Teams alerts</text><text x="555" y="170" text-anchor="middle" opacity=".8">one card per team chat</text></g>
-      <g><circle cx="720" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="720" y="66" text-anchor="middle" font-weight="600" font-size="15">10:00</text><text x="720" y="152" text-anchor="middle">Attendant works rooms</text><text x="720" y="170" text-anchor="middle" opacity=".8">own rooms only, in order</text></g>
-      <g><circle cx="885" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="885" y="66" text-anchor="middle" font-weight="600" font-size="15">all day</text><text x="885" y="152" text-anchor="middle">Inspector signs off</text><text x="885" y="170" text-anchor="middle" opacity=".8">assigned per chart</text></g>
-      <g><circle cx="1040" cy="110" r="16" fill="#1b365d" stroke="#fff" stroke-width="4"/><text x="1040" y="66" text-anchor="middle" font-weight="600" font-size="15">report</text><text x="1040" y="152" text-anchor="middle">Every step timed</text><text x="1040" y="170" text-anchor="middle" opacity=".8">clean and inspection</text></g>
+      <g><circle cx="60" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="60" y="152" text-anchor="middle">Daily report</text><text x="60" y="170" text-anchor="middle" opacity=".8">arrives by email</text></g>
+      <g><circle cx="225" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="225" y="66" text-anchor="middle" font-weight="600" font-size="15">5:00</text><text x="225" y="152" text-anchor="middle">Schedule built</text><text x="225" y="170" text-anchor="middle" opacity=".8">rules, fair share</text><text x="225" y="188" text-anchor="middle" opacity=".8">inspector per chart</text></g>
+      <g><circle cx="390" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="390" y="66" text-anchor="middle" font-weight="600" font-size="15">5:30</text><text x="390" y="152" text-anchor="middle">Pushed to HotSOS</text><text x="390" y="170" text-anchor="middle" opacity=".8">no typing it in</text></g>
+      <g><circle cx="555" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="555" y="66" text-anchor="middle" font-weight="600" font-size="15">7:30</text><text x="555" y="152" text-anchor="middle">Teams alerts</text><text x="555" y="170" text-anchor="middle" opacity=".8">one card per team chat</text></g>
+      <g><circle cx="720" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="720" y="66" text-anchor="middle" font-weight="600" font-size="15">10:00</text><text x="720" y="152" text-anchor="middle">Attendant works rooms</text><text x="720" y="170" text-anchor="middle" opacity=".8">own rooms only, in order</text></g>
+      <g><circle cx="885" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="885" y="66" text-anchor="middle" font-weight="600" font-size="15">all day</text><text x="885" y="152" text-anchor="middle">Inspector signs off</text><text x="885" y="170" text-anchor="middle" opacity=".8">assigned per chart</text></g>
+      <g><circle cx="1040" cy="110" r="16" fill="#132f66" stroke="#fff" stroke-width="4"/><text x="1040" y="66" text-anchor="middle" font-weight="600" font-size="15">report</text><text x="1040" y="152" text-anchor="middle">Every step timed</text><text x="1040" y="170" text-anchor="middle" opacity=".8">clean and inspection</text></g>
     </g>
     <text x="555" y="232" fill="#d3deee" font-size="13" text-anchor="middle">Room status is read back from HotSOS every 2 minutes, so the phones, the boards and the front desk all see the same thing.</text>
   </svg>
@@ -273,6 +379,7 @@ a:hover{text-decoration-thickness:2px}
 <section class="band" id="case" aria-labelledby="case-h"><div class="wrap">
   <h2 id="case-h">Today's process costs a supervisor's morning and still leaves gaps nobody can see</h2>
   <p>Four problems repeat across the department. Each row shows what happens now and what BGV Cloud does instead.</p>
+  <figure class="viz"><div class="cmp"><div><h4><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg></span>Today: one shared sheet</h4><svg viewBox="0 0 320 186" role="img" aria-label="One shared spreadsheet with every person's week visible to everyone."><rect class="pf" x="10" y="24" width="300" height="156" rx="10"/><rect class="hd" x="11" y="25" width="298" height="15" rx="9"/><path class="ln" d="M72.0 34V178"/><path class="ln" d="M105.5 34V178"/><path class="ln" d="M139.0 34V178"/><path class="ln" d="M172.5 34V178"/><path class="ln" d="M206.0 34V178"/><path class="ln" d="M239.5 34V178"/><path class="ln" d="M273.0 34V178"/><path class="ln" d="M306.5 34V178"/><path class="ln" d="M12 42H308"/><path class="ln" d="M12 59H308"/><path class="ln" d="M12 76H308"/><path class="ln" d="M12 93H308"/><path class="ln" d="M12 110H308"/><path class="ln" d="M12 127H308"/><path class="ln" d="M12 144H308"/><path class="ln" d="M12 161H308"/><path class="ln" d="M12 178H308"/><rect class="nm" x="20" y="46" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="45" width="25" height="9" rx="3"/><rect class="s1" x="109.5" y="45" width="25" height="9" rx="3"/><rect class="s2" x="143.0" y="45" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="45" width="25" height="9" rx="3"/><rect class="s1" x="210.0" y="45" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="45" width="25" height="9" rx="3"/><rect class="s1" x="277.0" y="45" width="25" height="9" rx="3"/><rect class="nm" x="20" y="63" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="62" width="25" height="9" rx="3"/><rect class="s1" x="109.5" y="62" width="25" height="9" rx="3"/><rect class="s1" x="143.0" y="62" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="62" width="25" height="9" rx="3"/><rect class="s1" x="210.0" y="62" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="62" width="25" height="9" rx="3"/><rect class="nm" x="20" y="80" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="79" width="25" height="9" rx="3"/><rect class="s1" x="109.5" y="79" width="25" height="9" rx="3"/><rect class="s2" x="143.0" y="79" width="25" height="9" rx="3"/><rect class="s2" x="210.0" y="79" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="79" width="25" height="9" rx="3"/><rect class="nm" x="20" y="97" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="96" width="25" height="9" rx="3"/><rect class="s1" x="143.0" y="96" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="96" width="25" height="9" rx="3"/><rect class="s1" x="210.0" y="96" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="96" width="25" height="9" rx="3"/><rect class="nm" x="20" y="114" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="113" width="25" height="9" rx="3"/><rect class="s2" x="109.5" y="113" width="25" height="9" rx="3"/><rect class="s2" x="143.0" y="113" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="113" width="25" height="9" rx="3"/><rect class="s1" x="210.0" y="113" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="113" width="25" height="9" rx="3"/><rect class="s1" x="277.0" y="113" width="25" height="9" rx="3"/><rect class="nm" x="20" y="131" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="130" width="25" height="9" rx="3"/><rect class="s2" x="109.5" y="130" width="25" height="9" rx="3"/><rect class="s1" x="143.0" y="130" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="130" width="25" height="9" rx="3"/><rect class="s2" x="210.0" y="130" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="130" width="25" height="9" rx="3"/><rect class="s1" x="277.0" y="130" width="25" height="9" rx="3"/><rect class="nm" x="20" y="148" width="40" height="7" rx="3.5"/><rect class="s2" x="109.5" y="147" width="25" height="9" rx="3"/><rect class="s1" x="143.0" y="147" width="25" height="9" rx="3"/><rect class="s2" x="176.5" y="147" width="25" height="9" rx="3"/><rect class="s1" x="210.0" y="147" width="25" height="9" rx="3"/><rect class="nm" x="20" y="165" width="40" height="7" rx="3.5"/><rect class="s1" x="76.0" y="164" width="25" height="9" rx="3"/><rect class="s1" x="143.0" y="164" width="25" height="9" rx="3"/><rect class="s1" x="176.5" y="164" width="25" height="9" rx="3"/><rect class="s1" x="243.5" y="164" width="25" height="9" rx="3"/><rect class="s1" x="277.0" y="164" width="25" height="9" rx="3"/><g transform="translate(150 4)"><path class="eye" d="M0 9s4-6 10-6 10 6 10 6-4 6-10 6S0 9 0 9z"/><circle class="eye" cx="10" cy="9" r="2.6"/></g><g transform="translate(190 4)"><path class="eye" d="M0 9s4-6 10-6 10 6 10 6-4 6-10 6S0 9 0 9z"/><circle class="eye" cx="10" cy="9" r="2.6"/></g><g transform="translate(230 4)"><path class="eye" d="M0 9s4-6 10-6 10 6 10 6-4 6-10 6S0 9 0 9z"/><circle class="eye" cx="10" cy="9" r="2.6"/></g><g transform="translate(270 4)"><path class="eye" d="M0 9s4-6 10-6 10 6 10 6-4 6-10 6S0 9 0 9z"/><circle class="eye" cx="10" cy="9" r="2.6"/></g></svg><p>Everyone opens the same Excel sheet and sees every row, so everyone knows who else is off.</p></div><div><h4><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>With BGV Cloud: one phone each</h4><svg viewBox="0 0 320 186" role="img" aria-label="Three phones, each showing only its own person's week and rooms."><rect class="pf" x="14" y="6" width="84" height="174" rx="13"/><rect class="hd" x="22" y="18" width="68" height="18" rx="5"/><rect class="me" x="19" y="46" width="74" height="22" rx="6"/><rect class="s1" x="22.0" y="52" width="8" height="10" rx="2"/><rect class="s1" x="32.2" y="52" width="8" height="10" rx="2"/><rect class="s1" x="42.4" y="52" width="8" height="10" rx="2"/><rect class="s1" x="52.6" y="52" width="8" height="10" rx="2"/><rect class="s1" x="62.8" y="52" width="8" height="10" rx="2"/><rect class="s1" x="73.0" y="52" width="8" height="10" rx="2"/><rect class="s1" x="83.2" y="52" width="8" height="10" rx="2"/><rect class="rm" x="22" y="78" width="68" height="16" rx="5"/><rect class="rm" x="22" y="100" width="68" height="16" rx="5"/><rect class="rm" x="22" y="122" width="68" height="16" rx="5"/><rect class="rm" x="22" y="144" width="68" height="16" rx="5"/><rect class="pf" x="118" y="6" width="84" height="174" rx="13"/><rect class="hd" x="126" y="18" width="68" height="18" rx="5"/><rect class="me" x="123" y="46" width="74" height="22" rx="6"/><rect class="s1" x="126.0" y="52" width="8" height="10" rx="2"/><rect class="s1" x="136.2" y="52" width="8" height="10" rx="2"/><rect class="s1" x="146.4" y="52" width="8" height="10" rx="2"/><rect class="s1" x="156.6" y="52" width="8" height="10" rx="2"/><rect class="s1" x="166.8" y="52" width="8" height="10" rx="2"/><rect class="s1" x="177.0" y="52" width="8" height="10" rx="2"/><rect class="s2" x="187.2" y="52" width="8" height="10" rx="2"/><rect class="rm" x="126" y="78" width="68" height="16" rx="5"/><rect class="rm" x="126" y="100" width="68" height="16" rx="5"/><rect class="rm" x="126" y="122" width="68" height="16" rx="5"/><rect class="rm" x="126" y="144" width="68" height="16" rx="5"/><rect class="pf" x="222" y="6" width="84" height="174" rx="13"/><rect class="hd" x="230" y="18" width="68" height="18" rx="5"/><rect class="me" x="227" y="46" width="74" height="22" rx="6"/><rect class="s1" x="230.0" y="52" width="8" height="10" rx="2"/><rect class="s2" x="240.2" y="52" width="8" height="10" rx="2"/><rect class="s2" x="250.4" y="52" width="8" height="10" rx="2"/><rect class="s2" x="260.6" y="52" width="8" height="10" rx="2"/><rect class="s2" x="270.8" y="52" width="8" height="10" rx="2"/><rect class="s2" x="281.0" y="52" width="8" height="10" rx="2"/><rect class="s1" x="291.2" y="52" width="8" height="10" rx="2"/><rect class="rm" x="230" y="78" width="68" height="16" rx="5"/><rect class="rm" x="230" y="100" width="68" height="16" rx="5"/><rect class="rm" x="230" y="122" width="68" height="16" rx="5"/><rect class="rm" x="230" y="144" width="68" height="16" rx="5"/></svg><p>Each phone shows only that person's week and today's rooms, in the order to clean them.</p></div></div><figcaption>The change in one picture. Drawn shapes, not real schedules.</figcaption></figure>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th>Area</th><th>Today</th><th>With BGV Cloud</th></tr></thead>
@@ -291,18 +398,13 @@ a:hover{text-decoration-thickness:2px}
 <section class="band alt" id="workflow" aria-labelledby="wf-h"><div class="wrap">
   <h2 id="wf-h">Each person sees only the part of the day that is theirs</h2>
   <p>A room moves along one road, and the phone page, the boards and the reports all read the same status.</p>
-  <div class="states" aria-label="Room states">
-    <span class="st" style="color:var(--grey)"><i></i>Pending</span><span class="arr">→</span>
-    <span class="st" style="color:var(--amber)"><i></i>Cleaning started</span><span class="arr">→</span>
-    <span class="st" style="color:var(--blue)"><i></i>Cleaning done</span><span class="arr">→</span>
-    <span class="st" style="color:var(--green)"><i></i>Inspected</span>
-  </div>
+  <figure class="viz rv-viz"><div class="flow road"><div class="node"><span class="ic-b grey"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></span><div><b>Pending</b><span>waiting for its attendant</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-broom"/></svg></span><div><b>Cleaning started</b><span>attendant taps start</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Cleaning done</b><span>attendant taps done</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Inspected</b><span>only an inspector can</span></div></div></div><figcaption>One room's road. The phone, the boards and the reports all read the same status.</figcaption></figure>
   <p class="note">Off the road: Do not disturb, Already clean, and Help, which tells the inspector someone needs a hand.</p>
   <div class="lanes">
-    <div><h3>Room attendant</h3><ol><li>Signs in on their phone, in English or Spanish.</li><li>Sees today's rooms in the order to clean them, paced to finish by 3:30 PM, with late checkouts and arrivals marked.</li><li>Taps start and done on each room.</li><li>Sees their own week and any change to it.</li></ol></div>
-    <div><h3>Inspector (RQS)</h3><ol><li>Gets the charts they are assigned to inspect.</li><li>Sees rooms turn to done as they happen.</li><li>Signs each room off as inspected; only an inspector can.</li><li>Moves rooms between people when the day changes.</li></ol></div>
-    <div><h3>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
-    <div><h3>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
+    <div><h3><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>Room attendant</h3><ol><li>Signs in on their phone, in English or Spanish.</li><li>Sees today's rooms in the order to clean them, paced to finish by 3:30 PM, with late checkouts and arrivals marked.</li><li>Taps start and done on each room.</li><li>Sees their own week and any change to it.</li></ol></div>
+    <div><h3><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Inspector (RQS)</h3><ol><li>Gets the charts they are assigned to inspect.</li><li>Sees rooms turn to done as they happen.</li><li>Signs each room off as inspected; only an inspector can.</li><li>Moves rooms between people when the day changes.</li></ol></div>
+    <div><h3><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-desktop"/></svg></span>Manager</h3><ol><li>Reviews the 5 AM build and adjusts it on the Reassign board.</li><li>Sees who's working today, team by team.</li><li>Reads the timing report for attendants and inspectors.</li><li>Manages accounts and roles.</li></ol></div>
+    <div><h3><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg></span>Front desk</h3><ol><li>Sees every room's status, attendant and inspector live.</li><li>Marks a late checkout or a departed guest.</li><li>The mark reaches the attendant's phone and route at once.</li></ol></div>
   </div>
   <div class="ask" style="margin-top:22px">
     <h3 style="margin:0 0 6px">It installs as a real app on Android and iPhone</h3>
@@ -457,6 +559,7 @@ a:hover{text-decoration-thickness:2px}
 <section class="band alt" id="data" aria-labelledby="data-h"><div class="wrap">
   <h2 id="data-h">The data model keeps people, shifts and rooms apart, and times every room-day</h2>
   <p class="plain">The app keeps people, their shifts and their rooms in separate lists that point to each other. That is what lets it say who cleaned and who inspected each room, and when.</p>
+  <figure class="viz rv-viz"><div class="flow"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>People</b><span>each person, with their role</span></div></div><div class="link" aria-hidden="true"><i></i><span>work</span></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Shifts</b><span>who is on, and when</span></div></div><div class="link" aria-hidden="true"><i></i><span>hold</span></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg></span><div><b>Rooms</b><span>today's rooms in each chart</span></div></div><div class="link" aria-hidden="true"><i></i><span>each day</span></div><div class="node"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>Room-day</b><span>who cleaned it and who inspected it, with start, done and inspected times</span></div></div></div><figcaption>Four separate lists that point to each other. This is a sketch of the idea; the full map is below for the technical reader.</figcaption></figure>
   <details class="tech"><summary>For the technical reader</summary>
   <p>This is the app's own database map, read from its migrations: 38 tables in the new schema plus 6 staging tables that copy the old Supabase ones until the switch. It shows structure only, no data. Tap or hover a table to see what it points to and what points to it. The <code>room_state</code> and <code>assignments</code> tables carry the attendant, the inspector and the times, which is what makes the timing reports possible.</p>
   <figure class="diagram">
@@ -469,8 +572,10 @@ a:hover{text-decoration-thickness:2px}
 <section class="band" id="tools" aria-labelledby="tools-h"><div class="wrap">
   <h2 id="tools-h">The tool suite runs on free tiers and tools the hotel already licenses</h2>
   <p class="plain">Everything runs on services with free plans, or on Microsoft 365, which the hotel already has. Nothing new has to be bought. BGV Cloud could replace HotSOS completely; it stays connected for now only because the team already works in it (see <a href="#standalone">Standalone</a>).</p>
+  <div class="chips" aria-label="The main tools"><span class="chip"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span>Cloudflare: app, database, sign-in check</span><span class="chip"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span>Python and Google OR-Tools: the engine</span><span class="chip"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>Microsoft 365: Teams cards, sheets, alerts</span><span class="chip"><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-test"/></svg></span>GitHub: tests on every change</span></div>
   <h3 style="margin-top:26px">How BGV Cloud keeps HotSOS up to date today</h3>
   <p>HotSOS offers no public way for another app to connect to it. So the small program on the office PC signs in to HotSOS's own website with its own account, in a hidden browser window, and reads and updates rooms the way a person would on that site.</p>
+  <figure class="viz rv-viz"><div class="flow"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>BGV Cloud</b><span>the boards, the phones and the reports</span></div></div><div class="link two" aria-hidden="true"><i></i><span>schedule out, status back</span></div><div class="node"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><div><b>Office PC agent</b><span>signs in to HotSOS with its own account, in a hidden browser window</span></div></div><div class="link two" aria-hidden="true"><i></i><span>5:30 push, then a read every 2 minutes</span></div><div class="node"><span class="ic-b grey"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>HotSOS website</b><span>the hotel's room system today</span></div></div></div><figcaption>The bridge to HotSOS today. In the standalone version the right-hand half goes away.</figcaption></figure>
   <div class="facts">
     <div><h3>5:30 AM</h3><p>The morning's assignments go into HotSOS by themselves, one housekeeper at a time. Changes after that are made by hand, in the app or in HotSOS.</p></div>
     <div><h3>Every 2 minutes</h3><p>From 6 AM to 8 PM, it reads every room's status and who holds it, so the app's boards, the front desk view and the timing reports follow HotSOS.</p></div>
@@ -594,11 +699,13 @@ a:hover{text-decoration-thickness:2px}
   <h3 class="nextidea">An idea for later: linking BGV Cloud to TSW</h3>
   <p>The resort already uses TSW, the live app that tracks the timeshare and which guest is staying where. A natural next step would be a small connection between the two apps (an API, a doorway that lets one app ask another for information). Housekeeping would see who is arriving in which room, and the front desk and every other department would see each room's status as it changes, so everyone works from the same picture.</p>
   <p>This is an idea, not something built yet. It would only happen with the TSW team's agreement and the access they choose to give.</p>
+  <figure class="viz rv-viz"><div class="flow pair"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>BGV Cloud</b><span>room status as it changes</span></div></div><div class="link two idea" aria-hidden="true"><i></i><span>a small API, if the TSW team agrees</span></div><div class="node"><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><div><b>TSW</b><span>the resort's live timeshare app: who is staying where</span></div></div></div><figcaption>An idea for later, not built: housekeeping would see who is arriving in which room, and other departments would see each room's status.</figcaption></figure>
 
 </div></section>
 
 <section class="band alt" id="support" aria-labelledby="sup-h"><div class="wrap">
   <h2 id="sup-h">How it would roll out, and what happens if something breaks</h2>
+  <figure class="viz rv-viz"><div class="flow"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-test"/></svg></span><div><b>Floor test</b><span>runs beside the current system</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><div><b>Rehearsal</b><span>a full practice switch-over</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><div><b>Switch-over night</b><span>ready for the next morning</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Two clean weeks</b><span>old system paused, not deleted</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Retire the old system</b><span>only after two clean weeks</span></div></div></div><figcaption>The rollout in five steps. At any point before the last one, the department can switch back.</figcaption></figure>
   <div class="two">
     <div>
       <h3>Rollout and training</h3>
@@ -625,6 +732,7 @@ a:hover{text-decoration-thickness:2px}
 <section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
   <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
   <p class="plain">Pages open quickly on a phone, even on a weak signal; everyone sees the same, up-to-date picture of the floor; and every change is tested automatically before it reaches the team.</p>
+  <figure class="viz"><div class="tiles"><div class="tile"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><b>Under 1 s</b><span>to open a page after a restart, down from 5 to 8 seconds</span></div><div class="tile"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></span><b>0</b><span>database queries for the next 50 page loads, after 6 for the first</span></div><div class="tile"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><b>55 KB</b><span>for the whole phone app, compressed, inside a 60 KB budget</span></div><div class="tile"><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-test"/></svg></span><b>250+</b><span>automated tests that run on every change</span></div></div><figcaption>Measured in the app. Details are below for the technical reader.</figcaption></figure>
   <details class="tech"><summary>For the technical reader</summary>
   <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
   <div class="facts">
@@ -643,6 +751,7 @@ a:hover{text-decoration-thickness:2px}
 
 <section class="band alt" id="security" aria-labelledby="sec-h"><div class="wrap">
   <h2 id="sec-h">Guest data is limited to names, and access follows each person's role</h2>
+  <figure class="viz"><div class="scope"><svg viewBox="0 0 360 300" role="img" aria-label="Nested boxes: an attendant sees their own rooms and week, an inspector sees their team, and a manager sees everyone."><rect class="r1" x="4" y="4" width="352" height="292" rx="22"/><text class="b" x="24" y="34">Manager</text><text x="24" y="54">everyone, every room</text><rect class="r2" x="34" y="72" width="292" height="210" rx="18"/><text class="b" x="54" y="102">Inspector</text><text x="54" y="122">their team on the day</text><rect class="r3" x="64" y="140" width="232" height="128" rx="14"/><text class="b w" x="84" y="176">Attendant</text><text class="w" x="84" y="198">their own rooms</text><text class="w" x="84" y="220">and their own week</text></svg><ul><li><span class="ic-b amber"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Guest data: a name only</b><span>on a room card; no phone numbers or emails are kept</span></div></li><li><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>Sign-in</b><span>hashed passwords, a bot check, and repeated tries slowed down</span></div></li><li><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg></span><div><b>Records</b><span>every sign-in and room change, with who and when</span></div></li></ul></div><figcaption>Who sees what. The front desk and engineering each see their own area.</figcaption></figure>
   <div class="two">
     <ul>
       <li><b>Guest data:</b> the only guest information is the guest's name on a room card. No phone numbers, emails or other linked details are stored; where a source sheet has them, they are never copied.</li>
@@ -658,6 +767,7 @@ a:hover{text-decoration-thickness:2px}
 
 <section class="band" id="words" aria-labelledby="words-h"><div class="wrap">
   <h2 id="words-h">Words used on this page</h2>
+  <figure class="viz rv-viz"><div class="flow"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Installable web app</b><span>on each phone</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>Worker</b><span>with Turnstile and rate limits</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></span><div><b>D1 and R2</b><span>database and photo storage</span></div></div><div class="link two" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><div><b>Office PC agent</b><span>with the solver</span></div></div><div class="link two" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b grey"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>HotSOS</b><span>and Teams cards</span></div></div></div><figcaption>Where the main words sit, from a phone on the left to the hotel's systems on the right.</figcaption></figure>
   <dl class="gloss">
     <div><dt>Chart</dt><dd>One person's set of rooms for the day.</dd></div>
     <div><dt>RQS</dt><dd>A room inspector. RQS 1 and RQS 2 are the day's lead inspectors.</dd></div>
@@ -699,7 +809,8 @@ a:hover{text-decoration-thickness:2px}
   <h2 id="about-h">Know more about me</h2>
   <div class="about">
     <p>I'm Hari Ulaganathan. I've been an RQS, a room inspector, in the Housekeeping department, and I built BGV Cloud in my evenings after work so the department would have a tool made for how it actually runs. I hold a master's degree in Computer Information Systems from Colorado State University, a bachelor's in Computer Science, and an MBA in Systems and Marketing.</p>
-    <p class="links"><a class="btn" href="https://github.com/hari-94" target="_blank" rel="noopener">My GitHub</a><a class="btn ghost" href="https://hari-94.github.io/" target="_blank" rel="noopener">My portfolio</a></p>
+    <figure class="viz rv-viz"><div class="flow"><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><div><b>Bachelor's</b><span>Computer Science</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><div><b>MBA</b><span>Systems and Marketing</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><div><b>Master's</b><span>Computer Information Systems, Colorado State University</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b green"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>RQS</b><span>a room inspector in Housekeeping</span></div></div><div class="link" aria-hidden="true"><i></i></div><div class="node"><span class="ic-b teal"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><div><b>BGV Cloud</b><span>built in my evenings</span></div></div></div><figcaption>From computer science and business to the housekeeping floor, and a tool built for how it runs.</figcaption></figure>
+    <p class="links" style="margin-top:22px"><a class="btn" href="https://github.com/hari-94" target="_blank" rel="noopener">My GitHub</a><a class="btn ghost" href="https://hari-94.github.io/" target="_blank" rel="noopener">My portfolio</a></p>
   </div>
 </div></section>
 
@@ -712,7 +823,7 @@ a:hover{text-decoration-thickness:2px}
 <script>
 (()=>{
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window;
-  const items = document.querySelectorAll('.band h2, .band > .wrap > p, .figs > div, .facts > div, .lanes > div, .tabx, .diagram, .scroll > table, .steps li, .two > div, .ask');
+  const items = document.querySelectorAll('.band h2, .band > .wrap > p, .figs > div, .facts > div, .lanes > div, .tabx, .diagram, .scroll > table, .steps li, .two > div, .ask, .viz');
   if (motion) {
     document.documentElement.classList.add('anim');
     const groups = new Map();
