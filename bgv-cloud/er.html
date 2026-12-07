@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BGV Cloud database map</title>
+<style>
+/* Layout: domains as columns of table cards; foreign keys drawn as curves on an SVG layer behind them. */
+:root {
+  --bg: #f4f6fa; --surface: #ffffff; --ink: #18202b; --muted: #5a6577; --line: #d9dee8;
+  --accent: #005ac1; --ref: #6b5bd6; --people: #0a7f8f; --staff: #b0611a; --day: #005ac1;
+  --outside: #8a6a00; --ops: #5b6b2f; --staging: #8b93a1; --pk: #b07d00;
+  --font-ui: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1319; --surface: #181e27; --ink: #e3e7ee; --muted: #9aa5b5; --line: #2b3441;
+    --accent: #8ab4f8; --ref: #a99cf5; --people: #4fc6d4; --staff: #e9a161; --day: #8ab4f8;
+    --outside: #d9b84a; --ops: #a9bc6d; --staging: #6f7886; --pk: #e2b542; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-ui); padding: 20px 16px 40px; }
+header.top { display: grid; gap: 10px; max-width: 1180px; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 72ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.controls input[type="search"] { font: inherit; min-width: 0; width: min(320px, 100%); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.controls label.tog { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.k { color: var(--pk); font-family: var(--font-code); font-weight: 600; }
+.f { color: var(--accent); font-family: var(--font-code); }
+.scroller { overflow-x: auto; padding-bottom: 8px; }
+.map { position: relative; display: grid; grid-template-columns: repeat(7, minmax(230px, 1fr)); gap: 28px; align-items: start; min-width: 1720px; }
+.map.no-staging { grid-template-columns: repeat(6, minmax(230px, 1fr)); min-width: 1480px; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.domain { position: relative; z-index: 1; display: grid; gap: 12px; align-content: start; }
+.domain > h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dc); display: flex; align-items: center; gap: 8px; }
+.domain > h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--dc); }
+.domain > p { margin: -6px 0 2px; font-size: 12px; color: var(--muted); }
+.domain[data-d="staging"] .tbl { border-style: dashed; }
+.tbl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: opacity .18s, box-shadow .18s, border-color .18s; cursor: pointer; }
+.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbl > .th { display: grid; gap: 2px; padding: 8px 10px 7px; border-bottom: 1px solid var(--line); border-top: 3px solid var(--dc); }
+.tbl > .th b { font-family: var(--font-code); font-weight: 500; font-size: 13.5px; }
+.tbl > .th small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.cols { list-style: none; margin: 0; padding: 4px 0; }
+.cols li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; padding: 1px 10px; font-family: var(--font-code); font-size: 12px; }
+.cols li .n { overflow-wrap: anywhere; }
+.cols li .t { color: var(--muted); font-size: 11px; }
+.cols li .m { color: var(--muted); text-align: center; }
+.cols li.pk .n { font-weight: 500; }
+.cols li .to { grid-column: 2 / -1; color: var(--accent); font-size: 11px; margin-top: -1px; }
+.cols li.hit { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.map.focus .tbl { opacity: .28; }
+.map.focus .tbl.on { opacity: 1; box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 14%, transparent); }
+.map.focus .tbl.sel { border-color: var(--accent); }
+.tbl.gone { display: none; }
+path.wire { fill: none; stroke: var(--wc); stroke-width: 1.4; opacity: .32; transition: opacity .18s, stroke-width .18s; }
+path.wire.prop { stroke-dasharray: 3 4; opacity: .18; }
+.map.focus path.wire { opacity: .05; }
+.map.focus path.wire.on { opacity: .95; stroke-width: 2.2; }
+circle.end { fill: var(--wc); opacity: .5; }
+.map.focus circle.end { opacity: .05; }
+.map.focus circle.end.on { opacity: 1; }
+.notes { max-width: 1180px; margin-top: 26px; display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
+.notes h3 { margin: 0; font-size: 14px; color: var(--ink); font-weight: 600; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+code { font-family: var(--font-code); font-size: 12px; }
+@media (max-width: 700px) {
+  .map, .map.no-staging { grid-template-columns: 1fr; min-width: 0; }
+  svg.wires { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tbl, path.wire { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>BGV Cloud database map</h1>
+  <p class="lede">The BGV Cloud database on Cloudflare D1, read from the migrations. Structure only: tables, columns and keys, no data. Tap or hover a table to see what it points to and what points to it.</p>
+  <div class="facts" id="facts"></div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Find a table or column" aria-label="Find a table or column">
+    <label class="tog"><input type="checkbox" id="staging" checked> Staging copy</label>
+    <label class="tog"><input type="checkbox" id="prop"> Lines to properties</label>
+  </div>
+  <div class="legend">
+    <span><span class="k">PK</span> primary key</span>
+    <span><span class="f">→ table</span> foreign key</span>
+    <span>• not null</span>
+    <span>Dashed lines: <code>property_id → properties</code> (on almost every table, hidden by default)</span>
+  </div>
+</header>
+
+<div class="scroller">
+  <div class="map" id="map">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+  </div>
+</div>
+
+<section class="notes">
+  <h3>How to read it</h3>
+  <ul>
+    <li>Business dates are the property's local <code>YYYY-MM-DD</code>; times are UTC ISO-8601 with milliseconds. Booleans are <code>INTEGER</code> 0/1.</li>
+    <li>Tables are <code>STRICT</code>; every index serves a named query, because each one costs a row written on the free plan.</li>
+    <li>Guest names never enter the database: each guest becomes "guest N" for the day, and facts like <code>unallocated</code> are stored as yes/no.</li>
+    <li>Passwords are stored only as hashes, and signed-in devices only as a hash of their token.</li>
+    <li>The staging copy mirrors the old Supabase tables while the new app runs beside the live one. It is dropped after the switch.</li>
+  </ul>
+</section>
+
+<script>
+const DATA = {"domains":[{"id":"ref","name":"Reference","note":"Vocabularies and the property itself. A new word is a row, not a code change.","tables":[{"name":"properties","desc":"A hotel. Every business table keys on it.","cols":[{"name":"id","type":"TEXT","notnull":true,"pk":1},{"name":"name","type":"TEXT","notnull":true,"pk":0},{"name":"time_zone","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0}],"fks":[]},{"name":"roles","desc":"Role names in English and Spanish; what each may do lives in code.","cols":[{"name":"code","type":"TEXT","notnull":true,"pk":1},{"name":"label_en","type":"TEXT","notnull":true,"pk":0},{"name":"label_es","type":"TEXT","notnull":true,"pk":0},{"name":"sort","type":"INTEGER","notnull":true,"pk":0}],"fks":[]},{"name":"room_statuses","desc":"HotSOS status words with EN/ES labels.","cols":[{"name":"code","type":"TEXT","notnull":true,"pk":1},{"name":"label_en","type":"TEXT","notnull":true,"pk":0},{"name":"label_es","type":"TEXT","notnull":true,"pk":0},{"name":"is_ready","type":"INTEGER","notnull":true,"pk":0},{"name":"sort","type":"INTEGER","notnull":true,"pk":0}],"fks":[]},{"name":"services","desc":"Full Clean, Daily Service, Dust n Vac and the rest.","cols":[{"name":"code","type":"TEXT","notnull":true,"pk":1},{"name":"label_en","type":"TEXT","notnull":true,"pk":0},{"name":"label_es","type":"TEXT","notnull":true,"pk":0},{"name":"sort","type":"INTEGER","notnull":true,"pk":0}],"fks":[]},{"name":"rooms","desc":"The property's rooms.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"code","type":"TEXT","notnull":true,"pk":2},{"name":"building","type":"INTEGER","notnull":true,"pk":0},{"name":"level","type":"TEXT","notnull":true,"pk":0},{"name":"room_type","type":"TEXT","notnull":false,"pk":0},{"name":"active","type":"INTEGER","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]}]},{"id":"people","name":"People & access","note":"One row per person; sign-in keeps only password hashes.","tables":[{"name":"people","desc":"One row per person, whatever the sheets call them.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"full_name","type":"TEXT","notnull":true,"pk":0},{"name":"hotsos_id","type":"TEXT","notnull":false,"pk":0},{"name":"job","type":"TEXT","notnull":true,"pk":0},{"name":"language","type":"TEXT","notnull":true,"pk":0},{"name":"on_roster","type":"INTEGER","notnull":true,"pk":0},{"name":"verified","type":"INTEGER","notnull":true,"pk":0},{"name":"left_at","type":"TEXT","notnull":false,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"job","ref":"roles","refcol":"code"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"person_aliases","desc":"Every spelling of a person (sheet, HotSOS) pointing to one id.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"alias","type":"TEXT","notnull":true,"pk":2},{"name":"person_id","type":"INTEGER","notnull":true,"pk":0},{"name":"approved_by","type":"TEXT","notnull":false,"pk":0},{"name":"approved_at","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"person_id","ref":"people","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"accounts","desc":"Sign-in: username, password hash, role, the person it belongs to.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"username","type":"TEXT","notnull":true,"pk":0},{"name":"password_hash","type":"TEXT","notnull":true,"pk":0},{"name":"role","type":"TEXT","notnull":true,"pk":0},{"name":"person_id","type":"INTEGER","notnull":false,"pk":0},{"name":"work_email","type":"TEXT","notnull":false,"pk":0},{"name":"language","type":"TEXT","notnull":false,"pk":0},{"name":"disabled_at","type":"TEXT","notnull":false,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0},{"name":"last_sign_in_at","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"person_id","ref":"people","refcol":"id"},{"col":"role","ref":"roles","refcol":"code"}]},{"name":"sessions","desc":"Signed-in devices. Only a hash of the token is stored.","cols":[{"name":"token_hash","type":"TEXT","notnull":true,"pk":1},{"name":"account_id","type":"INTEGER","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0},{"name":"expires_at","type":"TEXT","notnull":true,"pk":0},{"name":"last_seen_at","type":"TEXT","notnull":true,"pk":0},{"name":"client","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"account_id","ref":"accounts","refcol":"id"}]},{"name":"sign_in_events","desc":"Every sign-in attempt, for history and lockout.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"username","type":"TEXT","notnull":true,"pk":0},{"name":"account_id","type":"INTEGER","notnull":false,"pk":0},{"name":"outcome","type":"TEXT","notnull":true,"pk":0},{"name":"client","type":"TEXT","notnull":true,"pk":0},{"name":"at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"account_id","ref":"accounts","refcol":"id"}]},{"name":"account_prefs","desc":"Small per-account state: \"seen up to\" markers.","cols":[{"name":"account_id","type":"INTEGER","notnull":true,"pk":1},{"name":"key","type":"TEXT","notnull":true,"pk":2},{"name":"value","type":"TEXT","notnull":true,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"account_id","ref":"accounts","refcol":"id"}]},{"name":"push_subscriptions","desc":"Web Push endpoints, one per device.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"account_id","type":"INTEGER","notnull":true,"pk":0},{"name":"endpoint","type":"TEXT","notnull":true,"pk":0},{"name":"p256dh","type":"TEXT","notnull":true,"pk":0},{"name":"auth","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0},{"name":"last_ok_at","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"account_id","ref":"accounts","refcol":"id"}]}]},{"id":"staff","name":"Staffing","note":"The staff-schedule workbook, read weekly, as days per person.","tables":[{"name":"sheet_imports","desc":"One read of the staff-schedule workbook.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"file_name","type":"TEXT","notnull":true,"pk":0},{"name":"file_hash","type":"TEXT","notnull":true,"pk":0},{"name":"file_modified_at","type":"TEXT","notnull":false,"pk":0},{"name":"imported_at","type":"TEXT","notnull":true,"pk":0},{"name":"imported_by","type":"TEXT","notnull":true,"pk":0},{"name":"summary","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"shifts","desc":"A person's day as the sheet says it, and a manager's override.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"person_id","type":"INTEGER","notnull":true,"pk":3},{"name":"code","type":"TEXT","notnull":true,"pk":0},{"name":"kind","type":"TEXT","notnull":true,"pk":0},{"name":"section","type":"TEXT","notnull":false,"pk":0},{"name":"sheet_code","type":"TEXT","notnull":false,"pk":0},{"name":"import_id","type":"INTEGER","notnull":false,"pk":0},{"name":"override_code","type":"TEXT","notnull":false,"pk":0},{"name":"override_by","type":"TEXT","notnull":false,"pk":0},{"name":"override_at","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"import_id","ref":"sheet_imports","refcol":"id"},{"col":"person_id","ref":"people","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"shift_changes","desc":"What changed between imports: the \"Tu horario cambió\" notice.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"person_id","type":"INTEGER","notnull":true,"pk":0},{"name":"old_code","type":"TEXT","notnull":false,"pk":0},{"name":"new_code","type":"TEXT","notnull":false,"pk":0},{"name":"import_id","type":"INTEGER","notnull":false,"pk":0},{"name":"at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"import_id","ref":"sheet_imports","refcol":"id"},{"col":"person_id","ref":"people","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]}]},{"id":"day","name":"The day","note":"Plans, who has which room, each room's state and history, the desk's marks.","tables":[{"name":"day_plans","desc":"Each Generate or 5 AM build, kept as a versioned plan.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"version","type":"INTEGER","notnull":true,"pk":0},{"name":"is_current","type":"INTEGER","notnull":true,"pk":0},{"name":"made_by","type":"TEXT","notnull":true,"pk":0},{"name":"made_at","type":"TEXT","notnull":true,"pk":0},{"name":"solver","type":"TEXT","notnull":false,"pk":0},{"name":"plan","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"assignments","desc":"Who has which room: chart, service, minutes, arrival facts, unallocated.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"room","type":"TEXT","notnull":true,"pk":3},{"name":"chart","type":"TEXT","notnull":true,"pk":0},{"name":"service","type":"TEXT","notnull":true,"pk":0},{"name":"housekeeper_id","type":"INTEGER","notnull":false,"pk":0},{"name":"inspector_id","type":"INTEGER","notnull":false,"pk":0},{"name":"position","type":"INTEGER","notnull":false,"pk":0},{"name":"minutes","type":"INTEGER","notnull":false,"pk":0},{"name":"plan_id","type":"INTEGER","notnull":false,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0},{"name":"updated_by","type":"TEXT","notnull":true,"pk":0},{"name":"arriving","type":"INTEGER","notnull":true,"pk":0},{"name":"early_checkin","type":"INTEGER","notnull":true,"pk":0},{"name":"pet","type":"INTEGER","notnull":true,"pk":0},{"name":"report_late_out","type":"TEXT","notnull":false,"pk":0},{"name":"added_after_build","type":"INTEGER","notnull":true,"pk":0},{"name":"vip","type":"INTEGER","notnull":true,"pk":0},{"name":"owner_unit","type":"INTEGER","notnull":true,"pk":0},{"name":"stayover","type":"INTEGER","notnull":true,"pk":0},{"name":"unallocated","type":"INTEGER","notnull":true,"pk":0}],"fks":[{"col":"plan_id","ref":"day_plans","refcol":"id"},{"col":"inspector_id","ref":"people","refcol":"id"},{"col":"housekeeper_id","ref":"people","refcol":"id"},{"col":"service","ref":"services","refcol":"code"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"room_state","desc":"A room's status now, from HotSOS or the app.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"room","type":"TEXT","notnull":true,"pk":3},{"name":"status","type":"TEXT","notnull":true,"pk":0},{"name":"started_at","type":"TEXT","notnull":false,"pk":0},{"name":"cleaned_at","type":"TEXT","notnull":false,"pk":0},{"name":"inspected_at","type":"TEXT","notnull":false,"pk":0},{"name":"marked_clean_at","type":"TEXT","notnull":false,"pk":0},{"name":"notes","type":"TEXT","notnull":false,"pk":0},{"name":"source","type":"TEXT","notnull":true,"pk":0},{"name":"updated_by","type":"TEXT","notnull":true,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"status","ref":"room_statuses","refcol":"code"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"room_events","desc":"Append-only history: status changes, moves, notes, desk marks.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"room","type":"TEXT","notnull":true,"pk":0},{"name":"kind","type":"TEXT","notnull":true,"pk":0},{"name":"old_value","type":"TEXT","notnull":false,"pk":0},{"name":"new_value","type":"TEXT","notnull":false,"pk":0},{"name":"actor","type":"TEXT","notnull":true,"pk":0},{"name":"at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"desk_marks","desc":"The front desk's marks: late checkout, departed, note.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"room","type":"TEXT","notnull":true,"pk":3},{"name":"mark","type":"TEXT","notnull":true,"pk":4},{"name":"value","type":"TEXT","notnull":false,"pk":0},{"name":"marked_by","type":"TEXT","notnull":true,"pk":0},{"name":"marked_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"day_versions","desc":"One counter per day, so phones poll with a one-row 304.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"version","type":"INTEGER","notnull":true,"pk":0},{"name":"changed_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"blocked_rooms","desc":"A room, or a building's levels, kept out of the plan.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"room","type":"TEXT","notnull":false,"pk":0},{"name":"building","type":"INTEGER","notnull":false,"pk":0},{"name":"levels","type":"TEXT","notnull":false,"pk":0},{"name":"from_date","type":"TEXT","notnull":true,"pk":0},{"name":"to_date","type":"TEXT","notnull":true,"pk":0},{"name":"reason","type":"TEXT","notnull":false,"pk":0},{"name":"created_by","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"duties","desc":"Weekend duties (carpet, stripping) per room and day.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"room","type":"TEXT","notnull":true,"pk":3},{"name":"duty","type":"TEXT","notnull":true,"pk":4},{"name":"person_id","type":"INTEGER","notnull":false,"pk":0},{"name":"done_at","type":"TEXT","notnull":false,"pk":0},{"name":"done_by","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"person_id","ref":"people","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"day_rules","desc":"A manager's rules for one day: borrowing, swaps, light duty.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"rules","type":"TEXT","notnull":true,"pk":0},{"name":"set_by","type":"TEXT","notnull":true,"pk":0},{"name":"set_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"checklist_questions","desc":"The RQS inspection checklist.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"list","type":"TEXT","notnull":true,"pk":0},{"name":"position","type":"INTEGER","notnull":true,"pk":0},{"name":"text_en","type":"TEXT","notnull":true,"pk":0},{"name":"text_es","type":"TEXT","notnull":true,"pk":0},{"name":"answer","type":"TEXT","notnull":true,"pk":0},{"name":"active","type":"INTEGER","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"inspections","desc":"One RQS inspection of a room.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"room","type":"TEXT","notnull":true,"pk":0},{"name":"inspector_id","type":"INTEGER","notnull":true,"pk":0},{"name":"housekeeper_id","type":"INTEGER","notnull":false,"pk":0},{"name":"score","type":"REAL","notnull":false,"pk":0},{"name":"note","type":"TEXT","notnull":false,"pk":0},{"name":"hotsos_order_id","type":"TEXT","notnull":false,"pk":0},{"name":"submitted_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"housekeeper_id","ref":"people","refcol":"id"},{"col":"inspector_id","ref":"people","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"inspection_answers","desc":"The checklist answers of an inspection.","cols":[{"name":"inspection_id","type":"INTEGER","notnull":true,"pk":1},{"name":"question_id","type":"INTEGER","notnull":true,"pk":2},{"name":"value","type":"INTEGER","notnull":true,"pk":0}],"fks":[{"col":"question_id","ref":"checklist_questions","refcol":"id"},{"col":"inspection_id","ref":"inspections","refcol":"id"}]}]},{"id":"outside","name":"Outside data","note":"Read from the hotel's reports and the desk; no guest names are ever stored.","tables":[{"name":"ssrs_days","desc":"The SSRS housekeeping report as read for a day (kept 7 days).","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"rooms","type":"INTEGER","notnull":true,"pk":0},{"name":"room_text","type":"TEXT","notnull":true,"pk":0},{"name":"arrival_text","type":"TEXT","notnull":false,"pk":0},{"name":"pulled_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"forecasts","desc":"Occupancy forecasts by day.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"property_id","type":"TEXT","notnull":true,"pk":0},{"name":"pulled_at","type":"TEXT","notnull":true,"pk":0},{"name":"days","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"prereg_lists","desc":"The desk's Pre-Reg list, without guest names or phones.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":2},{"name":"rooms","type":"TEXT","notnull":true,"pk":0},{"name":"carried","type":"INTEGER","notnull":true,"pk":0},{"name":"source_modified_at","type":"TEXT","notnull":false,"pk":0},{"name":"read_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"report_cache","desc":"Derived figures kept so reports open fast; always rebuildable.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"name","type":"TEXT","notnull":true,"pk":2},{"name":"data","type":"TEXT","notnull":true,"pk":0},{"name":"built_at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]}]},{"id":"ops","name":"Operations","note":"The office-PC agent, its jobs, settings and the free-plan meter.","tables":[{"name":"agents","desc":"Office-PC agents and their public keys.","cols":[{"name":"id","type":"TEXT","notnull":true,"pk":1},{"name":"role","type":"TEXT","notnull":true,"pk":0},{"name":"public_key","type":"TEXT","notnull":false,"pk":0},{"name":"version","type":"TEXT","notnull":false,"pk":0},{"name":"last_seen_at","type":"TEXT","notnull":false,"pk":0},{"name":"status","type":"TEXT","notnull":false,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0}],"fks":[]},{"name":"jobs","desc":"Work for an agent: queued, running, done, failed or cancelled.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"kind","type":"TEXT","notnull":true,"pk":0},{"name":"property_id","type":"TEXT","notnull":false,"pk":0},{"name":"for_date","type":"TEXT","notnull":false,"pk":0},{"name":"payload","type":"TEXT","notnull":true,"pk":0},{"name":"status","type":"TEXT","notnull":true,"pk":0},{"name":"target_agent","type":"TEXT","notnull":false,"pk":0},{"name":"requested_by","type":"TEXT","notnull":true,"pk":0},{"name":"requested_at","type":"TEXT","notnull":true,"pk":0},{"name":"claimed_by","type":"TEXT","notnull":false,"pk":0},{"name":"claimed_at","type":"TEXT","notnull":false,"pk":0},{"name":"finished_at","type":"TEXT","notnull":false,"pk":0},{"name":"result","type":"TEXT","notnull":false,"pk":0},{"name":"error","type":"TEXT","notnull":false,"pk":0},{"name":"attempts","type":"INTEGER","notnull":true,"pk":0}],"fks":[{"col":"claimed_by","ref":"agents","refcol":"id"},{"col":"target_agent","ref":"agents","refcol":"id"},{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"agent_events","desc":"Agent heartbeats and log lines.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"agent_id","type":"TEXT","notnull":true,"pk":0},{"name":"level","type":"TEXT","notnull":true,"pk":0},{"name":"message","type":"TEXT","notnull":true,"pk":0},{"name":"at","type":"TEXT","notnull":true,"pk":0}],"fks":[{"col":"agent_id","ref":"agents","refcol":"id"}]},{"name":"notifications_sent","desc":"Sends that must happen once a day (Teams notes, previews).","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"kind","type":"TEXT","notnull":true,"pk":2},{"name":"date","type":"TEXT","notnull":true,"pk":3},{"name":"sent_at","type":"TEXT","notnull":true,"pk":0},{"name":"detail","type":"TEXT","notnull":false,"pk":0}],"fks":[{"col":"property_id","ref":"properties","refcol":"id"}]},{"name":"settings","desc":"Configuration; property '*' applies everywhere.","cols":[{"name":"property_id","type":"TEXT","notnull":true,"pk":1},{"name":"key","type":"TEXT","notnull":true,"pk":2},{"name":"value","type":"TEXT","notnull":true,"pk":0},{"name":"updated_by","type":"TEXT","notnull":true,"pk":0},{"name":"updated_at","type":"TEXT","notnull":true,"pk":0}],"fks":[]},{"name":"usage_daily","desc":"Daily usage against the free plan.","cols":[{"name":"date","type":"TEXT","notnull":true,"pk":1},{"name":"source","type":"TEXT","notnull":true,"pk":2},{"name":"requests","type":"INTEGER","notnull":true,"pk":0},{"name":"rows_read","type":"INTEGER","notnull":true,"pk":0},{"name":"rows_written","type":"INTEGER","notnull":true,"pk":0}],"fks":[]},{"name":"audit_log","desc":"Who changed what, for anything an admin does.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"at","type":"TEXT","notnull":true,"pk":0},{"name":"actor","type":"TEXT","notnull":true,"pk":0},{"name":"action","type":"TEXT","notnull":true,"pk":0},{"name":"target","type":"TEXT","notnull":false,"pk":0},{"name":"detail","type":"TEXT","notnull":false,"pk":0}],"fks":[]}]},{"id":"staging","name":"Staging copy","note":"The old Supabase tables copied column for column while the new app is built. Dropped after the switch.","tables":[{"name":"app_users","desc":"Supabase copy, column for column.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"username","type":"TEXT","notnull":true,"pk":0},{"name":"password_hash","type":"TEXT","notnull":true,"pk":0},{"name":"role","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":false,"pk":0},{"name":"last_login","type":"TEXT","notnull":false,"pk":0},{"name":"display_name","type":"TEXT","notnull":false,"pk":0}],"fks":[]},{"name":"login_events","desc":"Supabase copy, column for column.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"username","type":"TEXT","notnull":true,"pk":0},{"name":"display_name","type":"TEXT","notnull":false,"pk":0},{"name":"role","type":"TEXT","notnull":false,"pk":0},{"name":"ts","type":"TEXT","notnull":true,"pk":0}],"fks":[]},{"name":"room_status","desc":"Supabase copy, column for column.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"room","type":"TEXT","notnull":true,"pk":0},{"name":"status","type":"TEXT","notnull":true,"pk":0},{"name":"group_label","type":"TEXT","notnull":false,"pk":0},{"name":"housekeeper","type":"TEXT","notnull":false,"pk":0},{"name":"inspector","type":"TEXT","notnull":false,"pk":0},{"name":"started_at","type":"TEXT","notnull":false,"pk":0},{"name":"cleaned_at","type":"TEXT","notnull":false,"pk":0},{"name":"inspected_at","type":"TEXT","notnull":false,"pk":0},{"name":"marked_clean_at","type":"TEXT","notnull":false,"pk":0},{"name":"notes","type":"TEXT","notnull":false,"pk":0},{"name":"swapped_from","type":"TEXT","notnull":false,"pk":0},{"name":"updated_by","type":"TEXT","notnull":false,"pk":0},{"name":"updated_at","type":"TEXT","notnull":false,"pk":0}],"fks":[]},{"name":"schedule_full","desc":"Supabase copy, column for column.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"payload","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":false,"pk":0},{"name":"updated_at","type":"TEXT","notnull":false,"pk":0}],"fks":[]},{"name":"schedule_log","desc":"Supabase copy, column for column.","cols":[{"name":"id","type":"INTEGER","notnull":false,"pk":1},{"name":"date","type":"TEXT","notnull":true,"pk":0},{"name":"payload","type":"TEXT","notnull":true,"pk":0},{"name":"created_at","type":"TEXT","notnull":false,"pk":0},{"name":"updated_at","type":"TEXT","notnull":false,"pk":0}],"fks":[]},{"name":"app_settings","desc":"Supabase copy, column for column.","cols":[{"name":"key","type":"TEXT","notnull":true,"pk":1},{"name":"payload","type":"TEXT","notnull":true,"pk":0},{"name":"updated_at","type":"TEXT","notnull":false,"pk":0}],"fks":[]}]}]};
+const map = document.getElementById("map");
+const svg = document.getElementById("wires");
+const NS = "http://www.w3.org/2000/svg";
+const byName = new Map();
+const domainOf = new Map();
+let total = 0, cols = 0, fks = 0, v2 = 0;
+
+for (const d of DATA.domains) {
+  const col = document.createElement("section");
+  col.className = "domain";
+  col.dataset.d = d.id;
+  col.style.setProperty("--dc", `var(--${d.id})`);
+  col.innerHTML = `<h2>${d.name}</h2><p>${d.note}</p>`;
+  for (const t of d.tables) {
+    total++; cols += t.cols.length; fks += t.fks.length;
+    if (d.id !== "staging") v2++;
+    domainOf.set(t.name, d.id);
+    const fkByCol = new Map(t.fks.map((f) => [f.col, f]));
+    const card = document.createElement("article");
+    card.className = "tbl";
+    card.tabIndex = 0;
+    card.dataset.t = t.name;
+    card.setAttribute("aria-label", `${t.name}: ${t.desc}`);
+    const rows = t.cols.map((c) => {
+      const fk = fkByCol.get(c.name);
+      const key = c.pk ? `<span class="m k">PK</span>` : `<span class="m">${c.notnull ? "•" : ""}</span>`;
+      return `<li data-c="${c.name}" class="${c.pk ? "pk" : ""}">${key}<span class="n">${c.name}</span><span class="t">${c.type || ""}</span>${fk ? `<span class="to">→ ${fk.ref}${fk.refcol && fk.refcol !== "id" ? "." + fk.refcol : ""}</span>` : ""}</li>`;
+    }).join("");
+    card.innerHTML = `<div class="th"><b>${t.name}</b><small>${t.desc}</small></div><ul class="cols">${rows}</ul>`;
+    col.appendChild(card);
+    byName.set(t.name, { t, card });
+  }
+  map.appendChild(col);
+}
+document.getElementById("facts").innerHTML =
+  `<span><b>${v2}</b> tables in the new schema</span><span><b>${total - v2}</b> staging tables</span>` +
+  `<span><b>${cols}</b> columns</span><span><b>${fks}</b> foreign keys</span>`;
+
+const showProp = () => document.getElementById("prop").checked;
+let wires = [];
+
+function draw() {
+  svg.innerHTML = "";
+  wires = [];
+  if (getComputedStyle(svg).display === "none") return;
+  const box = map.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  for (const { t, card } of byName.values()) {
+    if (card.classList.contains("gone")) continue;
+    for (const f of t.fks) {
+      const target = byName.get(f.ref);
+      if (!target || target.card.classList.contains("gone")) continue;
+      const prop = f.ref === "properties";
+      if (prop && !showProp()) continue;
+      const row = card.querySelector(`li[data-c="${CSS.escape(f.col)}"]`);
+      const a = (row || card).getBoundingClientRect();
+      const b = target.card.querySelector(".th").getBoundingClientRect();
+      const sy = a.top + a.height / 2 - box.top;
+      const ty = b.top + Math.min(b.height / 2, 14) - box.top;
+      let sx, tx, c1, c2;
+      const sameCol = Math.abs(a.left - b.left) < 20;
+      if (sameCol) {
+        sx = a.right - box.left; tx = b.right - box.left;
+        const bend = 26 + Math.min(Math.abs(sy - ty) * 0.08, 40);
+        c1 = sx + bend; c2 = tx + bend;
+      } else if (b.left > a.left) {
+        sx = a.right - box.left; tx = b.left - box.left;
+        const mid = (tx - sx) / 2; c1 = sx + mid; c2 = tx - mid;
+      } else {
+        sx = a.left - box.left; tx = b.right - box.left;
+        const mid = (sx - tx) / 2; c1 = sx - mid; c2 = tx + mid;
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", `M${sx},${sy} C${c1},${sy} ${c2},${ty} ${tx},${ty}`);
+      p.setAttribute("class", `wire${prop ? " prop" : ""}`);
+      p.style.setProperty("--wc", `var(--${domainOf.get(t.name)})`);
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", tx); dot.setAttribute("cy", ty); dot.setAttribute("r", 2.6);
+      dot.setAttribute("class", "end");
+      dot.style.setProperty("--wc", `var(--${domainOf.get(t.name)})`);
+      svg.append(p, dot);
+      wires.push({ from: t.name, to: f.ref, col: f.col, els: [p, dot] });
+    }
+  }
+  applyFocus();
+}
+
+let pinned = null, hovered = null;
+function applyFocus() {
+  const name = hovered || pinned;
+  map.classList.toggle("focus", !!name);
+  for (const { card } of byName.values()) card.classList.remove("on", "sel");
+  map.querySelectorAll("li.hit").forEach((li) => li.classList.remove("hit"));
+  for (const w of wires) w.els.forEach((e) => e.classList.remove("on"));
+  if (!name) return;
+  const me = byName.get(name);
+  me.card.classList.add("on", "sel");
+  for (const f of me.t.fks) {
+    if (f.ref === "properties" && !showProp()) continue;
+    byName.get(f.ref)?.card.classList.add("on");
+    me.card.querySelector(`li[data-c="${CSS.escape(f.col)}"]`)?.classList.add("hit");
+  }
+  for (const { t, card } of byName.values()) {
+    for (const f of t.fks) if (f.ref === name && (name !== "properties" || showProp())) {
+      card.classList.add("on");
+      card.querySelector(`li[data-c="${CSS.escape(f.col)}"]`)?.classList.add("hit");
+    }
+  }
+  for (const w of wires) if (w.from === name || w.to === name) w.els.forEach((e) => e.classList.add("on"));
+}
+
+map.addEventListener("pointerover", (e) => { const c = e.target.closest(".tbl"); hovered = c ? c.dataset.t : null; applyFocus(); });
+map.addEventListener("pointerleave", () => { hovered = null; applyFocus(); });
+map.addEventListener("click", (e) => {
+  const c = e.target.closest(".tbl");
+  pinned = c && pinned !== c.dataset.t ? c.dataset.t : null;
+  applyFocus();
+});
+map.addEventListener("keydown", (e) => {
+  const c = e.target.closest(".tbl");
+  if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pinned = pinned === c.dataset.t ? null : c.dataset.t; applyFocus(); }
+  if (e.key === "Escape") { pinned = null; applyFocus(); }
+});
+map.addEventListener("focusin", (e) => { const c = e.target.closest(".tbl"); if (c) { hovered = c.dataset.t; applyFocus(); } });
+map.addEventListener("focusout", () => { hovered = null; applyFocus(); });
+
+document.getElementById("q").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  for (const { t, card } of byName.values()) {
+    const hit = !q || t.name.includes(q) || t.desc.toLowerCase().includes(q) || t.cols.some((c) => c.name.includes(q));
+    card.classList.toggle("gone", !hit);
+  }
+  draw();
+});
+document.getElementById("staging").addEventListener("change", (e) => {
+  const on = e.target.checked;
+  map.querySelector('.domain[data-d="staging"]').hidden = !on;
+  map.classList.toggle("no-staging", !on);
+  draw();
+});
+document.getElementById("prop").addEventListener("change", draw);
+new ResizeObserver(() => draw()).observe(map);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>

@@ -233,59 +233,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section class="band alt" id="data" aria-labelledby="data-h"><div class="wrap">
   <h2 id="data-h">The data model keeps people, shifts and rooms apart, and times every room-day</h2>
-  <p>Entity level only. Each daily room row carries the attendant, the inspector and the times, which is what makes the timing report possible.</p>
+  <p>This is the app's own database map, read from its migrations: 38 tables in the new schema plus 6 staging tables that copy the old Supabase ones until the switch. It shows structure only, no data. Tap or hover a table to see what it points to and what points to it. The <code>room_state</code> and <code>assignments</code> tables carry the attendant, the inspector and the times, which is what makes the timing reports possible.</p>
   <figure class="diagram">
-    <div class="scroll">
-    <svg viewBox="0 0 1080 520" role="img" aria-label="Entity relationship diagram: a property has people, rooms and daily schedules; a person has one account, many shifts and shift changes; a daily schedule has charts; each chart has an attendant and an inspector and holds room-day rows with times; rooms have work orders from an issue catalogue; accounts have sign-ins and alerts.">
-      <defs><marker id="many" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 6H11M11 1L0 6L11 11" stroke="currentColor" fill="none" stroke-width="1.4"/></marker><marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 6H11M8 1V11" stroke="currentColor" fill="none" stroke-width="1.4"/></marker></defs>
-      <g fill="var(--bg)" stroke="currentColor" stroke-width="1.4">
-        <rect x="430" y="20" width="200" height="70" rx="6"/>
-        <rect x="40" y="150" width="200" height="88" rx="6"/>
-        <rect x="430" y="150" width="200" height="88" rx="6"/>
-        <rect x="830" y="150" width="210" height="88" rx="6"/>
-        <rect x="40" y="330" width="200" height="70" rx="6"/>
-        <rect x="260" y="330" width="170" height="70" rx="6"/>
-        <rect x="430" y="300" width="200" height="88" rx="6"/>
-        <rect x="830" y="300" width="210" height="88" rx="6"/>
-        <rect x="830" y="430" width="210" height="70" rx="6"/>
-        <rect x="40" y="440" width="200" height="60" rx="6"/>
-      </g>
-      <rect x="430" y="420" width="200" height="88" rx="6" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width="2"/>
-      <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
-        <text x="446" y="44" font-weight="600">Property</text><text x="446" y="64" opacity=".75">name, time zone</text>
-        <text x="56" y="174" font-weight="600">Person</text><text x="56" y="194" opacity=".75">name, job</text><text x="56" y="212" opacity=".75">property</text>
-        <text x="446" y="174" font-weight="600">Daily schedule</text><text x="446" y="194" opacity=".75">date, how it was built</text><text x="446" y="212" opacity=".75">(5 AM auto or by hand)</text>
-        <text x="846" y="174" font-weight="600">Room</text><text x="846" y="194" opacity=".75">number, building, floor</text><text x="846" y="212" opacity=".75">minutes by room size</text>
-        <text x="56" y="354" font-weight="600">Account</text><text x="56" y="374" opacity=".75">role, language</text>
-        <text x="276" y="354" font-weight="600">Shift</text><text x="276" y="374" opacity=".75">date, code, section</text>
-        <text x="446" y="324" font-weight="600">Chart</text><text x="446" y="344" opacity=".75">service type, minutes</text><text x="446" y="362" opacity=".75">attendant, inspector</text>
-        <text x="846" y="324" font-weight="600">Work order</text><text x="846" y="344" opacity=".75">issue, priority, status</text><text x="846" y="362" opacity=".75">reported by, photos</text>
-        <text x="846" y="454" font-weight="600">Issue catalogue</text><text x="846" y="474" opacity=".75">group, issue, department</text>
-        <text x="56" y="464" font-weight="600">Sign-in · Alert</text><text x="56" y="484" opacity=".75">history, preferences</text>
-        <text x="446" y="444" font-weight="600" fill="var(--blue)">Room-day status</text><text x="446" y="464" opacity=".85">status, attendant, inspector</text><text x="446" y="482" opacity=".85">started, cleaned, inspected</text><text x="446" y="500" opacity=".85">notes, who changed it</text>
-      </g>
-      <g stroke="currentColor" stroke-width="1.4" fill="none">
-        <path d="M430 55 H140 V148" marker-end="url(#many)"/>
-        <path d="M530 90 V148" marker-end="url(#many)"/>
-        <path d="M630 55 H935 V148" marker-end="url(#many)"/>
-        <path d="M140 238 V328" marker-end="url(#one)"/>
-        <path d="M200 238 Q260 280 330 328" marker-end="url(#many)"/>
-        <path d="M530 238 V298" marker-end="url(#many)"/>
-        <path d="M240 210 Q340 250 428 340" marker-end="url(#many)" stroke-dasharray="5 4"/>
-        <path d="M530 388 V418" marker-end="url(#many)"/>
-        <path d="M935 238 V298" marker-end="url(#many)"/>
-        <path d="M900 238 Q860 400 632 460" marker-end="url(#many)"/>
-        <path d="M935 428 V390" marker-end="url(#many)"/>
-        <path d="M140 400 V438" marker-end="url(#many)"/>
-      </g>
-      <g font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity=".8">
-        <text x="148" y="122">employs</text><text x="538" y="124">has one a day</text><text x="760" y="48">has</text>
-        <text x="148" y="290">signs in as</text><text x="268" y="268">works</text><text x="538" y="276">splits into</text>
-        <text x="310" y="252">attends / inspects</text><text x="540" y="410">holds</text><text x="943" y="276">raises</text><text x="760" y="410">one a day</text><text x="943" y="420">typed by</text><text x="148" y="424">has</text>
-      </g>
-    </svg>
-    </div>
-    <figcaption>Crow's foot marks the "many" end; a bar marks "one". Shift changes, duties and app settings hang off Person and Property and are left out to keep the picture readable. No guest phone numbers or other guest details are stored.</figcaption>
+    <iframe src="er.html" title="BGV Cloud database map: every table, column and foreign key" loading="lazy" style="display:block;width:100%;height:min(82vh,860px);border:1px solid var(--line);border-radius:8px;background:var(--bg)"></iframe>
+    <figcaption><a href="er.html" target="_blank" rel="noopener">Open the database map full screen</a>. No guest names are stored anywhere in it.</figcaption>
   </figure>
 </div></section>
 
