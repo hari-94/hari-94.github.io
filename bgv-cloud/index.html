@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </div></header>
 
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#more">More features</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#security">Security</a><a href="#next">The ask</a>
+  <a href="#case">Why change</a><a href="#workflow">Workflow</a><a href="#more">More features</a><a href="#design">System design</a><a href="#data">Data model</a><a href="#tools">Tool suite</a><a href="#migration">Migration</a><a href="#speed">Performance</a><a href="#security">Security</a><a href="#next">The ask</a>
 </div></nav>
 
 <section class="band route" aria-labelledby="route-h"><div class="wrap">
@@ -351,6 +351,22 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
       </svg>
       <figcaption>The same engine and rules carried over; only the hosting and the screens changed.</figcaption>
     </figure>
+  </div>
+</div></section>
+
+<section class="band" id="speed" aria-labelledby="speed-h"><div class="wrap">
+  <h2 id="speed-h">Built to be fast on a phone and dependable on a busy morning</h2>
+  <p>Speed and reliability were designed in, measured, and guarded by tests on every change.</p>
+  <div class="roles">
+    <div class="role"><h3>One shared snapshot of the floor</h3><p>Instead of every page querying the database on its own timer, the server holds one snapshot of today and refreshes it at most every 10 seconds. Any write marks it stale, so the person who made a change sees it at once. Measured: 6 queries for the first read, then 0 for the next 50 page loads.</p></div>
+    <div class="role"><h3>Warm caches at start-up</h3><p>After a restart, the data every page needs (staff weeks, today's floor) is loaded in the background before anyone asks. First opens that took 5 to 8 seconds now take under a second.</p></div>
+    <div class="role"><h3>Small, split app bundles</h3><p>The phone app has a hard size budget (about 55 KB of a 60 KB limit, compressed), and the heavier manager screens are a separate download that phones never load. A build over budget fails.</p></div>
+    <div class="role"><h3>Load only what's opened</h3><p>Long histories, such as a person's full work record, load only when someone opens that section. Each page refreshes on its own sensible interval, and shows how fresh its data is.</p></div>
+    <div class="role"><h3>Indexed, batched database work</h3><p>Lookups by person use a database index across thousands of shift rows, and related writes go in one batch. A usage ledger keeps daily reads and writes inside the free plan.</p></div>
+    <div class="role"><h3>One writer per kind of data</h3><p>Schedules and room status each have exactly one writer, so screens can't disagree about who has a room. The front desk, the phones and the boards all read the same record.</p></div>
+    <div class="role"><h3>A typed contract between app and server</h3><p>The phone app and the server share one TypeScript definition of every request and reply, so a mismatch is caught when the code is built, not on the floor.</p></div>
+    <div class="role"><h3>Tests on every change</h3><p>Over 250 automated tests across the server, the app and the tools run in GitHub Actions with type checks and linting. The scheduling engine is also checked against real past days, which it must rebuild exactly.</p></div>
+    <div class="role"><h3>An exact solver with a safe fallback</h3><p>Full Clean charts are first packed by fast rules, then an optimisation solver (Google OR-Tools) looks for fewer, tighter charts. Its answer is audited, and the rule-based one is kept on any doubt.</p></div>
   </div>
 </div></section>
 
