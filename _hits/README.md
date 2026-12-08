@@ -12,4 +12,8 @@ from the BGV app. The leading underscore keeps this folder off the published sit
 - Stats: `https://page-hits.bgvgrandtimber.workers.dev/stats?key=<STATS_KEY>`
   (the key is a Worker secret; set a new one with `wrangler secret put STATS_KEY`).
 
+- Alerts: the first time a visitor opens a page each day, a phone notification goes
+  to a private ntfy.sh topic (Worker secret NTFY_TOPIC), at most 50 a day. ntfy.sh
+  no longer forwards email for anonymous senders.
+
 Deploy: `npx wrangler d1 execute page-hits --remote --file schema.sql`, then `npx wrangler deploy`.

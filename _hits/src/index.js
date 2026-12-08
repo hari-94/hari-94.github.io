@@ -29,7 +29,7 @@ function host(ref) {
 
 const clip = (s, n) => String(s ?? "").slice(0, n);
 
-async function hit(req, env) {
+async function hit(req, env, ctx) {
   const origin = req.headers.get("Origin") || "";
   if (!ORIGINS.includes(origin)) return new Response(null, { status: 204 });
   const ua = req.headers.get("User-Agent") || "";
@@ -43,23 +43,69 @@ async function hit(req, env) {
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const visitor = await sha(`${day}|${ip}|${ua}|${env.SALT || ""}`);
   const cf = req.cf || {};
+  const event = b.e === "read" ? "read" : "view";
+  const path = clip(b.p, 120) || "/";
+  // first time this visitor opens this page today: worth an alert
+  const seen =
+    event === "view" &&
+    (await env.DB.prepare("SELECT 1 FROM hits WHERE day = ? AND visitor = ? AND path = ? LIMIT 1")
+      .bind(day, visitor, path)
+      .first());
   await env.DB.prepare(
     "INSERT INTO hits (at, day, path, tag, source, event, country, city, device, visitor) VALUES (?,?,?,?,?,?,?,?,?,?)",
   )
     .bind(
       now.toISOString(),
       day,
-      clip(b.p, 120) || "/",
+      path,
       clip(b.t, 40).toLowerCase(),
       host(clip(b.r, 300)),
-      b.e === "read" ? "read" : "view",
+      event,
       clip(cf.country, 4),
       clip(cf.city, 60),
       device(ua),
       visitor,
     )
     .run();
+  if (event === "view" && !seen && env.NTFY_TOPIC) {
+    ctx.waitUntil(
+      alert(env, {
+        path,
+        tag: clip(b.t, 40).toLowerCase(),
+        source: host(clip(b.r, 300)),
+        place: [cf.city, cf.country].filter(Boolean).join(", "),
+        device: device(ua),
+        day,
+      }),
+    );
+  }
   return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": origin } });
+}
+
+const ALERTS_A_DAY = 50;
+const PAGE_NAMES = { "/": "your portfolio", "/bgv-cloud/": "the BGV Cloud page" };
+
+/** A phone notification (and, with ALERT_EMAIL, an email copy) through ntfy.sh. At most ALERTS_A_DAY a day. */
+async function alert(env, v) {
+  try {
+    const sent = await env.DB.prepare("SELECT count(*) n FROM alerts WHERE day = ?").bind(v.day).first();
+    if ((sent?.n ?? 0) >= ALERTS_A_DAY) return;
+    await env.DB.prepare("INSERT INTO alerts (day, at) VALUES (?, ?)").bind(v.day, new Date().toISOString()).run();
+    const page = PAGE_NAMES[v.path] || v.path;
+    const lines = [
+      `Someone opened ${page}${v.tag ? ` from your "${v.tag}" link` : ""}.`,
+      `Came from: ${v.source || "a direct link (email, text or app)"}`,
+      v.place ? `Where: ${v.place}` : "",
+      `Device: ${v.device}`,
+    ].filter(Boolean);
+    const headers = {
+      Title: v.tag ? `Page view: ${v.tag}` : "Someone viewed your page",
+      Tags: "eyes",
+      Click: `https://page-hits.bgvgrandtimber.workers.dev/stats?key=${env.STATS_KEY}`,
+    };
+    if (env.ALERT_EMAIL) headers.Email = env.ALERT_EMAIL;
+    await fetch(`https://ntfy.sh/${env.NTFY_TOPIC}`, { method: "POST", body: lines.join(String.fromCharCode(10)), headers });
+  } catch {}
 }
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -105,9 +151,9 @@ ${table("Latest 40", ["When", "Page", "Tag", "From", "Where", "Device", "Event"]
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === "/hit" && req.method === "POST") return hit(req, env);
+    if (url.pathname === "/hit" && req.method === "POST") return hit(req, env, ctx);
     if (url.pathname === "/hit" && req.method === "OPTIONS") {
       const o = req.headers.get("Origin") || "";
       return new Response(null, {
