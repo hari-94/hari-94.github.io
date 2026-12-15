@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://hari-94.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5f73'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' text-anchor='middle' fill='white'%3EHU%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hari Prasath Ulaganathan","jobTitle":"Data Analyst","url":"https://hari-94.github.io/","image":"https://hari-94.github.io/hari.jpg","address":{"@type":"PostalAddress","addressLocality":"Silverthorne","addressRegion":"CO","addressCountry":"US"},"worksFor":{"@type":"Organization","name":"Summit IT Services LLC","url":"https://summititservices.org/"},"sameAs":["https://github.com/hari-94","https://www.linkedin.com/in/hari-prasath-u--/"],"knowsAbout":["SQL","Python","dbt","Snowflake","Power BI","Tableau","Looker","Streamlit","Google OR-Tools","Power Automate","Retrieval-augmented generation","Claude API","Cloudflare Workers","Cloudflare Pages","Cloudflare D1","Supabase","TypeScript","JavaScript","Progressive web apps","Google Apps Script","Kotlin","Playwright","Agile/Scrum"]}
+{"@context":"https://schema.org","@type":"Person","name":"Hari Prasath Ulaganathan","jobTitle":"Data Analyst","url":"https://hari-94.github.io/","image":"https://hari-94.github.io/hari.jpg","address":{"@type":"PostalAddress","addressLocality":"Silverthorne","addressRegion":"CO","addressCountry":"US"},"worksFor":{"@type":"Organization","name":"Summit IT Services LLC","url":"https://summititservices.org/"},"sameAs":["https://github.com/hari-94","https://www.linkedin.com/in/hari-prasath-u--/"],"knowsAbout":["SQL","Python","dbt","Snowflake","Power BI","Tableau","Looker","Streamlit","Google OR-Tools","Power Automate","Retrieval-augmented generation","Claude API","Cloudflare Workers","Cloudflare Pages","Cloudflare D1","Supabase","TypeScript","JavaScript","Progressive web apps","Google Apps Script","Kotlin","Jetpack Compose","Android development","Playwright","Agile/Scrum"]}
 </script>
 <!-- Visit stats: GoatCounter (no cookies). Records country and region, device size,
      browser and system, and the referring site; never IP addresses or names.
@@ -414,6 +414,34 @@
         </details>
       </article>
 
+      <article class="card wide" id="sidereal">
+        <p class="kicker">Personal project · Android · Nov–Dec 2026</p>
+        <h3>Sidereal: an offline Android app that shows its maths</h3>
+        <div class="card-split">
+          <div>
+            <p>A birth-chart and calendar app where every planetary position is computed on the phone from published orbital mechanics, and every daily reading lists the factors behind its score. No account, no server, and no internet permission: nothing a user enters leaves the device.</p>
+            <ul class="results">
+              <li>Positions checked against a VSOP87 reference to within a couple of arc-minutes</li>
+              <li>In closed testing on Google Play across 178 countries, ahead of public release</li>
+              <li>36 automated tests, including Robolectric UI tests</li>
+              <li>A Plus subscription through Google Play Billing, PDF reports and daily notifications</li>
+            </ul>
+          </div>
+          <figure class="shot site"><img src="sidereal.jpg" width="760" height="661" loading="lazy" alt="Two Sidereal screens: today's reading with a live sky dial, and a radar chart scoring eight life areas."><figcaption>Today’s reading and the life-areas chart.</figcaption></figure>
+        </div>
+        <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li><li>Google Play Billing</li><li>Robolectric</li><li>Astronomical algorithms</li></ul>
+        <div class="links"><a href="https://groups.google.com/g/sidereal-app-testers" target="_blank" rel="noopener">Join the test on Google Play</a><a href="https://hari-94.github.io/sidereal-privacy/" target="_blank" rel="noopener">Privacy policy</a></div>
+        <details>
+          <summary>How it works</summary>
+          <dl>
+            <dt>Astronomy</dt><dd>The Sun and Moon follow Meeus’s algorithms and the planets JPL Keplerian elements, compared against VSOP87. Sunrise, five house systems and sixteen harmonic charts are all worked out on the device.</dd>
+            <dt>Readings</dt><dd>Three methods (Vedic, KP and numerology). A “Show the working” panel lists every factor in the day’s score with its own signed contribution, so the number is never a black box.</dd>
+            <dt>Offline places</dt><dd>A worldwide place search built from GeoNames data ships inside the app, with time-zone rules, so it works in airplane mode.</dd>
+            <dt>Release</dt><dd>Signed app bundles shipped as 10 versions to Google Play’s closed track, with feedback sent straight from Settings and fixes rolled into the next build.</dd>
+          </dl>
+        </details>
+      </article>
+
       <article class="card" id="dbt">
         <p class="kicker">ThoughtSpot · 2022–2023</p>
         <h3>Analytics pipeline modernization</h3>
@@ -451,7 +479,7 @@
       <dt>BI &amp; reporting</dt><dd>Power BI, Tableau, Looker (LookML), ThoughtSpot, Qlik Sense, Excel (Power Query, pivot tables), KPI design</dd>
       <dt>Analytics engineering</dt><dd>dbt, Snowflake, Databricks, Airflow, Azure Data Factory, Azure Data Lake, AWS, ETL, dimensional modeling, data quality testing</dd>
       <dt>AI &amp; automation</dt><dd>RAG, Claude API (structured outputs, citations), LLM agents, MCP, Google OR-Tools, Power Automate, Streamlit, Supabase, Cloudflare Workers &amp; D1, REST APIs, Git/GitHub</dd>
-      <dt>Web &amp; app development</dt><dd>JavaScript, TypeScript, HTML &amp; CSS, installable web apps (PWA), Cloudflare Pages, Workers &amp; D1, Supabase, Streamlit, Google Apps Script, Kotlin (Android), Playwright, SEO and structured data</dd>
+      <dt>Web &amp; app development</dt><dd>JavaScript, TypeScript, HTML &amp; CSS, installable web apps (PWA), Cloudflare Pages, Workers &amp; D1, Supabase, Streamlit, Google Apps Script, Kotlin &amp; Jetpack Compose (Android), Google Play Billing, Playwright, SEO and structured data</dd>
       <dt>Software delivery</dt><dd>Agile/Scrum (sprint planning, daily stand-ups, backlog grooming), production support and maintenance, Git/GitHub, GitHub Actions, pytest, Vitest, release runbooks with rollback</dd>
       <dt>Data science</dt><dd>Pandas, NumPy, scikit-learn, XGBoost, Statsmodels, regression, classification, model tuning, time series forecasting, clustering, NLP</dd>
       <dt>Working with people</dt><dd>Requirements gathering, stakeholder communication, documentation, project management, proposal writing</dd>
